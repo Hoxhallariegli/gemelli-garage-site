@@ -1,384 +1,666 @@
 <div>
-    {{-- HERO SECTION SLIDER --}}
-    <section id="de-carousel" class="no-top no-bottom carousel slide carousel-fade text-light" data-bs-ride="carousel" data-bs-interval="6000">
-        <div class="carousel-inner">
-            <div class="carousel-item active" style="background: url('{{ asset('assets/front/gemelli-garage/images/slider/1.webp') }}') center/cover no-repeat;">
-                <div class="mask-bg"></div>
-                <div class="align-items-center flex h-100 min-h-screen">
-                    <div class="container">
-                        <div class="row align-items-center">
-                            <div class="col-lg-8">
-                                <div class="subtitle text-uppercase font-black text-[#28a745] mb-2 tracking-widest">{{ __('front.subtitle') }}</div>
-                                <h1 class="mb-3 text-uppercase text-white font-black text-5xl md:text-7xl leading-tight">Gemelli Car Garage</h1>
-                                <p class="lead font-medium text-gray-300 max-w-2xl mb-8 fs-18">{{ __('front.description') }}</p>
-                                <div class="d-flex align-items-center gap-3">
-                                    <a href="#configurator" class="btn-main fx-slide"><span>{{ __('front.configure_now') }} <i class="fa fa-arrow-right ms-2"></i></span></a>
-                                    <a href="#section-services" class="btn-main btn-line fx-slide"><span>{{ __('front.our_services') }}</span></a>
-                                </div>
+    <style>
+        /* GEMELLI PREMIUM SYNC - NO TAILWIND TRASH */
+
+        /* 1. Reset & Sync Input Styles */
+        #contact .relative input[type="text"],
+        #contact .form-control,
+        #configurator .form-control {
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(40, 167, 69, 0.3) !important;
+            color: #fff !important;
+            border-radius: 0px !important;
+            height: 50px !important;
+            padding: 10px 15px !important;
+            font-size: 14px !important;
+            font-weight: 400 !important;
+            box-shadow: none !important;
+            width: 100% !important;
+            transition: all 0.3s ease;
+        }
+
+        #contact input:focus,
+        #contact .form-control:focus,
+        #configurator .form-control:focus {
+            border-color: #28a745 !important;
+            background: rgba(40, 167, 69, 0.1) !important;
+            outline: none !important;
+        }
+
+        /* 3. Section Headers Sync */
+        .gem-form-group {
+            margin-bottom: 25px;
+        }
+
+        .gem-form-group h5 {
+            color: #fff !important;
+            font-size: 13px !important;
+            letter-spacing: 2px;
+            margin-bottom: 15px !important;
+            text-transform: uppercase;
+        }
+
+        /* 4. Premium Price Box */
+        .price-estimate-container {
+            background: rgba(40, 167, 69, 0.05);
+            border-left: 3px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* 5. Wizard Selection Cool Styles */
+        .wizard-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wizard-card:hover {
+            background: rgba(40, 167, 69, 0.05);
+            border-color: rgba(40, 167, 69, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .wizard-card.active {
+            background: rgba(40, 167, 69, 0.1);
+            border-color: #28a745;
+            box-shadow: 0 10px 30px rgba(40, 167, 69, 0.2);
+        }
+
+        .wizard-card img {
+            width: 100%;
+            height: auto;
+            max-width: 150px;
+            margin-bottom: 15px;
+            transition: all 0.5s ease;
+        }
+
+        .wizard-card.active img {
+            transform: scale(1.05);
+        }
+
+        .wizard-card h4 {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 0;
+            font-weight: 900;
+            color: #666;
+            transition: color 0.3s ease;
+        }
+
+        .wizard-card:hover h4,
+        .wizard-card.active h4 {
+            color: #28a745;
+        }
+
+        /* Mobile Adjustments for Wizard Cards */
+        @media (max-width: 768px) {
+            .jarallax { min-height: 70vh !important; }
+            .wizard-card {
+                padding: 10px;
+            }
+            .wizard-card img {
+                max-width: 80px;
+                margin-bottom: 5px;
+            }
+            .wizard-card h4 {
+                font-size: 9px;
+                letter-spacing: 1px;
+            }
+            .price-estimate-container {
+                display: none !important; /* Hidden on mobile, using sticky footer instead */
+            }
+            .section-padding-mobile {
+                padding-top: 40px !important;
+                padding-bottom: 40px !important;
+            }
+        }
+
+        /* Sticky Footer for Mobile */
+        .sticky-action-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #111;
+            border-top: 1px solid rgba(40, 167, 69, 0.3);
+            padding: 15px 20px;
+            z-index: 9999;
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
+        }
+
+        @media (max-width: 768px) {
+            .sticky-action-bar {
+                display: flex;
+            }
+            body {
+                padding-bottom: 80px; /* Space for sticky bar */
+            }
+        }
+
+        /* Step Progress Indicator */
+        .step-progress-wrapper {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .step-progress-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(255,255,255,0.05);
+            z-index: 1;
+        }
+        .step-progress-bar {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            height: 2px;
+            background: #28a745;
+            z-index: 2;
+            transition: width 0.5s ease;
+        }
+        .step-item {
+            position: relative;
+            z-index: 3;
+            width: 30px;
+            height: 30px;
+            background: #1a1a1a;
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+        .step-item.active {
+            border-color: #28a745;
+            color: #fff;
+            background: #28a745;
+            box-shadow: 0 0 15px rgba(40, 167, 69, 0.5);
+        }
+        .step-item.completed {
+            border-color: #28a745;
+            color: #28a745;
+            background: #1a1a1a;
+        }
+
+        /* Summary Widget Styles */
+        .selection-summary-container {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        .summary-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 8px;
+        }
+        .summary-items {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+        .summary-tag {
+            display: inline-flex;
+            align-items: center;
+            background: rgba(40, 167, 69, 0.1);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+            color: #28a745;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+        .summary-tag.warning {
+            background: rgba(255, 0, 0, 0.1);
+            border-color: rgba(255, 0, 0, 0.3);
+            color: #ff4444;
+        }
+        .summary-tag i.fa-times {
+            margin-left: 8px;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+        .summary-tag i.fa-times:hover {
+            opacity: 1;
+        }
+        .summary-label {
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #666;
+            white-space: nowrap;
+        }
+        .btn-change-vehicle {
+            font-size: 9px;
+            color: #28a745;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 700;
+        }
+        .btn-change-vehicle:hover {
+            text-decoration: underline;
+            opacity: 0.8;
+        }
+        /* Service Card Fix - No Hover Reveal */
+        .hover .abs-centered {
+            opacity: 1 !important;
+            pointer-events: auto !important;
+            transform: translate(-50%, -50%) !important;
+            top: 50% !important;
+            left: 50% !important;
+            width: 100% !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+        }
+        .hover .hover-op-0 {
+            opacity: 1 !important;
+        }
+        .hover .bg-blur {
+            display: none !important;
+        }
+        .sw-overlay.op-8 {
+            opacity: 0.3 !important; /* Lighter overlay to see colors */
+        }
+        .hover-scale-1-1:hover {
+            transform: none !important;
+        }
+        .abs-middle {
+            top: 80% !important; /* Move title down to not overlap button */
+        }
+
+        /* FAQ Override */
+        .accordion-section-content.show-active {
+            display: block !important;
+        }
+
+        /* Brand Slider Fix */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .brand-card-wrapper {
+            flex: 0 0 auto;
+        }
+        .brand-card-wrapper .wizard-card img {
+            filter: none !important;
+            opacity: 1 !important;
+        }
+        /* Quick Fade Animation */
+        .animate-fadeIn {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+
+    <div wire:ignore wire:key="landing-static-part">
+        <div id="top"></div>
+
+        <section style="background-image: url('{{ asset('assets/front/gemelli-garage/images/background/4.webp') }}'); background-position: center; background-size: cover; background-repeat: no-repeat; min-height: 100vh; position: relative;">
+            <div class="sw-overlay"></div>
+            <div class="gradient-edge-bottom"></div>
+            <div class="container relative z-3">
+                <div class="spacer-double"></div>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <h1 class="fs-72 fs-xs-10vw text-uppercase">{{ __('front.subtitle') }}</h1>
+                        <p class="mb-0 col-lg-6 offset-lg-3">{{ __('front.description') }}</p>
+                        <div class="spacer-single"></div>
+                        <a class="btn-main fx-slide" href="#configurator" x-on:click.prevent="scrollToConfigurator()"><span>{{ __('front.configure_now') }}</span></a>
+                    </div>
+
+                    <div class="spacer-single"></div>
+
+                    <div class="col-lg-12">
+                        <img src="{{ asset('assets/front/gemelli-garage/images/misc/c2.webp') }}" class="w-100" alt="">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        </section>
+
+        {{-- ABOUT SECTION --}}
+        <section id="about">
+            <div class="container">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-6">
+                        <div class="subtitle">{{ __('front.about') }}</div>
+                        <h2 class="fs-40">{{ __('front.about_title') }}</h2>
+                        <p class="lead font-bold text-emerald-400 mb-3">{{ __('front.about_subtitle') }}</p>
+                        <p class="lead text-gray-200 mb-3">{{ __('front.about_desc_1') }}</p>
+                        <p class="text-gray-300">{{ __('front.about_desc_2') }}</p>
+                        <div class="spacer-10"></div>
+                        <a class="btn-main fx-slide" href="#configurator" x-on:click.prevent="scrollToConfigurator()"><span>{{ __('front.make_appointment') }}</span></a>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="relative">
+                            <img src="{{ asset('assets/front/gemelli-garage/images/misc/c1.webp') }}" loading="lazy" decoding="async" class="img-fluid rounded-1" alt="">
+                            <div class="abs p-4 bg-color text-light rounded-1 start-0 bottom-0 m-4 sm-hide">
+                                <h3 class="mb-0">10+</h3>
+                                <div class="text-sm uppercase tracking-widest">{{ __('front.years_experience') ?? 'Vite Eksperiencë' }}</div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="carousel-item" style="background: url('{{ asset('assets/front/gemelli-garage/images/slider/2.webp') }}') center/cover no-repeat;">
-                <div class="mask-bg"></div>
-                <div class="align-items-center flex h-100 min-h-screen">
-                    <div class="container">
-                        <div class="row align-items-center">
-                            <div class="col-lg-8">
-                                <div class="subtitle text-uppercase font-black text-[#28a745] mb-2 tracking-widest">{{ __('front.premium_detailing') }}</div>
-                                <h1 class="mb-3 text-uppercase text-white font-black text-5xl md:text-7xl leading-tight">Car Wrapping & Tinting</h1>
-                                <p class="lead font-medium text-gray-300 max-w-2xl mb-8 fs-18">{{ __('front.choose_treatment') }}</p>
-                                <div class="d-flex align-items-center gap-3">
-                                    <a href="#configurator" class="btn-main fx-slide"><span>{{ __('front.configure_now') }} <i class="fa fa-arrow-right ms-2"></i></span></a>
-                                </div>
+        </section>
+
+        <section class="pt-0" id="services">
+            <div class="container">
+                <div class="row g-4 justify-content-center mb-2">
+                    <div class="col-lg-6">
+                        <div class="text-center">
+                            <div class="subtitle">{{ __('front.our_services') }}</div>
+                            <h2>{{ __('front.premium_detailing') }}</h2>
+                            <p>{{ __('front.choose_treatment') }}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    @foreach($services as $index => $service)
+                    <div class="col-sm-6 col-md-4" wire:key="service-card-{{ $service->id }}">
+                        <div class="hover rounded-1 overflow-hidden relative text-light text-center animate-fadeIn">
+                            @if($service->image)
+                                <img src="{{ asset($service->image) }}" class="hover-scale-1-1 w-100 object-cover h-64" alt="{{ $service->name }}">
+                            @else
+                                <img src="{{ asset('assets/front/gemelli-garage/images/services-2/'.(($index % 4) + 1).'.webp') }}" class="hover-scale-1-1 w-100 h-64 object-cover" alt="">
+                            @endif
+                            <div class="abs w-100 px-4 z-4 abs-centered">
+                                <button type="button" class="btn-main fx-slide"
+                                    wire:click="addServiceAndScroll({{ $service->id }})">
+                                    <span>{{ __('front.add_to_quote') }}</span>
+                                </button>
+                            </div>
+                            <h3 class="abs fs-32 lh-1 p-4 top-0 start-0 z-2">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</h3>
+                            <div class="sw-overlay op-8"></div>
+                            <div class="abs z-2 abs-middle mt-2 w-100 text-center">
+                                <h4 class="mb-1">{{ $service->name }}</h4>
+                                <p class="text-xs text-gray-300">{{ __('front.from') }} €{{ number_format($service->base_price, 0) }}</p>
                             </div>
                         </div>
+                    </div>
+                    @endforeach
+                </div>
+            </div>
+        </section>
+
+        {{-- BENEFITS SECTION --}}
+        <section class="no-top pb-20">
+            <div class="container">
+                <div class="row g-4 text-center">
+                    <div class="col-lg-12">
+                        <div class="subtitle">{{ __('front.personalize') }}</div>
+                        <h2 class="fs-32">{{ __('front.why_wrap_title') }}</h2>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-box f-boxed style-3">
+                            <i class="bg-color i-circle fa fa-shield-halved"></i>
+                            <div class="text">
+                                <h4>{{ __('front.benefit_1_title') }}</h4>
+                                {{ __('front.benefit_1_desc') }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-box f-boxed style-3">
+                            <i class="bg-color i-circle fa fa-palette"></i>
+                            <div class="text">
+                                <h4>{{ __('front.benefit_2_title') }}</h4>
+                                {{ __('front.benefit_2_desc') }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-box f-boxed style-3">
+                            <i class="bg-color i-circle fa fa-clock-rotate-left"></i>
+                            <div class="text">
+                                <h4>{{ __('front.benefit_3_title') }}</h4>
+                                {{ __('front.benefit_3_desc') }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    {{-- BRANDS SECTION --}}
+    @if($materialBrands->count() > 0)
+    <section class="no-top pb-20">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-lg-12">
+                    <h3 class="text-white text-uppercase tracking-widest mb-4 d-block font-bold" style="color: #ffffff !important; font-size: 18px !important; letter-spacing: 2px;">{{ __('front.brands_title') }}</h3>
+
+                    <div class="row g-3 justify-content-center">
+                        @foreach($materialBrands as $brand)
+                        <div class="col-lg-2 col-md-3 col-6">
+                            <div class="wizard-card" style="padding: 20px; height: 130px; transform: none !important; cursor: default; background: rgba(255,255,255,0.02) !important;">
+                                @if($brand->image)
+                                    <img src="{{ asset($brand->image) }}" class="img-fluid mb-3" alt="{{ $brand->name }}" style="max-height: 55px; object-fit: contain; filter: none !important; opacity: 1 !important;">
+                                @endif
+                                <h4 class="mb-0 text-white fs-11 tracking-wider uppercase" style="color: #fff !important;">{{ $brand->name }}</h4>
+                            </div>
+                        </div>
+                        @endforeach
                     </div>
                 </div>
             </div>
         </div>
-        <button class="carousel-control-prev" type="button" data-bs-target="#de-carousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
-        <button class="carousel-control-next" type="button" data-bs-target="#de-carousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
     </section>
+    @endif
 
-    {{-- SERVICES OVERVIEW SECTION --}}
-    <section id="section-services" class="bg-dark-2 pt-16 pb-16 text-white border-b border-white/5">
+    <section id="configurator" class="pb-100">
         <div class="container">
-            <div class="row justify-content-center text-center mb-12">
-                <div class="col-lg-8">
-                    <div class="subtitle text-[#28a745] font-black uppercase tracking-widest text-xs mb-2">{{ __('front.our_services') }}</div>
-                    <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-white mb-4">{{ __('front.our_services_title') }}</h2>
-                    <p class="text-gray-400 max-w-2xl mx-auto fs-15">{{ __('front.choose_treatment') }}</p>
-                </div>
-            </div>
-
-            <div class="row g-4">
-                @foreach($services as $s)
-                <div class="col-lg-4 col-md-6">
-                    <div class="p-6 bg-dark-1 rounded-2 border border-white/5 hover:border-[#28a745]/50 transition-all h-100 flex flex-col justify-between group">
-                        <div>
-                            <div class="overflow-hidden rounded-1 mb-4 h-48">
-                                <img src="{{ $s->resolved_image }}" alt="{{ $s->name }}" class="w-100 h-100 object-cover group-hover:scale-105 transition-transform duration-500">
-                            </div>
-                            <h3 class="text-xl font-black uppercase text-white mb-2">{{ $s->name }}</h3>
-                            <p class="text-gray-400 text-xs line-clamp-3 mb-4 leading-relaxed">{{ $s->resolved_description }}</p>
-                        </div>
-                        <div class="pt-4 border-t border-white/5 d-flex align-items-center justify-between">
-                            <span class="text-[#28a745] font-black text-lg">€{{ number_format($s->base_price, 0) }}</span>
-                            <button wire:click="addServiceAndScroll({{ $s->id }})" class="btn-main fx-slide py-1.5 px-4 text-xs"><span>{{ __('front.add_to_quote') }}</span></button>
-                        </div>
-                    </div>
-                </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    {{-- CONFIGURATOR WIZARD SECTION --}}
-    <section id="configurator" class="pt-16 pb-20 bg-dark-1 text-white relative"
-             x-data="{
-                step: 1,
-                selectedFpId: {{ $selected_frontend_price_id ?? ($frontendPrices->first()?->id ?? 1) }},
-                selectedServices: @json($selected_services ?? []),
-                selectedMaterialId: {{ $material_id ? $material_id : 'null' }},
-                validationError: null,
-                services: {!! $this->servicesListJson !!},
-                packages: {!! $this->packagesListJson !!},
-                materials: {!! $this->materialsListJson !!},
-
-                get activeFp() {
-                    return this.packages.find(p => p.id == this.selectedFpId) || this.packages[0] || {};
-                },
-
-                get isWrapSelected() {
-                    return this.selectedServices.some(sId => {
-                        let s = this.services.find(item => item.id == sId);
-                        return s && s.is_wrap;
-                    });
-                },
-
-                get computedPriceDisplay() {
-                    let fp = this.activeFp;
-                    let minBase = fp ? fp.min_price : 1000;
-                    let maxBase = fp ? fp.max_price : 1300;
-
-                    let minTotal = 0;
-                    let maxTotal = 0;
-                    let hasRange = false;
-
-                    this.selectedServices.forEach(sId => {
-                        let s = this.services.find(item => item.id == sId);
-                        if (s) {
-                            if (s.is_wrap) {
-                                hasRange = true;
-                                minTotal += minBase;
-                                maxTotal += maxBase;
-                            } else {
-                                minTotal += s.base_price;
-                                maxTotal += s.base_price;
-                            }
-                        }
-                    });
-
-                    if (this.selectedMaterialId) {
-                        hasRange = true;
-                        let m = this.materials.find(item => item.id == this.selectedMaterialId);
-                        let matPrice = m ? m.sell_price : 0;
-                        if (minTotal == 0) {
-                            minTotal = minBase + matPrice;
-                            maxTotal = maxBase + matPrice;
-                        } else {
-                            minTotal += matPrice;
-                            maxTotal += matPrice;
-                        }
-                    }
-
-                    if (hasRange && maxTotal > minTotal) {
-                        return '€' + Math.round(minTotal).toLocaleString() + ' - €' + Math.round(maxTotal).toLocaleString();
-                    }
-                    return '€' + Math.round(minTotal).toLocaleString();
-                },
-
-                toggleService(id) {
-                    this.validationError = null;
-                    let idx = this.selectedServices.indexOf(id);
-                    if (idx > -1) {
-                        this.selectedServices.splice(idx, 1);
-                    } else {
-                        this.selectedServices.push(id);
-                    }
-                    $wire.set('selected_services', this.selectedServices, false);
-                },
-
-                selectFrontendPrice(id) {
-                    this.validationError = null;
-                    this.selectedFpId = id;
-                    $wire.set('selected_frontend_price_id', id, false);
-                },
-
-                selectMaterial(id) {
-                    this.validationError = null;
-                    if (this.selectedMaterialId == id) {
-                        this.selectedMaterialId = null;
-                        $wire.set('material_id', null, false);
-                    } else {
-                        this.selectedMaterialId = id;
-                        $wire.set('material_id', id, false);
-                    }
-                },
-
-                goToStep(s) {
-                    this.validationError = null;
-                    if (s == 2) {
-                        if (this.selectedServices.length === 0) {
-                            this.validationError = '{{ __("front.select_at_least_one") }}';
-                            this.scrollToConfigurator();
-                            return;
-                        }
-                    }
-                    if (s == 3) {
-                        if (!this.selectedFpId) {
-                            this.validationError = '{{ __("front.vehicle_required") ?? "Ju lutem zgjidhni madhësinë e mjetit." }}';
-                            this.scrollToConfigurator();
-                            return;
-                        }
-                        if (this.isWrapSelected && !this.selectedMaterialId) {
-                            this.validationError = '{{ __("front.material_required") ?? "Ju lutem zgjidhni materialin për Wrapping." }}';
-                            this.scrollToConfigurator();
-                            return;
-                        }
-                    }
-                    this.step = s;
-                    $wire.set('step', s, false);
-                    this.scrollToConfigurator();
-                },
-
-                scrollToConfigurator() {
-                    let el = document.getElementById('configurator');
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }
-             }">
-        <div class="container">
-            <div class="row justify-content-center text-center mb-10">
-                <div class="col-lg-8">
-                    <div class="subtitle text-[#28a745] font-black uppercase tracking-widest text-xs mb-2">{{ __('front.personalize') }}</div>
-                    <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-white mb-3">{{ __('front.configure_your_service') }}</h2>
-                    <p class="text-gray-400 max-w-2xl mx-auto fs-15">{{ __('front.steps_description') }}</p>
-                </div>
-            </div>
-
-            {{-- WIZARD STEPPERS --}}
-            <div class="row justify-content-center mb-8">
-                <div class="col-lg-8 text-center">
+            {{-- Progress Indicator --}}
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-6">
                     <div class="step-progress-wrapper">
-                        <div class="step-progress-bar" :style="'width: ' + ((step - 1) * 50) + '%'"></div>
-                        <div class="step-item" :class="{ 'active': step == 1, 'completed': step > 1 }" @click="goToStep(1)" style="cursor: pointer;">1</div>
-                        <div class="step-item" :class="{ 'active': step == 2, 'completed': step > 2 }" @click="goToStep(2)" style="cursor: pointer;">2</div>
-                        <div class="step-item" :class="{ 'active': step == 3 }" style="cursor: pointer;">3</div>
+                        <div class="step-progress-bar" style="width: {{ ($step - 1) * 50 }}%"></div>
+                        <div class="step-item {{ $step >= 1 ? 'active' : '' }} {{ $step > 1 ? 'completed' : '' }}">1</div>
+                        <div class="step-item {{ $step >= 2 ? 'active' : '' }} {{ $step > 2 ? 'completed' : '' }}">2</div>
+                        <div class="step-item {{ $step >= 3 ? 'active' : '' }}">3</div>
                     </div>
-                    <div class="d-flex justify-content-between text-xs font-black uppercase tracking-widest text-gray-400 px-1 mt-2">
-                        <span>{{ __('front.step_1_label') }}</span>
-                        <span>{{ __('front.step_2_label') }}</span>
-                        <span>{{ __('front.step_3_label') }}</span>
+                    <div class="text-center">
+                        @if($step == 1) <span class="text-xs uppercase tracking-widest text-gray-500">{{ __('front.step_1_label') ?? 'Kategoria e Mjetit' }}</span> @endif
+                        @if($step == 2) <span class="text-xs uppercase tracking-widest text-gray-500">{{ __('front.step_2_label') ?? 'Zgjidh Shërbimet' }}</span> @endif
+                        @if($step == 3) <span class="text-xs uppercase tracking-widest text-gray-500">{{ __('front.step_3_label') ?? 'Të Dhënat Tuaja' }}</span> @endif
                     </div>
                 </div>
             </div>
 
-            {{-- SELECTION SUMMARY BAR --}}
-            @if(!$success)
-                <template x-if="selectedServices.length > 0 || selectedFpId">
-                    <div class="row justify-content-center mb-4 animate-fadeIn">
-                        <div class="col-lg-12">
-                            <div class="selection-summary-container">
-                                <div class="summary-header">
-                                    <span class="summary-label"><i class="fa fa-shopping-basket me-2"></i> {{ __('front.your_selection') ?? 'Zgjedhja Juaj' }}</span>
-                                    <span class="text-emerald-400 font-black text-sm" x-text="computedPriceDisplay"></span>
-                                </div>
+            @if($success)
+                <div class="row justify-content-center">
+                    <div class="col-lg-6 text-center py-10 bg-dark-2 rounded-1">
+                        <i class="fa fa-check id-color fa-3x mb-4"></i>
+                        <h3 class="text-2xl font-bold text-white mb-2">{{ __('front.request_sent') }}</h3>
+                        <p class="text-gray-400">{{ __('front.contact_soon') }}</p>
+                        <button wire:click="$set('success', false)" class="mt-6 btn-main btn-line"><span>{{ __('front.configure_another') }}</span></button>
+                    </div>
+                </div>
+            @else
+                <div x-data="{ showNotify: false, message: '', type: '' }"
+                     x-on:notify.window="showNotify = true; message = $event.detail[0].message; type = $event.detail[0].type; setTimeout(() => showNotify = false, 3000)"
+                     x-show="showNotify"
+                     x-transition
+                     class="fixed top-20 right-5 z-[9999] px-4 py-2 rounded shadow-lg text-white"
+                     :class="type === 'error' ? 'bg-red-600' : 'bg-green-600'"
+                     style="display: none;">
+                    <span x-text="message"></span>
+                </div>
 
-                                <div class="summary-items">
-                                    <template x-for="sId in selectedServices" :key="'sum-serv-' + sId">
-                                        <div class="summary-tag">
-                                            <span x-text="(services.find(item => item.id == sId) || {}).name"></span>
-                                            <i class="fa fa-times ms-1 cursor-pointer" @click="toggleService(sId)"></i>
-                                        </div>
-                                    </template>
+                {{-- SELECTION SUMMARY WIDGET (Visible in Step 2 & 3) --}}
+                @if($step > 1)
+                <div class="row justify-content-center animate-fadeIn">
+                    <div class="col-lg-12">
+                        <div class="selection-summary-container">
+                            <div class="summary-header">
+                                <span class="summary-label"><i class="fa fa-shopping-basket me-2"></i> {{ __('front.your_selection') ?? 'Zgjedhja Juaj' }}</span>
+                                @if($step == 2)
+                                    <a wire:click="goToStep(1)" class="btn-change-vehicle"><i class="fa fa-sync-alt me-1"></i> {{ __('front.change_vehicle_short') ?? 'Ndrysho' }}</a>
+                                @endif
+                            </div>
 
-                                    <template x-if="selectedFpId">
-                                        <div class="summary-tag bg-emerald-950/80 border border-emerald-500/40 text-emerald-400">
-                                            <i class="fa fa-car me-1"></i> <span x-text="step == 2 ? 'Mjet i Zgjedhur' : 'Madhësia e Mjetit'"></span>
-                                            <i class="fa fa-times ms-1 cursor-pointer" @click="goToStep(2)"></i>
-                                        </div>
-                                    </template>
+                            <div class="summary-items">
+                                @if($this->selectedBodyTypeData)
+                                    <div class="summary-tag">
+                                        <i class="fa fa-car me-2"></i> {{ $this->selectedBodyTypeData->name }}
+                                        <i class="fa fa-times" wire:click="goToStep(1)"></i>
+                                    </div>
+                                @else
+                                    <div class="summary-tag warning" wire:click="goToStep(1)" style="cursor:pointer;">
+                                        <i class="fa fa-exclamation-triangle me-2"></i> {{ __('front.vehicle_required') ?? 'Mjeti i Detyrueshëm' }}
+                                    </div>
+                                @endif
 
-                                    <template x-if="selectedMaterialId">
-                                        <div class="summary-tag">
-                                            <i class="fa fa-fill-drip me-1"></i> <span x-text="(materials.find(item => item.id == selectedMaterialId) || {}).name"></span>
-                                            <i class="fa fa-times ms-1 cursor-pointer" @click="selectMaterial(selectedMaterialId)"></i>
-                                        </div>
-                                    </template>
-                                </div>
+                                @foreach($this->selectedServicesData as $s)
+                                    <div class="summary-tag">
+                                        {{ $s->name }}
+                                        <i class="fa fa-times" wire:click="toggleService({{ $s->id }})"></i>
+                                    </div>
+                                @endforeach
+
+                                @if($this->selectedMaterialData)
+                                    <div class="summary-tag">
+                                        <i class="fa fa-fill-drip me-2"></i> {{ $this->selectedMaterialData->name }}
+                                        <i class="fa fa-times" wire:click="selectMaterial({{ $this->selectedMaterialData->id }})"></i>
+                                    </div>
+                                @endif
                             </div>
                         </div>
                     </div>
-                </template>
-
-                {{-- STEP 1: SELECT SERVICES FIRST --}}
-                <div x-show="step == 1" class="row g-4 animate-fadeIn">
-                    <div class="col-12 text-center mb-2">
-                        <h3 class="fs-24 text-white uppercase font-black">{{ __('front.step_1_title') }}</h3>
-                        <p class="text-gray-400 fs-13">{{ __('front.basket_description') }}</p>
+                </div>
+                @endif
+                {{-- STEP 1: FRONTEND PRICE PACKAGES SELECTION --}}
+                @if($step == 1)
+                <div class="row g-4 animate-fadeIn justify-content-center">
+                    <div class="col-12 text-center mb-4">
+                        <div class="subtitle">{{ __('front.personalize') }}</div>
+                        <h2 class="fs-32">{{ __('front.step_1_title') }}</h2>
                     </div>
 
-                    <template x-if="validationError">
-                        <div class="col-12">
-                            <div class="alert alert-danger p-3 mb-2 rounded-1 border-2 text-danger font-bold text-uppercase fs-11 shadow-lg" style="background: rgba(220, 53, 69, 0.2) !important; border-color: #dc3545 !important; color: #ff6b6b !important;">
-                                <i class="fa fa-exclamation-triangle fs-16 me-2"></i> <span x-text="validationError"></span>
-                            </div>
+                    @forelse($frontendPrices as $fp)
+                    <div class="col-lg-4 col-md-4 col-12" wire:key="fp-card-{{ $fp->id }}">
+                        <div wire:click="selectFrontendPrice({{ $fp->id }})"
+                             class="wizard-card text-center p-4 {{ $selected_frontend_price_id == $fp->id ? 'active' : '' }}"
+                             style="min-height: 230px; border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                            <img src="{{ $fp->resolved_image }}" alt="{{ $fp->name }}" class="img-fluid mb-3" style="max-height: 95px; object-fit: contain;">
+                            <h3 class="fs-18 text-white font-black mb-1 uppercase" style="color: #fff !important;">{{ $fp->name }}</h3>
+                            <p class="fs-11 text-gray-400 mb-0" style="color: #aaa !important;">{{ $fp->notes }}</p>
                         </div>
-                    </template>
+                    </div>
+                    @empty
+                    <div class="col-12 text-center text-gray-400 font-bold p-8">
+                        Çmimet e paketave po përditësohen.
+                    </div>
+                    @endforelse
+                </div>
+                @endif
 
-                    <div class="col-12">
-                        <div class="row g-3">
+                {{-- STEP 2: SERVICES & MATERIALS --}}
+                @if($step == 2)
+                <div class="row g-4 animate-fadeIn mt-0">
+                    @if($validationError)
+                    <div class="col-12" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => { show = false; $wire.set('validationError', null); }, 5000)" x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
+                        <div class="alert alert-danger d-flex align-items-center justify-content-between p-3 mb-2 rounded-1 border-2 text-danger font-bold text-uppercase fs-11 shadow-lg animate-fadeIn" style="background: rgba(220, 53, 69, 0.2) !important; border-color: #dc3545 !important; color: #ff6b6b !important; box-shadow: 0 0 20px rgba(220, 53, 69, 0.4) !important;">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="fa fa-exclamation-triangle fs-16 text-danger me-2"></i>
+                                <span class="fw-bold">{{ $validationError }}</span>
+                            </div>
+                            <button type="button" @click="show = false; $wire.set('validationError', null)" class="btn-close btn-close-white" style="font-size: 10px;"></button>
+                        </div>
+                    </div>
+                    @endif
+
+                    <div class="{{ $this->isWrapSelected ? 'col-lg-7' : 'col-lg-12' }}">
+                        <h5 class="text-white text-uppercase tracking-widest fs-10 mb-3 border-l-2 border-[#28a745] pl-3">{{ __('front.detailing_services') }}</h5>
+                        <div class="row g-2">
                             @foreach($services as $s)
-                            <div class="col-lg-4 col-md-6" wire:key="serv-card-{{ $s->id }}">
-                                <div @click="toggleService({{ $s->id }})"
-                                     class="wizard-card flex-row align-items-center gap-3 p-3"
-                                     :class="{ 'active': selectedServices.includes({{ $s->id }}) }"
-                                     style="min-height: 105px; cursor: pointer;">
-                                    <img src="{{ $s->resolved_image }}" alt="{{ $s->name }}" class="rounded-1 object-cover shrink-0" style="width: 80px; height: 70px; border-radius: 6px;">
+                            <div class="{{ $this->isWrapSelected ? 'col-md-6' : 'col-md-4' }}">
+                                <div wire:click="toggleService({{ $s->id }})" class="wizard-card flex-row align-items-center gap-3 p-3 {{ in_array($s->id, $selected_services) ? 'active' : '' }}" style="min-height: 95px;">
+                                    <img src="{{ $s->resolved_image }}" alt="{{ $s->name }}" class="rounded-1 object-cover shrink-0" style="width: 75px; height: 65px; border-radius: 6px;">
                                     <div class="text-start flex-grow-1">
                                         <div class="d-flex align-items-center justify-content-between gap-1 mb-1">
-                                            <h4 class="mb-0 text-white font-bold" style="font-size: 14px !important; color: #ffffff !important;">{{ $s->name }}</h4>
-                                            <span class="text-[#28a745] font-black" style="color: #28a745 !important; font-size: 12px !important;">
+                                            <h4 class="mb-0 text-white font-bold" style="font-size: 13px !important; color: #ffffff !important;">{{ $s->name }}</h4>
+                                            <span class="text-[#28a745] font-black" style="color: #28a745 !important; font-size: 11px !important;">
                                                 @if(str_contains(strtolower($s->name), 'wrap'))
-                                                    <span x-text="'€' + Math.round(activeFp.min_price || 1000).toLocaleString() + ' - €' + Math.round(activeFp.max_price || 1300).toLocaleString()"></span>
+                                                    {{ $this->selectedFrontendPrice ? '€' . number_format($this->selectedFrontendPrice->min_price, 0) . ' - €' . number_format($this->selectedFrontendPrice->max_price, 0) : 'Da €1,000' }}
                                                 @else
                                                     €{{ number_format($s->base_price, 0) }}
                                                 @endif
                                             </span>
                                         </div>
-                                        <p class="mb-0 line-clamp-2" style="font-size: 11px !important; line-height: 1.35 !important; color: #d1d5db !important; opacity: 1 !important;">{{ $s->resolved_description }}</p>
+                                        <p class="mb-0 line-clamp-2" style="font-size: 11px !important; line-height: 1.35 !important; color: #d1d5db !important; opacity: 1 !important; font-weight: 500 !important;">{{ $s->resolved_description }}</p>
                                     </div>
-                                    <i class="fa fa-check-circle text-[#28a745] fs-18 shrink-0 ms-1" x-show="selectedServices.includes({{ $s->id }})" style="color: #28a745 !important;"></i>
+                                    @if(in_array($s->id, $selected_services))
+                                        <i class="fa fa-check-circle text-[#28a745] fs-16 shrink-0 ms-1" style="color: #28a745 !important;"></i>
+                                    @endif
                                 </div>
                             </div>
                             @endforeach
                         </div>
                     </div>
 
-                    <div class="col-12 text-center mt-5">
-                        <button @click="goToStep(2)" class="btn-main fx-slide px-10 py-3" :class="{ 'opacity-50': selectedServices.length === 0 }">
-                            <span>{{ __('front.continue') }} <i class="fa fa-arrow-right ms-2"></i></span>
-                        </button>
-                    </div>
-                </div>
-
-                {{-- STEP 2: SELECT VEHICLE SIZE & MATERIAL --}}
-                <div x-show="step == 2" class="row g-4 animate-fadeIn justify-content-center">
-                    <div class="col-12 text-center mb-2">
-                        <h3 class="fs-24 text-white uppercase font-black">{{ __('front.step_2_title') }}</h3>
-                        <p class="text-gray-400 fs-13">Zgjidhni madhësinë e mjetit tuaj për të parë çmimin e saktë të përshtatur.</p>
-                    </div>
-
-                    <template x-if="validationError">
-                        <div class="col-12">
-                            <div class="alert alert-danger p-3 mb-2 rounded-1 border-2 text-danger font-bold text-uppercase fs-11 shadow-lg" style="background: rgba(220, 53, 69, 0.2) !important; border-color: #dc3545 !important; color: #ff6b6b !important;">
-                                <i class="fa fa-exclamation-triangle fs-16 me-2"></i> <span x-text="validationError"></span>
-                            </div>
-                        </div>
-                    </template>
-
-                    <div :class="isWrapSelected ? 'col-lg-7' : 'col-lg-12'">
-                        <div class="row g-3 justify-content-center">
-                            @forelse($frontendPrices as $fp)
-                            <div class="{{ $this->isWrapSelected ? 'col-md-6' : 'col-md-4' }}" wire:key="fp-card-{{ $fp->id }}">
-                                <div @click="selectFrontendPrice({{ $fp->id }})"
-                                     class="wizard-card text-center p-4"
-                                     :class="{ 'active': selectedFpId == {{ $fp->id }} }"
-                                     style="min-height: 220px; border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                                    <img src="{{ $fp->resolved_image }}" alt="{{ $fp->resolved_name }}" class="img-fluid mb-3" style="max-height: 90px; object-fit: contain;">
-                                    <h3 class="fs-16 text-white font-black mb-1 uppercase" style="color: #fff !important;">
-                                        @if(str_contains(strtolower($fp->name), 'piccola') || str_contains(strtolower($fp->name), 'small') || str_contains(strtolower($fp->name), 'vog'))
-                                            {{ __('front.small_car_title') }}
-                                        @elseif(str_contains(strtolower($fp->name), 'media') || str_contains(strtolower($fp->name), 'medium') || str_contains(strtolower($fp->name), 'mesm'))
-                                            {{ __('front.medium_car_title') }}
-                                        @elseif(str_contains(strtolower($fp->name), 'grande') || str_contains(strtolower($fp->name), 'large') || str_contains(strtolower($fp->name), 'madh'))
-                                            {{ __('front.large_car_title') }}
-                                        @else
-                                            {{ $fp->name }}
-                                        @endif
-                                    </h3>
-                                    <p class="fs-11 text-gray-400 mb-0" style="color: #aaa !important;">
-                                        @if(str_contains(strtolower($fp->name), 'piccola') || str_contains(strtolower($fp->name), 'small') || str_contains(strtolower($fp->name), 'vog'))
-                                            {{ __('front.small_car_desc') }}
-                                        @elseif(str_contains(strtolower($fp->name), 'media') || str_contains(strtolower($fp->name), 'medium') || str_contains(strtolower($fp->name), 'mesm'))
-                                            {{ __('front.medium_car_desc') }}
-                                        @elseif(str_contains(strtolower($fp->name), 'grande') || str_contains(strtolower($fp->name), 'large') || str_contains(strtolower($fp->name), 'madh'))
-                                            {{ __('front.large_car_desc') }}
-                                        @else
-                                            {{ $fp->notes }}
-                                        @endif
-                                    </p>
-                                </div>
-                            </div>
-                            @empty
-                            <div class="col-12 text-center text-gray-400 font-bold p-8">
-                                Çmimet e paketave po përditësohen.
-                            </div>
-                            @endforelse
-                        </div>
-                    </div>
-
-                    <div class="col-lg-5 animate-fadeIn" x-show="isWrapSelected" x-transition:enter="transition ease-out duration-300">
-                        <div class="p-4 bg-dark-2 rounded-1 shadow-2xl transition-all" style="border: 2px solid #28a745 !important;">
-                            <h5 class="text-white text-uppercase tracking-widest fs-10 mb-4 flex align-items-center gap-2">
+                    @if($this->isWrapSelected)
+                    <div class="col-lg-5 animate-fadeIn">
+                        <div class="p-4 bg-dark-2 rounded-1 shadow-2xl transition-all" style="border: 2px solid {{ ($validationError && !$material_id) ? '#dc3545' : '#28a745' }} !important; {{ ($validationError && !$material_id) ? 'box-shadow: 0 0 25px rgba(220, 53, 69, 0.5) !important;' : '' }}">
+                            <h5 class="{{ ($validationError && !$material_id) ? 'text-danger' : 'text-white' }} text-uppercase tracking-widest fs-10 mb-4 flex align-items-center gap-2">
+                                @if($validationError && !$material_id)
+                                    <i class="fa fa-exclamation-circle text-danger me-1"></i>
+                                @endif
                                 {{ __('front.choose_wrap') }}
                             </h5>
                             <div class="row g-2">
                                 @foreach($materials as $mat)
-                                <div class="col-6" wire:key="mat-card-{{ $mat->id }}">
-                                    <div @click="selectMaterial({{ $mat->id }})" class="wizard-card p-2" :class="{ 'active': selectedMaterialId == {{ $mat->id }} }" style="min-height: 50px; cursor: pointer;">
+                                <div class="col-6">
+                                    <div wire:click="selectMaterial({{ $mat->id }})" class="wizard-card p-2 {{ $material_id == $mat->id ? 'active' : '' }}" style="min-height: 50px; {{ ($validationError && !$material_id) ? 'border-color: rgba(220, 53, 69, 0.5) !important;' : '' }}">
                                         <h4 class="fs-10 mb-1 text-white">{{ $mat->name }}</h4>
                                         <span class="text-[#28a745] font-black fs-9" style="color: #28a745 !important;">{{ $mat->brand ? $mat->brand : '3M / Avery' }}</span>
                                     </div>
@@ -387,22 +669,23 @@
                             </div>
                         </div>
                     </div>
+                    @endif
 
                     <div class="col-12 mt-4">
-                        <div class="price-estimate-container border border-white/5 rounded-1 p-3 m-0 d-flex align-items-center justify-content-between">
+                        <div class="price-estimate-container border border-white/5 rounded-1 p-3 m-0">
                             <div>
-                                <span class="text-[9px] text-gray-500 uppercase tracking-widest block">{{ __('front.estimated_total') }}</span>
-                                <div class="text-3xl font-black text-white" x-text="computedPriceDisplay"></div>
+                                <span class="text-[9px] text-gray-500 uppercase tracking-widest">{{ __('front.estimated_total') }}</span>
+                                <div class="text-3xl font-black text-white">{{ $this->estimatedPriceDisplay }}</div>
                             </div>
-                            <button @click="goToStep(3)" class="btn-main fx-slide px-8 py-2">
-                                <span>{{ __('front.continue_to_contact') }} <i class="fa fa-arrow-right ms-2"></i></span>
-                            </button>
+                            <button wire:click="goToStep(3)" class="btn-main fx-slide px-8 py-2 {{ (empty($selected_services) && !$material_id) || !$body_type_id ? 'opacity-50 pointer-events-none' : '' }}"><span>{{ __('front.continue_to_contact') }} <i class="fa fa-arrow-right ms-2"></i></span></button>
                         </div>
                     </div>
                 </div>
+                @endif
 
                 {{-- STEP 3: CONTACT --}}
-                <div x-show="step == 3" class="row justify-content-center animate-fadeIn mt-2">
+                @if($step == 3)
+                <div class="row justify-content-center animate-fadeIn mt-2">
                     <div class="col-lg-10">
                         <div class="p-30 bg-dark-2 rounded-1 section-padding-mobile" style="padding: 25px !important;">
                             <h2 class="mb-3 fs-24">{{ __('front.your_data') }}</h2>
@@ -420,103 +703,58 @@
                         </div>
                     </div>
                 </div>
+                @endif
             @endif
         </div>
 
         {{-- STICKY FOOTER (MOBILE ONLY) --}}
-        @if(!$success)
-        <div class="sticky-action-bar animate-fadeInUp" x-show="step == 2">
+        @if(!$success && $step == 2)
+        <div class="sticky-action-bar animate-fadeInUp">
             <div class="text-start">
                 <span class="text-[9px] text-gray-500 uppercase tracking-widest block">{{ __('front.total') ?? 'Totali' }}</span>
-                <span class="text-xl font-black text-white" x-text="computedPriceDisplay"></span>
+                <span class="text-xl font-black text-white">€{{ number_format($this->estimatedPrice, 0) }}</span>
             </div>
-            <button @click="goToStep(3)" class="btn-main fx-slide" style="padding: 10px 20px;">
+            <button wire:click="goToStep(3)" class="btn-main fx-slide {{ (empty($selected_services) && !$material_id) || !$body_type_id ? 'opacity-50 pointer-events-none' : '' }}" style="padding: 10px 20px;">
                 <span>{{ __('front.continue') ?? 'Vazhdo' }} <i class="fa fa-arrow-right ms-2"></i></span>
             </button>
         </div>
         @endif
     </section>
 
-    {{-- WHY WRAP SECTION --}}
-    <section class="bg-dark-2 pt-16 pb-16 text-white border-t border-b border-white/5">
-        <div class="container">
-            <div class="row justify-content-center text-center mb-10">
-                <div class="col-lg-8">
-                    <div class="subtitle text-[#28a745] font-black uppercase tracking-widest text-xs mb-2">{{ __('front.personalize') }}</div>
-                    <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-white mb-3">{{ __('front.why_wrap_title') }}</h2>
-                </div>
-            </div>
-
-            <div class="row g-4">
-                <div class="col-lg-4 col-md-6">
-                    <div class="p-6 bg-dark-1 rounded-2 border border-white/5 h-100">
-                        <div class="size-12 rounded-xl bg-[#28a745]/10 border border-[#28a745]/30 flex items-center justify-center text-[#28a745] mb-4 text-xl">
-                            <i class="fa fa-shield-alt"></i>
-                        </div>
-                        <h4 class="text-lg font-black uppercase text-white mb-2">{{ __('front.benefit_1_title') }}</h4>
-                        <p class="text-gray-400 text-xs leading-relaxed mb-0">{{ __('front.benefit_1_desc') }}</p>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="p-6 bg-dark-1 rounded-2 border border-white/5 h-100">
-                        <div class="size-12 rounded-xl bg-[#28a745]/10 border border-[#28a745]/30 flex items-center justify-center text-[#28a745] mb-4 text-xl">
-                            <i class="fa fa-paint-brush"></i>
-                        </div>
-                        <h4 class="text-lg font-black uppercase text-white mb-2">{{ __('front.benefit_2_title') }}</h4>
-                        <p class="text-gray-400 text-xs leading-relaxed mb-0">{{ __('front.benefit_2_desc') }}</p>
-                    </div>
-                </div>
-
-                <div class="col-lg-4 col-md-6">
-                    <div class="p-6 bg-dark-1 rounded-2 border border-white/5 h-100">
-                        <div class="size-12 rounded-xl bg-[#28a745]/10 border border-[#28a745]/30 flex items-center justify-center text-[#28a745] mb-4 text-xl">
-                            <i class="fa fa-gem"></i>
-                        </div>
-                        <h4 class="text-lg font-black uppercase text-white mb-2">{{ __('front.benefit_3_title') }}</h4>
-                        <p class="text-gray-400 text-xs leading-relaxed mb-0">{{ __('front.benefit_3_desc') }}</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     {{-- FAQ SECTION --}}
-    <section class="pt-16 pb-16 bg-dark-1 text-white">
+    <section class="no-top">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-8 text-center">
-                    <div class="subtitle text-[#28a745] font-black uppercase tracking-widest text-xs mb-2">{{ __('front.personalize') }}</div>
-                    <h2 class="text-3xl md:text-5xl font-black uppercase tracking-tight text-white mb-8">{{ __('front.faq_title') }}</h2>
+                    <div class="subtitle">{{ __('front.personalize') }}</div>
+                    <h2>{{ __('front.faq_title') }}</h2>
+                    <div class="spacer-single"></div>
 
                     <div class="accordion s2" x-data="{ active: 1 }">
-                        <div class="accordion-section mb-3">
-                            <div class="accordion-section-title p-4 bg-dark-2 rounded-1 font-bold cursor-pointer text-start text-white flex justify-between items-center" :class="{ 'active': active === 1 }" @click.stop="active = (active === 1 ? null : 1)">
-                                <span>{{ __('front.faq_1_q') }}</span>
-                                <i class="fa" :class="active === 1 ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                        <div class="accordion-section">
+                            <div class="accordion-section-title" :class="{ 'active': active === 1 }" @click.stop="active = (active === 1 ? null : 1)">
+                                {{ __('front.faq_1_q') }}
                             </div>
-                            <div class="accordion-section-content p-4 bg-dark-2/50 rounded-b-1 text-start text-gray-400 text-sm" x-show="active === 1" x-transition>
-                                <p class="mb-0">{{ __('front.faq_1_a') }}</p>
-                            </div>
-                        </div>
-
-                        <div class="accordion-section mb-3">
-                            <div class="accordion-section-title p-4 bg-dark-2 rounded-1 font-bold cursor-pointer text-start text-white flex justify-between items-center" :class="{ 'active': active === 2 }" @click.stop="active = (active === 2 ? null : 2)">
-                                <span>{{ __('front.faq_2_q') }}</span>
-                                <i class="fa" :class="active === 2 ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
-                            </div>
-                            <div class="accordion-section-content p-4 bg-dark-2/50 rounded-b-1 text-start text-gray-400 text-sm" x-show="active === 2" x-transition>
-                                <p class="mb-0">{{ __('front.faq_2_a') }}</p>
+                            <div class="accordion-section-content" :class="{ 'show-active': active === 1 }">
+                                <p>{{ __('front.faq_1_a') }}</p>
                             </div>
                         </div>
 
                         <div class="accordion-section">
-                            <div class="accordion-section-title p-4 bg-dark-2 rounded-1 font-bold cursor-pointer text-start text-white flex justify-between items-center" :class="{ 'active': active === 3 }" @click.stop="active = (active === 3 ? null : 3)">
-                                <span>{{ __('front.faq_3_q') }}</span>
-                                <i class="fa" :class="active === 3 ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+                            <div class="accordion-section-title" :class="{ 'active': active === 2 }" @click.stop="active = (active === 2 ? null : 2)">
+                                {{ __('front.faq_2_q') }}
                             </div>
-                            <div class="accordion-section-content p-4 bg-dark-2/50 rounded-b-1 text-start text-gray-400 text-sm" x-show="active === 3" x-transition>
-                                <p class="mb-0">{{ __('front.faq_3_a') }}</p>
+                            <div class="accordion-section-content" :class="{ 'show-active': active === 2 }">
+                                <p>{{ __('front.faq_2_a') }}</p>
+                            </div>
+                        </div>
+
+                        <div class="accordion-section">
+                            <div class="accordion-section-title" :class="{ 'active': active === 3 }" @click.stop="active = (active === 3 ? null : 3)">
+                                {{ __('front.faq_3_q') }}
+                            </div>
+                            <div class="accordion-section-content" :class="{ 'show-active': active === 3 }">
+                                <p>{{ __('front.faq_3_a') }}</p>
                             </div>
                         </div>
                     </div>
@@ -525,23 +763,78 @@
         </div>
     </section>
 
-    {{-- BRANDS WE TRUST SECTION --}}
-    @if(!$materialBrands->isEmpty())
-    <section class="py-12 bg-dark-2 border-t border-white/5">
+    {{-- CONTACT SECTION --}}
+    <section id="contact" class="no-top">
         <div class="container">
-            <div class="text-center mb-8">
-                <span class="text-xs font-black uppercase tracking-widest text-gray-400">{{ __('front.brands_title') }}</span>
-            </div>
-            <div class="row align-items-center justify-content-center g-4">
-                @foreach($materialBrands as $b)
-                <div class="col-lg-2 col-md-3 col-6 text-center">
-                    <div class="p-3 bg-dark-1/50 rounded-2 border border-white/5 hover:border-[#28a745]/30 transition-all">
-                        <span class="text-sm font-black uppercase text-gray-300 tracking-wider">{{ $b->name }}</span>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-12 text-center">
+                    <div class="subtitle">{{ __('front.contact') }}</div>
+                    <h2>{{ __('front.contact_title') }}</h2>
+                </div>
+                <div class="col-lg-10">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="feature-box f-boxed style-3 text-center p-4" style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px;">
+                                <i class="bg-color i-circle fa fa-location-dot mb-3"></i>
+                                <div class="text">
+                                    <h4 class="text-white font-bold mb-2" style="color: #ffffff !important; font-size: 16px !important; font-weight: 800 !important;">{{ __('front.visit_us') }}</h4>
+                                    <p class="text-white mb-0" style="color: #ffffff !important; font-size: 15px !important; font-weight: 700 !important; opacity: 1 !important; line-height: 1.4;">Viale della repubblica 30,<br>Melegnano 20077</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="feature-box f-boxed style-3 text-center p-4" style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px;">
+                                <i class="bg-color i-circle fa fa-phone mb-3"></i>
+                                <div class="text">
+                                    <h4 class="text-white font-bold mb-2" style="color: #ffffff !important; font-size: 16px !important; font-weight: 800 !important;">{{ __('front.call_us') }}</h4>
+                                    <a href="tel:+393248019211" class="text-white text-decoration-none" style="color: #ffffff !important; font-size: 15px !important; font-weight: 700 !important; opacity: 1 !important;">+39 324 801 9211</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="feature-box f-boxed style-3 text-center p-4" style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 8px;">
+                                <i class="bg-color i-circle fa fa-envelope mb-3"></i>
+                                <div class="text">
+                                    <h4 class="text-white font-bold mb-2" style="color: #ffffff !important; font-size: 16px !important; font-weight: 800 !important;">{{ __('front.message_us') }}</h4>
+                                    <a href="mailto:gemellicargarage@gmail.com" class="text-white text-decoration-none block mb-1" style="color: #ffffff !important; font-size: 14px !important; font-weight: 700 !important; opacity: 1 !important;">gemellicargarage@gmail.com</a>
+                                    <a href="mailto:info@gemellicargarage.it" class="text-white text-decoration-none block" style="color: #ffffff !important; font-size: 14px !important; font-weight: 700 !important; opacity: 1 !important;">info@gemellicargarage.it</a>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                @endforeach
+                <div class="col-lg-12 mt-5">
+                    <div class="rounded-1 overflow-hidden" style="height: 400px; filter: grayscale(1) invert(1);">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2801.344405370425!2d9.324321676646875!3d45.35821037107238!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4786d708f51a7005%3A0x8673a5a4b7f87c8d!2sViale%20della%20Repubblica%2C%2030%2C%2020077%20Melegnano%20MI%2C%20Italy!5e0!3m2!1sen!2s!4v1710000000000!5m2!1sen!2s" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
-    @endif
+
+    <script>
+        function scrollToConfigurator() {
+            const element = document.getElementById('configurator');
+            if (element) {
+                const offset = 80; // Offset for potential sticky header
+                const bodyRect = document.body.getBoundingClientRect().top;
+                const elementRect = element.getBoundingClientRect().top;
+                const elementPosition = elementRect - bodyRect;
+                const offsetPosition = elementPosition - offset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        document.addEventListener('livewire:init', () => {
+           Livewire.on('scroll-to-configurator', () => {
+               scrollToConfigurator();
+           });
+        });
+    </script>
+
+
 </div>
