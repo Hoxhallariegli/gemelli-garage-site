@@ -87,7 +87,7 @@
                     <p class="text-[10px] lg:text-xs text-gray-700 dark:text-gray-300 font-black uppercase tracking-tight line-clamp-2">
                         {{ $isEditing ? __('admin.Click to replace current file') : __('admin.Click or Drag to Upload') }}
                     </p>
-                    <p class="text-[7px] lg:text-[9px] text-gray-400 font-bold uppercase mt-1 lg:mt-2 italic">Max 15MB • JPG, PNG, WEBP</p>
+                    <p class="text-[7px] lg:text-[9px] text-gray-400 font-bold uppercase mt-1 lg:mt-2 italic">Max 15MB • JPG, PNG, WEBP, SVG, TIFF</p>
                 </div>
                 <input type="file" {{ $attributes }} class="hidden" id="{{ $id }}" />
             </label>
