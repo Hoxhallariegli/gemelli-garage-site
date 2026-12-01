@@ -7,13 +7,13 @@
             @forelse($item->body_types_list as $btName)
                 <span class="px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 text-[9px] font-bold uppercase">{{ $btName }}</span>
             @empty
-                <span class="text-xs text-gray-400 italic">Të gjitha</span>
+                <span class="text-xs text-gray-400 italic">{{ __('frontend-prices.All Categories') }}</span>
             @endforelse
         </div>
     </td>
     <td class="px-6 py-5 text-center">
         <x-badge :variant="$item->active ? 'success' : 'danger'">
-            {{ $item->active ? __('Aktiv') : __('Jo aktiv') }}
+            {{ $item->active ? __('frontend-prices.Active Status') : __('frontend-prices.Inactive Status') }}
         </x-badge>
     </td>
     <td class="px-6 py-5 text-right !transition-none">

@@ -13,15 +13,15 @@
         <form wire:submit.prevent="update" class="space-y-8">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
                 <div class="space-y-6">
-                    <x-form.input name="name" type="text" wire:model="name" label="Emri i Paketës / Grupit (p.sh. Auto Piccola / Makinë e Vogël)" class="dark:bg-gray-900" />
+                    <x-form.input name="name" type="text" wire:model="name" :label="__('frontend-prices.Name')" :placeholder="__('frontend-prices.Name Placeholder')" class="dark:bg-gray-900" />
 
                     <div class="grid grid-cols-2 gap-4">
-                        <x-form.input name="min_price" type="number" step="1" wire:model="min_price" label="Çmimi Min (€)" class="dark:bg-gray-900" />
-                        <x-form.input name="max_price" type="number" step="1" wire:model="max_price" label="Çmimi Max (€)" class="dark:bg-gray-900" />
+                        <x-form.input name="min_price" type="number" step="1" wire:model="min_price" :label="__('frontend-prices.Min Price')" class="dark:bg-gray-900" />
+                        <x-form.input name="max_price" type="number" step="1" wire:model="max_price" :label="__('frontend-prices.Max Price')" class="dark:bg-gray-900" />
                     </div>
 
                     <div class="space-y-3 pt-4 border-t border-gray-100 dark:border-gray-700">
-                        <label class="block text-xs font-bold uppercase tracking-widest text-gray-700 dark:text-gray-300">Zgjidh Kategoritë e Makinave (BodyTypes)</label>
+                        <label class="block text-xs font-bold uppercase tracking-widest text-gray-700 dark:text-gray-300">{{ __('frontend-prices.Select Categories') }}</label>
                         <div class="grid grid-cols-2 gap-3 max-h-60 overflow-y-auto p-4 rounded-2xl bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-700">
                             @foreach($allBodyTypes as $bt)
                                 <label wire:key="bt-check-{{ $bt->id }}" class="flex items-center gap-2 cursor-pointer p-2 rounded-xl hover:bg-white dark:hover:bg-gray-800 transition">
@@ -34,9 +34,9 @@
                 </div>
 
                 <div class="space-y-6">
-                    <x-form.textarea name="notes" wire:model="notes" label="Përshkrimi / Shënime" class="dark:bg-gray-900" rows="5" />
+                    <x-form.textarea name="notes" wire:model="notes" :label="__('frontend-prices.Notes')" :placeholder="__('frontend-prices.Notes Placeholder')" class="dark:bg-gray-900" rows="5" />
                     <div class="pt-4">
-                        <x-form.checkbox name="active" wire:model="active" label="Aktiv në Uebsajt (Frontend Active)" />
+                        <x-form.checkbox name="active" wire:model="active" :label="__('frontend-prices.Active')" />
                     </div>
                 </div>
             </div>
