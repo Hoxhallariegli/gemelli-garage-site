@@ -88,6 +88,9 @@
 @can('view_body_types')
     <x-nav.link route="admin.body-types.index" icon="rectangle-group">{{ __('body-types.BodyTypes') }}</x-nav.link>
 @endcan
+@can('view_frontend_prices')
+    <x-nav.link route="admin.frontend-prices.index" icon="tag">{{ __('frontend-prices.FrontendPrices') }}</x-nav.link>
+@endcan
 
 @if(can('view_system_settings') || can('view_roles') || can('view_audit_trails') || can('view_ai_assistant') || can('view_languages'))
     <x-nav.divider>{{ __('admin.Settings') }}</x-nav.divider>
@@ -121,6 +124,3 @@
     <x-nav.link route="admin.users.index" icon="users">{{ __('admin.Users') }}</x-nav.link>
 @endcan
 
-@can('view_frontend_prices')
-    <x-nav.link route="admin.frontend-prices.index" icon="tag">{{ __('frontend-prices.FrontendPrices') }}</x-nav.link>
-@endcan
