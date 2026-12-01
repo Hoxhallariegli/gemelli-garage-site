@@ -37,6 +37,7 @@ class PermissionSeeder extends Seeder
             'VehicleBrands' => 'vehicle_brands',
             'VehicleModels' => 'vehicle_models',
             'BodyTypes' => 'body_types',
+            'FrontendPrices' => 'frontend_prices',
             'Users' => 'users',
             'Roles' => 'roles',
             'AuditTrails' => 'audit_trails',
