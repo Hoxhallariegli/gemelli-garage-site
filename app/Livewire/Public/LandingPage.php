@@ -18,7 +18,8 @@ class LandingPage extends Component
     // Form Data
     public $brand;
     public $model;
-    public $body_type_id;
+    public $body_type_id = 3;
+    public $selected_size = 'small'; // 'small', 'medium', 'large'
     public $selected_services = [];
     public $material_id;
     public $name, $email, $phone, $message;
@@ -28,10 +29,35 @@ class LandingPage extends Component
     public $success = false;
     public $validationError = null;
 
+    public function selectVehicleSize($size)
+    {
+        $this->selected_size = $size;
+        $this->validationError = null;
+
+        $map = [
+            'small' => 3,  // Hatchback / Small
+            'medium' => 1, // Sedan / Medium
+            'large' => 2,  // SUV / Large
+        ];
+
+        $this->body_type_id = $map[$size] ?? 3;
+        $this->step = 2;
+        $this->dispatch('scroll-to-configurator');
+    }
+
     public function selectBodyType($id)
     {
         $this->body_type_id = $id;
         $this->validationError = null;
+
+        if (in_array($id, [3, 5, 9, 17, 18])) {
+            $this->selected_size = 'small';
+        } elseif (in_array($id, [1, 6, 7, 8])) {
+            $this->selected_size = 'medium';
+        } else {
+            $this->selected_size = 'large';
+        }
+
         $this->step = 2;
         $this->dispatch('scroll-to-configurator');
     }
@@ -101,24 +127,31 @@ class LandingPage extends Component
         $maxTotal = 0;
         $hasRange = false;
 
+        $sizeRanges = [
+            'small' => ['min' => 1000, 'max' => 1300],
+            'medium' => ['min' => 1300, 'max' => 1700],
+            'large' => ['min' => 1700, 'max' => 2300],
+        ];
+
+        if ($this->body_type_id) {
+            $bt = \App\Models\BodyType::find($this->body_type_id);
+            if ($bt && (float)$bt->min_price > 0 && (float)$bt->max_price > 0) {
+                $sizeRanges[$this->selected_size] = [
+                    'min' => (float)$bt->min_price,
+                    'max' => (float)$bt->max_price
+                ];
+            }
+        }
+
+        $activeRange = $sizeRanges[$this->selected_size] ?? $sizeRanges['small'];
+
         foreach ($this->selected_services as $sId) {
             $service = Service::find($sId);
             if ($service) {
                 if (str_contains(strtolower($service->name), 'wrap')) {
                     $hasRange = true;
-                    if ($this->body_type_id) {
-                        $bt = \App\Models\BodyType::find($this->body_type_id);
-                        if ($bt) {
-                            $minTotal += $bt->min_wrap_price;
-                            $maxTotal += $bt->max_wrap_price;
-                        } else {
-                            $minTotal += (float) $service->base_price;
-                            $maxTotal += (float) $service->base_price * 1.3;
-                        }
-                    } else {
-                        $minTotal += (float) $service->base_price;
-                        $maxTotal += (float) $service->base_price * 1.3;
-                    }
+                    $minTotal += $activeRange['min'];
+                    $maxTotal += $activeRange['max'];
                 } else {
                     $minTotal += (float) $service->base_price;
                     $maxTotal += (float) $service->base_price;
@@ -126,19 +159,18 @@ class LandingPage extends Component
             }
         }
 
-        if ($this->material_id && $this->body_type_id) {
+        if ($this->material_id) {
             $hasRange = true;
-            $bt = \App\Models\BodyType::find($this->body_type_id);
             $material = Material::find($this->material_id);
-            if ($bt && $material) {
-                $matAdd = ($bt->wrap_meters * $material->sell_price);
-                if ($minTotal == 0) {
-                    $minTotal = $bt->min_wrap_price + $matAdd;
-                    $maxTotal = $bt->max_wrap_price + $matAdd;
-                } else {
-                    $minTotal += $matAdd;
-                    $maxTotal += $matAdd;
-                }
+            $bt = \App\Models\BodyType::find($this->body_type_id);
+            $matAdd = ($bt ? $bt->wrap_meters : 15) * ($material ? $material->sell_price : 0);
+
+            if ($minTotal == 0) {
+                $minTotal = $activeRange['min'] + $matAdd;
+                $maxTotal = $activeRange['max'] + $matAdd;
+            } else {
+                $minTotal += $matAdd;
+                $maxTotal += $matAdd;
             }
         }
 
@@ -146,6 +178,7 @@ class LandingPage extends Component
             'min' => $minTotal,
             'max' => $maxTotal,
             'has_range' => $hasRange && ($maxTotal > $minTotal),
+            'active_range' => $activeRange,
         ];
     }
 

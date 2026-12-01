@@ -578,21 +578,55 @@
                     </div>
                 </div>
                 @endif
-                {{-- STEP 1: VEHICLE TYPE --}}
+                {{-- STEP 1: VEHICLE SIZE SELECTION --}}
                 @if($step == 1)
-                <div class="row g-3 animate-fadeIn justify-content-center">
-                    <div class="col-12 text-center mb-3">
+                <div class="row g-4 animate-fadeIn justify-content-center">
+                    <div class="col-12 text-center mb-4">
                         <div class="subtitle">{{ __('front.personalize') }}</div>
                         <h2 class="fs-32">{{ __('front.step_1_title') }}</h2>
                     </div>
-                    @foreach($bodyTypes as $bt)
-                    <div class="col-lg-2 col-md-3 col-6">
-                        <div wire:click="selectBodyType({{ $bt->id }})" class="wizard-card {{ $body_type_id == $bt->id ? 'active' : '' }}" style="padding: 10px;">
-                            <img src="{{ $bt->resolved_image }}" alt="{{ $bt->name }}" width="100" height="60" loading="lazy" decoding="async" class="img-fluid" style="max-width: 100px; height: auto;">
-                            <h4 class="fs-10">{{ $bt->name }}</h4>
+
+                    {{-- Small Car --}}
+                    <div class="col-lg-4 col-md-4 col-12">
+                        <div wire:click="selectVehicleSize('small')"
+                             class="wizard-card text-center p-4 {{ $selected_size == 'small' ? 'active' : '' }}"
+                             style="min-height: 230px; border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                            <img src="{{ asset('body_types/hatchback.webp') }}" alt="{{ __('front.small_car_title') }}" class="img-fluid mb-3" style="max-height: 95px; object-fit: contain;">
+                            <h3 class="fs-18 text-white font-black mb-1 uppercase" style="color: #fff !important;">{{ __('front.small_car_title') }}</h3>
+                            <p class="fs-11 text-gray-400 mb-3" style="color: #aaa !important;">{{ __('front.small_car_desc') }}</p>
+                            <div class="inline-block px-3 py-1.5 rounded-full text-emerald-400 font-black text-xs" style="background: rgba(40, 167, 69, 0.15); border: 1px solid rgba(40, 167, 69, 0.4); color: #28a745 !important;">
+                                Wrap: €1,000 - €1,300
+                            </div>
                         </div>
                     </div>
-                    @endforeach
+
+                    {{-- Medium Car --}}
+                    <div class="col-lg-4 col-md-4 col-12">
+                        <div wire:click="selectVehicleSize('medium')"
+                             class="wizard-card text-center p-4 {{ $selected_size == 'medium' ? 'active' : '' }}"
+                             style="min-height: 230px; border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                            <img src="{{ asset('body_types/sedan_reference.webp') }}" alt="{{ __('front.medium_car_title') }}" class="img-fluid mb-3" style="max-height: 95px; object-fit: contain;">
+                            <h3 class="fs-18 text-white font-black mb-1 uppercase" style="color: #fff !important;">{{ __('front.medium_car_title') }}</h3>
+                            <p class="fs-11 text-gray-400 mb-3" style="color: #aaa !important;">{{ __('front.medium_car_desc') }}</p>
+                            <div class="inline-block px-3 py-1.5 rounded-full text-emerald-400 font-black text-xs" style="background: rgba(40, 167, 69, 0.15); border: 1px solid rgba(40, 167, 69, 0.4); color: #28a745 !important;">
+                                Wrap: €1,300 - €1,700
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- Large Car --}}
+                    <div class="col-lg-4 col-md-4 col-12">
+                        <div wire:click="selectVehicleSize('large')"
+                             class="wizard-card text-center p-4 {{ $selected_size == 'large' ? 'active' : '' }}"
+                             style="min-height: 230px; border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                            <img src="{{ asset('body_types/small_suv.webp') }}" alt="{{ __('front.large_car_title') }}" class="img-fluid mb-3" style="max-height: 95px; object-fit: contain;">
+                            <h3 class="fs-18 text-white font-black mb-1 uppercase" style="color: #fff !important;">{{ __('front.large_car_title') }}</h3>
+                            <p class="fs-11 text-gray-400 mb-3" style="color: #aaa !important;">{{ __('front.large_car_desc') }}</p>
+                            <div class="inline-block px-3 py-1.5 rounded-full text-emerald-400 font-black text-xs" style="background: rgba(40, 167, 69, 0.15); border: 1px solid rgba(40, 167, 69, 0.4); color: #28a745 !important;">
+                                Wrap: €1,700 - €2,300
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 @endif
 
