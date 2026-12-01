@@ -35,40 +35,46 @@ class BodyType extends Model
 
     public function getMinWrapPriceAttribute(): float
     {
-        if (isset($this->attributes['min_price']) && (float)$this->attributes['min_price'] > 0) {
-            return (float) $this->attributes['min_price'];
-        }
+        try {
+            $val = $this->getAttributeValue('min_price');
+            if ($val !== null && (float)$val > 0) {
+                return (float) $val;
+            }
+        } catch (\Throwable $e) {}
 
-        $name = strtolower($this->name);
+        $name = strtolower($this->name ?? '');
 
-        if (str_contains($name, 'micro') || str_contains($name, 'city')) return 1000.0;
+        if (str_contains($name, 'micro') || str_contains($name, 'city') || str_contains($name, 'vogël') || str_contains($name, 'small') || str_contains($name, 'piccola')) return 1000.0;
         if (str_contains($name, 'hatchback') || str_contains($name, 'convertible')) return 1200.0;
         if (str_contains($name, 'coupe') || str_contains($name, 'sports')) return 1400.0;
-        if (str_contains($name, 'sedan') || str_contains($name, 'wagon')) return 1500.0;
-        if (str_contains($name, 'suv') || str_contains($name, 'crossover') || str_contains($name, 'pickup')) return 1800.0;
+        if (str_contains($name, 'sedan') || str_contains($name, 'wagon') || str_contains($name, 'mesme') || str_contains($name, 'medium') || str_contains($name, 'media')) return 1300.0;
+        if (str_contains($name, 'suv') || str_contains($name, 'crossover') || str_contains($name, 'pickup') || str_contains($name, 'madhe') || str_contains($name, 'large') || str_contains($name, 'grande')) return 1700.0;
         if (str_contains($name, 'mpv') || str_contains($name, 'small van')) return 2000.0;
         if (str_contains($name, 'large van') || str_contains($name, 'truck')) return 2400.0;
 
-        return 1400.0;
+        return 1300.0;
     }
 
     public function getMaxWrapPriceAttribute(): float
     {
-        if (isset($this->attributes['max_price']) && (float)$this->attributes['max_price'] > 0) {
-            return (float) $this->attributes['max_price'];
-        }
+        try {
+            $val = $this->getAttributeValue('max_price');
+            if ($val !== null && (float)$val > 0) {
+                return (float) $val;
+            }
+        } catch (\Throwable $e) {}
 
-        $name = strtolower($this->name);
+        $name = strtolower($this->name ?? '');
 
-        if (str_contains($name, 'micro') || str_contains($name, 'city')) return 1300.0;
+        if (str_contains($name, 'micro') || str_contains($name, 'city') || str_contains($name, 'vogël') || str_contains($name, 'small') || str_contains($name, 'piccola')) return 1300.0;
         if (str_contains($name, 'hatchback') || str_contains($name, 'convertible')) return 1500.0;
         if (str_contains($name, 'coupe') || str_contains($name, 'sports')) return 1800.0;
-        if (str_contains($name, 'sedan') || str_contains($name, 'wagon')) return 1900.0;
-        if (str_contains($name, 'suv') || str_contains($name, 'crossover') || str_contains($name, 'pickup')) return 2300.0;
+        if (str_contains($name, 'sedan') || str_contains($name, 'wagon') || str_contains($name, 'mesme') || str_contains($name, 'medium') || str_contains($name, 'media')) return 1700.0;
+        if (str_contains($name, 'suv') || str_contains($name, 'crossover') || str_contains($name, 'pickup') || str_contains($name, 'madhe') || str_contains($name, 'large') || str_contains($name, 'grande')) return 2300.0;
         if (str_contains($name, 'mpv') || str_contains($name, 'small van')) return 2500.0;
         if (str_contains($name, 'large van') || str_contains($name, 'truck')) return 3000.0;
 
-        return 1800.0;
+        return 1700.0;
     }
 
     public function getResolvedImageAttribute(): string
@@ -78,15 +84,15 @@ class BodyType extends Model
         if (!empty($this->image) && file_exists(public_path($this->image))) {
             $path = public_path($this->image);
         } else {
-            $name = strtolower($this->name);
+            $name = strtolower($this->name ?? '');
 
             if (str_contains($name, 'convertible') || str_contains($name, 'cabrio')) {
                 $path = public_path('body_types/convertible.webp');
             } elseif (str_contains($name, 'coupe') || str_contains($name, 'sports') || str_contains($name, 'supercar') || str_contains($name, 'hypercar') || str_contains($name, 'targa') || str_contains($name, 'liftback') || str_contains($name, 'fastback') || str_contains($name, 'roadster') || str_contains($name, 'shooting')) {
                 $path = public_path('body_types/coupe.webp');
-            } elseif (str_contains($name, 'hatchback') || str_contains($name, 'city') || str_contains($name, 'micro')) {
+            } elseif (str_contains($name, 'hatchback') || str_contains($name, 'city') || str_contains($name, 'micro') || str_contains($name, 'vogël') || str_contains($name, 'small') || str_contains($name, 'piccola')) {
                 $path = public_path('body_types/hatchback.webp');
-            } elseif (str_contains($name, 'suv') || str_contains($name, 'crossover') || str_contains($name, 'off-road')) {
+            } elseif (str_contains($name, 'suv') || str_contains($name, 'crossover') || str_contains($name, 'off-road') || str_contains($name, 'madhe') || str_contains($name, 'large') || str_contains($name, 'grande')) {
                 $path = public_path('body_types/small_suv.webp');
             } elseif (str_contains($name, 'pickup') || str_contains($name, 'pick-up')) {
                 $path = public_path('body_types/pickup_truck.webp');
