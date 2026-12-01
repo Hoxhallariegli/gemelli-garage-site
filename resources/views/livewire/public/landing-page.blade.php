@@ -603,7 +603,7 @@
                                     {{ $fp->name }}
                                 @endif
                             </h3>
-                            <p class="fs-11 text-gray-400 mb-3" style="color: #aaa !important;">
+                            <p class="fs-11 text-gray-400 mb-0" style="color: #aaa !important;">
                                 @if(str_contains(strtolower($fp->name), 'piccola') || str_contains(strtolower($fp->name), 'small') || str_contains(strtolower($fp->name), 'vog'))
                                     {{ __('front.small_car_desc') }}
                                 @elseif(str_contains(strtolower($fp->name), 'media') || str_contains(strtolower($fp->name), 'medium') || str_contains(strtolower($fp->name), 'mesm'))
@@ -614,9 +614,6 @@
                                     {{ $fp->notes }}
                                 @endif
                             </p>
-                            <div class="inline-block px-3 py-1.5 rounded-full text-emerald-400 font-black text-xs" style="background: rgba(40, 167, 69, 0.15); border: 1px solid rgba(40, 167, 69, 0.4); color: #28a745 !important;">
-                                €{{ number_format($fp->min_price, 0) }} - €{{ number_format($fp->max_price, 0) }}
-                            </div>
                         </div>
                     </div>
                     @empty
