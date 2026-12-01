@@ -26,7 +26,7 @@ class LandingPage extends Component
     public $name, $email, $phone, $message;
 
     // UI State
-    public $step = 1; // 1: Services First, 2: Vehicle Size & Material, 3: Contact
+    public $step = 1; // 1: Vehicle, 2: Configurator, 3: Contact
     public $success = false;
     public $validationError = null;
 
@@ -50,6 +50,17 @@ class LandingPage extends Component
         if ($fp && !empty($fp->body_type_ids) && is_array($fp->body_type_ids)) {
             $this->body_type_id = $fp->body_type_ids[0];
         }
+
+        $this->step = 2;
+        $this->dispatch('scroll-to-configurator');
+    }
+
+    public function selectBodyType($id)
+    {
+        $this->body_type_id = $id;
+        $this->validationError = null;
+        $this->step = 2;
+        $this->dispatch('scroll-to-configurator');
     }
 
     public function toggleService($id)
@@ -60,6 +71,16 @@ class LandingPage extends Component
         } else {
             $this->selected_services[] = $id;
         }
+    }
+
+    public function addServiceAndScroll($id)
+    {
+        $this->validationError = null;
+        if (!in_array($id, $this->selected_services)) {
+            $this->selected_services[] = $id;
+        }
+        $this->step = 2;
+        $this->dispatch('scroll-to-configurator');
     }
 
     public function selectMaterial($id)
@@ -76,19 +97,10 @@ class LandingPage extends Component
     {
         $this->validationError = null;
 
-        // Validation before going to Step 2 (Services -> Vehicle Size)
-        if ($step == 2) {
-            if (empty($this->selected_services)) {
-                $this->validationError = __('front.select_at_least_one');
-                $this->dispatch('scroll-to-configurator');
-                return;
-            }
-        }
-
-        // Validation before going to Step 3 (Vehicle Size -> Contact)
+        // Validation before going to Step 3
         if ($step == 3) {
-            if (!$this->selected_frontend_price_id) {
-                $this->validationError = __('front.vehicle_required') ?? 'Ju lutem zgjidhni madhësinë e mjetit.';
+            if (empty($this->selected_services) && !$this->material_id) {
+                $this->validationError = __('front.select_at_least_one');
                 $this->dispatch('scroll-to-configurator');
                 return;
             }
@@ -98,6 +110,12 @@ class LandingPage extends Component
                 $this->dispatch('scroll-to-configurator');
                 return;
             }
+        }
+
+        if ($step == 2 && !$this->body_type_id && !$this->selected_frontend_price_id) {
+            $this->step = 1;
+            $this->dispatch('scroll-to-configurator');
+            return;
         }
 
         $this->step = $step;
