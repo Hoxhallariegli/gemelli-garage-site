@@ -41,6 +41,14 @@ class LandingPage extends Component
         }
     }
 
+    public function getServicesListJsonProperty(): string
+    {
+        return json_encode(Service::where('active', true)->get()->map(fn($s) => [
+            'id' => $s->id,
+            'name' => strtolower($s->name),
+        ])->toArray(), JSON_UNESCAPED_UNICODE);
+    }
+
     public function selectFrontendPrice($id)
     {
         $this->selected_frontend_price_id = $id;

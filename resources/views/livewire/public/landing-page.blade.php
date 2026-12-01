@@ -501,7 +501,7 @@
              x-data="{
                 selectedServices: @entangle('selected_services'),
                 selectedMaterialId: @entangle('material_id'),
-                servicesList: @json($services->map(fn($s) => ['id' => $s->id, 'name' => strtolower($s->name)] )->toArray()),
+                servicesList: {{ $this->servicesListJson }},
 
                 get isWrapSelected() {
                     return this.selectedServices.some(sId => {
