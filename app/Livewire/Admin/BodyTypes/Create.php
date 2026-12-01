@@ -8,8 +8,6 @@ use App\Domain\BodyType\Actions\CreateBodyTypeAction;
 use Livewire\Component;
 use Livewire\Attributes\Title;
 use Livewire\WithFileUploads;
-use Illuminate\Support\Facades\File;
-use Illuminate\Support\Str;
 
 #[Title('Add BodyType')]
 class Create extends Component
@@ -48,7 +46,7 @@ class Create extends Component
         return [
             'name' => 'required|string|max:255',
             'wrap_meters' => 'required|numeric',
-            'image' => 'nullable|image|max:5120',
+            'image' => $this->image && !is_string($this->image) ? 'nullable|file|mimes:jpeg,png,jpg,gif,svg,svg+xml,webp,tiff,tif|max:15360' : 'nullable',
         ];
     }
 }

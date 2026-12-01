@@ -8,21 +8,29 @@ use App\Domain\MaterialBrand\Actions\UpdateMaterialBrandAction;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Livewire\Attributes\Title;
-use Livewire\Attributes\Url;
-use Livewire\Attributes\On;
 use Livewire\WithFileUploads;
 
 #[Title('Edit MaterialBrand')]
 class Edit extends Component
 {
-        use WithPagination, WithFileUploads;
- public MaterialBrand $item;
+    use WithPagination, WithFileUploads;
+
+    public MaterialBrand $item;
     public $name = '';
     public $image = '';
 
-    public function mount(MaterialBrand $materialBrand) { $this->item = $materialBrand; $this->fill($materialBrand->toArray()); $this->image = null; }
-    public function render() { abort_if_cannot('edit_material_brands'); return view('livewire.admin.material-brands.edit', [
-        ])->layout('components.layouts.app'); }
+    public function mount(MaterialBrand $materialBrand)
+    {
+        $this->item = $materialBrand;
+        $this->name = $materialBrand->name;
+        $this->image = null;
+    }
+
+    public function render()
+    {
+        abort_if_cannot('edit_material_brands');
+        return view('livewire.admin.material-brands.edit')->layout('components.layouts.app');
+    }
 
     public function update(UpdateMaterialBrandAction $action, \App\Services\ImageUploadService $uploadService)
     {
@@ -48,7 +56,7 @@ class Edit extends Component
         $rules = MaterialBrand::rules($this->item->id);
 
         if ($this->image && !is_string($this->image)) {
-            $rules['image'] = ['nullable', 'image', 'max:15360'];
+            $rules['image'] = ['nullable', 'file', 'mimes:jpeg,png,jpg,gif,svg,svg+xml,webp,tiff,tif', 'max:15360'];
         } else {
             $rules['image'] = ['nullable', 'string'];
         }

@@ -59,7 +59,7 @@ class Edit extends Component
         return [
             'name' => 'required|string|max:255',
             'wrap_meters' => 'required|numeric',
-            'image' => $this->image && !is_string($this->image) ? 'image|max:5120' : 'nullable|string',
+            'image' => $this->image && !is_string($this->image) ? 'nullable|file|mimes:jpeg,png,jpg,gif,svg,svg+xml,webp,tiff,tif|max:15360' : 'nullable|string',
         ];
     }
 }

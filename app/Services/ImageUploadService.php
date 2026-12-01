@@ -18,6 +18,7 @@ class ImageUploadService
 
     /**
      * Upload and compress image. Returns relative path to public folder.
+     * Supports SVG, TIFF, WEBP, JPEG, PNG, GIF.
      */
     public function upload($file, $folder, $maxWidth = 1000, $quality = 75)
     {
@@ -30,30 +31,64 @@ class ImageUploadService
                 File::makeDirectory($targetDir, 0755, true);
             }
 
-            // 2. Generate unique name with .webp extension for better compression
+            $ext = strtolower(is_string($file) ? pathinfo($file, PATHINFO_EXTENSION) : ($file->getClientOriginalExtension() ?: $file->extension()));
+            $mime = is_string($file) ? '' : (string) $file->getMimeType();
+
+            // Handle SVG directly without GD raster conversion
+            if ($ext === 'svg' || str_contains($mime, 'svg') || str_contains($mime, 'xml')) {
+                $name = Str::random(30) . '.svg';
+                $file->move($targetDir, $name);
+                return $folder . '/' . $name;
+            }
+
+            // Handle TIFF directly if GD fails or convert
+            if (in_array($ext, ['tif', 'tiff']) || str_contains($mime, 'tiff')) {
+                try {
+                    $image = $this->manager->read($file->getRealPath());
+                    $name = Str::random(30) . '.webp';
+                    $targetPath = $targetDir . '/' . $name;
+                    if ($image->width() > $maxWidth) {
+                        $image->scale(width: $maxWidth);
+                    }
+                    $encoded = $image->toWebp($quality);
+                    $encoded->save($targetPath);
+                    return $folder . '/' . $name;
+                } catch (\Throwable $ex) {
+                    $name = Str::random(30) . '.' . $ext;
+                    $file->move($targetDir, $name);
+                    return $folder . '/' . $name;
+                }
+            }
+
+            // Standard raster image processing to WebP
             $name = Str::random(30) . '.webp';
             $targetPath = $targetDir . '/' . $name;
 
-            // 3. Read and Process image
             $image = $this->manager->read($file->getRealPath());
 
-            // Auto-rotate based on EXIF
-            // $image->orient(); // v3 does this differently or by default depending on driver
-
-            // Scale down if too large
             if ($image->width() > $maxWidth) {
                 $image->scale(width: $maxWidth);
             }
 
-            // 4. Encode to WebP and save
             $encoded = $image->toWebp($quality);
             $encoded->save($targetPath);
 
             return $folder . '/' . $name;
         } catch (\Exception $e) {
-            \Illuminate\Support\Facades\Log::error("Image compression failed: " . $e->getMessage());
-            // Fallback to basic storage if compression fails
-            return $file->store($folder, 'public_uploads');
+            \Illuminate\Support\Facades\Log::error("Image upload/compression failed: " . $e->getMessage());
+
+            try {
+                $targetDir = public_path($folder);
+                if (!File::exists($targetDir)) {
+                    File::makeDirectory($targetDir, 0755, true);
+                }
+                $origExt = is_string($file) ? 'jpg' : ($file->getClientOriginalExtension() ?: 'jpg');
+                $name = Str::random(30) . '.' . $origExt;
+                $file->move($targetDir, $name);
+                return $folder . '/' . $name;
+            } catch (\Throwable $ex) {
+                return $file->store($folder, 'public_uploads');
+            }
         }
     }
 

@@ -22,10 +22,18 @@ class Edit extends Component
     public $stock_meters = '';
     public $image;
 
-    public function mount(Material $material) { $this->item = $material; $this->fill($material->toArray()); $this->image = null; }
-    public function render() { abort_if_cannot('edit_materials'); return view('livewire.admin.materials.edit', [
+    public function mount(Material $material) {
+        $this->item = $material;
+        $this->fill($material->toArray());
+        $this->image = null;
+    }
+
+    public function render() {
+        abort_if_cannot('edit_materials');
+        return view('livewire.admin.materials.edit', [
             'brands' => \App\Models\MaterialBrand::pluck('name', 'id')->toArray(),
-        ])->layout('components.layouts.app'); }
+        ])->layout('components.layouts.app');
+    }
 
     public function update(UpdateMaterialAction $action, \App\Services\ImageUploadService $uploadService)
     {
@@ -55,7 +63,7 @@ class Edit extends Component
         $rules = Material::rules($this->item->id);
 
         if ($this->image && !is_string($this->image)) {
-            $rules['image'] = ['nullable', 'image', 'max:15360'];
+            $rules['image'] = ['nullable', 'file', 'mimes:jpeg,png,jpg,gif,svg,svg+xml,webp,tiff,tif', 'max:15360'];
         } else {
             $rules['image'] = ['nullable', 'string'];
         }

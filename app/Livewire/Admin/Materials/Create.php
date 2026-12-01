@@ -8,6 +8,7 @@ use App\Domain\Material\Actions\CreateMaterialAction;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\Attributes\Title;
+use Livewire\Attributes\On;
 
 #[Title('Add Material')]
 class Create extends Component
@@ -24,9 +25,12 @@ class Create extends Component
     #[On('material-brand-created')]
     public function refreshBrands($id) { $this->material_brand_id = $id; }
 
-    public function render() { abort_if_cannot('add_materials'); return view('livewire.admin.materials.create', [
+    public function render() {
+        abort_if_cannot('add_materials');
+        return view('livewire.admin.materials.create', [
             'brands' => \App\Models\MaterialBrand::pluck('name', 'id')->toArray(),
-        ])->layout('components.layouts.app'); }
+        ])->layout('components.layouts.app');
+    }
 
     public function store(CreateMaterialAction $action, \App\Services\ImageUploadService $uploadService)
     {
@@ -50,7 +54,9 @@ class Create extends Component
     protected function rules(): array
     {
         $rules = Material::rules();
-        $rules['image'] = ['nullable', 'image', 'max:15360'];
+        $rules['image'] = $this->image && !is_string($this->image)
+            ? ['nullable', 'file', 'mimes:jpeg,png,jpg,gif,svg,svg+xml,webp,tiff,tif', 'max:15360']
+            : ['nullable'];
         return $rules;
     }
 }
