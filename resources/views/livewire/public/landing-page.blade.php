@@ -400,7 +400,6 @@
                         </div>
                     </div>
                 </div>
-                @endif
 
                 {{-- STEP 3: CONTACT --}}
                 <div x-show="step == 3" class="row justify-content-center animate-fadeIn mt-2">
