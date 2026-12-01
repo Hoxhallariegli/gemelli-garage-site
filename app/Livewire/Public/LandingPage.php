@@ -41,6 +41,41 @@ class LandingPage extends Component
         }
     }
 
+    public function getPackagesJsonProperty(): string
+    {
+        return json_encode(FrontendPrice::where('active', true)->get()->map(fn($f) => [
+            'id' => $f->id,
+            'name' => $f->name,
+            'notes' => $f->notes,
+            'min_price' => (float)$f->min_price,
+            'max_price' => (float)$f->max_price,
+            'image' => $f->resolved_image,
+            'body_type_ids' => $f->body_type_ids ?? [],
+        ])->toArray(), JSON_UNESCAPED_UNICODE);
+    }
+
+    public function getServicesJsonProperty(): string
+    {
+        return json_encode(Service::where('active', true)->get()->map(fn($s) => [
+            'id' => $s->id,
+            'name' => $s->name,
+            'base_price' => (float)$s->base_price,
+            'is_wrap' => str_contains(strtolower($s->name), 'wrap'),
+            'image' => $s->resolved_image,
+            'description' => $s->resolved_description,
+        ])->toArray(), JSON_UNESCAPED_UNICODE);
+    }
+
+    public function getMaterialsJsonProperty(): string
+    {
+        return json_encode(Material::all()->map(fn($m) => [
+            'id' => $m->id,
+            'name' => $m->name,
+            'brand' => $m->brand,
+            'sell_price' => (float)$m->sell_price,
+        ])->toArray(), JSON_UNESCAPED_UNICODE);
+    }
+
     public function selectFrontendPrice($id)
     {
         $this->selected_frontend_price_id = $id;

@@ -7,29 +7,9 @@
                 selectedFpId: @entangle('selected_frontend_price_id'),
                 selectedServices: @entangle('selected_services'),
                 selectedMaterialId: @entangle('material_id'),
-                packages: @json($frontendPrices->map(fn($f) => [
-                    'id' => $f->id,
-                    'name' => $f->name,
-                    'notes' => $f->notes,
-                    'min_price' => (float)$f->min_price,
-                    'max_price' => (float)$f->max_price,
-                    'image' => $f->resolved_image,
-                    'body_type_ids' => $f->body_type_ids ?? [],
-                ])),
-                services: @json($services->map(fn($s) => [
-                    'id' => $s->id,
-                    'name' => $s->name,
-                    'base_price' => (float)$s->base_price,
-                    'is_wrap' => str_contains(strtolower($s->name), 'wrap'),
-                    'image' => $s->resolved_image,
-                    'description' => $s->resolved_description,
-                ])),
-                materials: @json($materials->map(fn($m) => [
-                    'id' => $m->id,
-                    'name' => $m->name,
-                    'brand' => $m->brand,
-                    'sell_price' => (float)$m->sell_price,
-                ])),
+                packages: {{ $this->packagesJson }},
+                services: {{ $this->servicesJson }},
+                materials: {{ $this->materialsJson }},
 
                 get activePackage() {
                     return this.packages.find(p => p.id == this.selectedFpId) || this.packages[0] || {};
