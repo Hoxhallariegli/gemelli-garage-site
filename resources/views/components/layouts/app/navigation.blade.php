@@ -120,3 +120,7 @@
 @can('view_users')
     <x-nav.link route="admin.users.index" icon="users">{{ __('admin.Users') }}</x-nav.link>
 @endcan
+
+@can('view_frontend_prices')
+    <x-nav.link route="admin.frontend-prices.index" icon="tag">{{ __('frontend-prices.FrontendPrices') }}</x-nav.link>
+@endcan

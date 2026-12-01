@@ -18,8 +18,6 @@ class Edit extends Component
     public BodyType $item;
     public $name = '';
     public $wrap_meters = '';
-    public $min_price = '';
-    public $max_price = '';
     public $image;
 
     public function mount(BodyType $bodyType)
@@ -27,8 +25,6 @@ class Edit extends Component
         $this->item = $bodyType;
         $this->name = $bodyType->name;
         $this->wrap_meters = $bodyType->wrap_meters;
-        $this->min_price = $bodyType->min_price;
-        $this->max_price = $bodyType->max_price;
     }
 
     public function render()
@@ -50,8 +46,6 @@ class Edit extends Component
         $dto = BodyTypeDTO::fromArray([
             'name' => $this->name,
             'wrap_meters' => $this->wrap_meters,
-            'min_price' => $this->min_price,
-            'max_price' => $this->max_price,
             'image' => $path,
         ]);
 
@@ -65,8 +59,6 @@ class Edit extends Component
         return [
             'name' => 'required|string|max:255',
             'wrap_meters' => 'required|numeric',
-            'min_price' => 'nullable|numeric',
-            'max_price' => 'nullable|numeric',
             'image' => $this->image && !is_string($this->image) ? 'image|max:5120' : 'nullable|string',
         ];
     }

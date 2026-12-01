@@ -57,3 +57,5 @@ Route::middleware('auth:sanctum')->prefix('mobile')->group(function () {
     Route::apiResource('vehicle-brands', \App\Http\Controllers\Api\Mobile\VehicleBrandController::class);
     Route::apiResource('vehicle-models', \App\Http\Controllers\Api\Mobile\VehicleModelController::class);
 });
+
+Route::apiResource('frontend-prices', \App\Http\Controllers\Api\FrontendPriceController::class);

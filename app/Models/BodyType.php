@@ -9,13 +9,11 @@ class BodyType extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['tenant_id', 'name', 'wrap_meters', 'image', 'min_price', 'max_price'];
+    protected $fillable = ['tenant_id', 'name', 'wrap_meters', 'image'];
 
     protected function casts(): array {
         return [
             'wrap_meters' => 'decimal:2',
-            'min_price' => 'decimal:2',
-            'max_price' => 'decimal:2',
         ];
     }
 
@@ -24,57 +22,11 @@ class BodyType extends Model
             'name' => ['required', 'string', 'max:255'],
             'wrap_meters' => ['required', 'numeric'],
             'image' => ['nullable', 'string', 'max:255'],
-            'min_price' => ['nullable', 'numeric'],
-            'max_price' => ['nullable', 'numeric'],
         ];
     }
 
     public static function sortable(): array {
         return ['id', 'name', 'wrap_meters', 'image'];
-    }
-
-    public function getMinWrapPriceAttribute(): float
-    {
-        try {
-            $val = $this->getAttributeValue('min_price');
-            if ($val !== null && (float)$val > 0) {
-                return (float) $val;
-            }
-        } catch (\Throwable $e) {}
-
-        $name = strtolower($this->name ?? '');
-
-        if (str_contains($name, 'micro') || str_contains($name, 'city') || str_contains($name, 'vogël') || str_contains($name, 'small') || str_contains($name, 'piccola')) return 1000.0;
-        if (str_contains($name, 'hatchback') || str_contains($name, 'convertible')) return 1200.0;
-        if (str_contains($name, 'coupe') || str_contains($name, 'sports')) return 1400.0;
-        if (str_contains($name, 'sedan') || str_contains($name, 'wagon') || str_contains($name, 'mesme') || str_contains($name, 'medium') || str_contains($name, 'media')) return 1300.0;
-        if (str_contains($name, 'suv') || str_contains($name, 'crossover') || str_contains($name, 'pickup') || str_contains($name, 'madhe') || str_contains($name, 'large') || str_contains($name, 'grande')) return 1700.0;
-        if (str_contains($name, 'mpv') || str_contains($name, 'small van')) return 2000.0;
-        if (str_contains($name, 'large van') || str_contains($name, 'truck')) return 2400.0;
-
-        return 1300.0;
-    }
-
-    public function getMaxWrapPriceAttribute(): float
-    {
-        try {
-            $val = $this->getAttributeValue('max_price');
-            if ($val !== null && (float)$val > 0) {
-                return (float) $val;
-            }
-        } catch (\Throwable $e) {}
-
-        $name = strtolower($this->name ?? '');
-
-        if (str_contains($name, 'micro') || str_contains($name, 'city') || str_contains($name, 'vogël') || str_contains($name, 'small') || str_contains($name, 'piccola')) return 1300.0;
-        if (str_contains($name, 'hatchback') || str_contains($name, 'convertible')) return 1500.0;
-        if (str_contains($name, 'coupe') || str_contains($name, 'sports')) return 1800.0;
-        if (str_contains($name, 'sedan') || str_contains($name, 'wagon') || str_contains($name, 'mesme') || str_contains($name, 'medium') || str_contains($name, 'media')) return 1700.0;
-        if (str_contains($name, 'suv') || str_contains($name, 'crossover') || str_contains($name, 'pickup') || str_contains($name, 'madhe') || str_contains($name, 'large') || str_contains($name, 'grande')) return 2300.0;
-        if (str_contains($name, 'mpv') || str_contains($name, 'small van')) return 2500.0;
-        if (str_contains($name, 'large van') || str_contains($name, 'truck')) return 3000.0;
-
-        return 1700.0;
     }
 
     public function getResolvedImageAttribute(): string

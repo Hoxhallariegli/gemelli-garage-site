@@ -133,15 +133,28 @@ class LandingPage extends Component
             'large' => ['min' => 1700, 'max' => 2300],
         ];
 
-        if ($this->body_type_id) {
-            $bt = \App\Models\BodyType::find($this->body_type_id);
-            if ($bt && (float)$bt->min_price > 0 && (float)$bt->max_price > 0) {
-                $sizeRanges[$this->selected_size] = [
-                    'min' => (float)$bt->min_price,
-                    'max' => (float)$bt->max_price
-                ];
+        try {
+            $fpSmall = \App\Models\FrontendPrice::where('active', true)->where(function($q) {
+                $q->where('name', 'LIKE', '%Piccola%')->orWhere('name', 'LIKE', '%Vog%')->orWhere('name', 'LIKE', '%Small%');
+            })->first();
+            if ($fpSmall) {
+                $sizeRanges['small'] = ['min' => (float)$fpSmall->min_price, 'max' => (float)$fpSmall->max_price];
             }
-        }
+
+            $fpMedium = \App\Models\FrontendPrice::where('active', true)->where(function($q) {
+                $q->where('name', 'LIKE', '%Media%')->orWhere('name', 'LIKE', '%Mesm%')->orWhere('name', 'LIKE', '%Medium%');
+            })->first();
+            if ($fpMedium) {
+                $sizeRanges['medium'] = ['min' => (float)$fpMedium->min_price, 'max' => (float)$fpMedium->max_price];
+            }
+
+            $fpLarge = \App\Models\FrontendPrice::where('active', true)->where(function($q) {
+                $q->where('name', 'LIKE', '%Grande%')->orWhere('name', 'LIKE', '%Madh%')->orWhere('name', 'LIKE', '%Large%');
+            })->first();
+            if ($fpLarge) {
+                $sizeRanges['large'] = ['min' => (float)$fpLarge->min_price, 'max' => (float)$fpLarge->max_price];
+            }
+        } catch (\Throwable $e) {}
 
         $activeRange = $sizeRanges[$this->selected_size] ?? $sizeRanges['small'];
 
