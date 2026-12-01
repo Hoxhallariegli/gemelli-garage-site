@@ -14,6 +14,7 @@ return [
     'configure_your_service' => 'Configura il tuo Servizio',
     'steps_description' => 'Pochi semplici passaggi per scoprire il costo e prenotare il trattamento ideale per la tua auto.',
     'your_selection' => 'La Tua Selezione',
+    'selected' => 'Selezionati',
     'select_at_least_one' => 'Per favore seleziona almeno un servizio.',
     'material_required' => 'Per favore seleziona un materiale per il Wrapping.',
     'vehicle_required' => 'Veicolo Richiesto',
