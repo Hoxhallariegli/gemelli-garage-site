@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             PermissionSeeder::class,
             BodyTypeSeeder::class,
+            FrontendPriceSeeder::class,
             AppDatabaseSeeder::class,
             RolesDatabaseSeeder::class,
             SettingsDatabaseSeeder::class,

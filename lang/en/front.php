@@ -24,6 +24,7 @@ return [
     'contact_soon' => 'We will contact you shortly to confirm all the details.',
     'configure_another' => 'Configure another car',
     'step_1_title' => 'Step 1: Select Vehicle Size',
+    'packages_updating' => 'Package prices are being updated.',
     'small_car_title' => 'Small Car',
     'small_car_desc' => 'Hatchback, Mini, City Car, Coupe',
     'medium_car_title' => 'Medium Car',

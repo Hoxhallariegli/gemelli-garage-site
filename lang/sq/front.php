@@ -24,6 +24,7 @@ return [
     'contact_soon' => 'Ne do t’ju kontaktojmë së shpejti për të konfirmuar të gjitha detajet.',
     'configure_another' => 'Konfiguro një tjetër mjet',
     'step_1_title' => 'Hapi 1: Zgjidh Madhësinë e Mjetit',
+    'packages_updating' => 'Çmimet e paketave po përditësohen.',
     'small_car_title' => 'Makinë e Vogël',
     'small_car_desc' => 'Hatchback, Mini, City Car, Coupe',
     'medium_car_title' => 'Makinë e Mesme',

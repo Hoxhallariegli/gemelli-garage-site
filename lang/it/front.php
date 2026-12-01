@@ -23,6 +23,7 @@ return [
     'contact_soon' => 'Ti contatteremo a breve per confermare tutti i dettagli.',
     'configure_another' => 'Configura un\'altra auto',
     'step_1_title' => 'Passaggio 1: Seleziona la Dimensione del Veicolo',
+    'packages_updating' => 'I prezzi dei pacchetti sono in fase di aggiornamento.',
     'small_car_title' => 'Auto Piccola',
     'small_car_desc' => 'Hatchback, Mini, City Car, Coupe',
     'medium_car_title' => 'Auto Media',
