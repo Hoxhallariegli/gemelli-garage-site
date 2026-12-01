@@ -437,11 +437,6 @@
         </div>
         @endif
     </section>
-                <span>{{ __('front.continue') ?? 'Vazhdo' }} <i class="fa fa-arrow-right ms-2"></i></span>
-            </button>
-        </div>
-        @endif
-    </section>
 
     {{-- WHY WRAP SECTION --}}
     <section class="bg-dark-2 pt-16 pb-16 text-white border-t border-b border-white/5">
