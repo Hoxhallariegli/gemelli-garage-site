@@ -45,7 +45,7 @@ class LandingPage extends Component
     {
         return json_encode(FrontendPrice::where('active', true)->get()->map(fn($f) => [
             'id' => $f->id,
-            'name' => $f->name,
+            'name' => $f->resolved_name,
             'notes' => $f->notes,
             'min_price' => (float)$f->min_price,
             'max_price' => (float)$f->max_price,

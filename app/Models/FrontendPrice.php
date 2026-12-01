@@ -41,6 +41,38 @@ class FrontendPrice extends Model
         return BodyType::whereIn('id', $this->body_type_ids)->get()->pluck('name', 'id')->toArray();
     }
 
+    public function getResolvedNameAttribute(): string
+    {
+        $lang = app()->getLocale();
+        $name = strtolower($this->name ?? '');
+
+        if (str_contains($name, 'piccola') || str_contains($name, 'vog') || str_contains($name, 'small') || str_contains($name, 'hatchback')) {
+            return match($lang) {
+                'sq' => 'Makinë e Vogël',
+                'en' => 'Small Car',
+                default => 'Auto Piccola',
+            };
+        }
+
+        if (str_contains($name, 'media') || str_contains($name, 'mesm') || str_contains($name, 'medium') || str_contains($name, 'sedan')) {
+            return match($lang) {
+                'sq' => 'Makinë e Mesme',
+                'en' => 'Medium Car',
+                default => 'Auto Media',
+            };
+        }
+
+        if (str_contains($name, 'grande') || str_contains($name, 'madh') || str_contains($name, 'large') || str_contains($name, 'suv')) {
+            return match($lang) {
+                'sq' => 'Makinë e Madhe / SUV',
+                'en' => 'Large Car / SUV',
+                default => 'Auto Grande / SUV',
+            };
+        }
+
+        return $this->name;
+    }
+
     public function getResolvedImageAttribute(): string
     {
         $name = strtolower($this->name ?? '');
