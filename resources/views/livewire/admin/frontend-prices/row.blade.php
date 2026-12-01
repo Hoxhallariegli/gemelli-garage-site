@@ -11,13 +11,16 @@
             @endforelse
         </div>
     </td>
-    <td class="px-6 py-5 text-center">
+    <td class="px-6 py-5 text-xs text-gray-600 dark:text-gray-300 max-w-xs">
+        <p class="truncate max-w-xs" title="{{ $item->notes }}">{{ $item->notes ?: '-' }}</p>
+    </td>
+    <td class="px-6 py-5 text-center whitespace-nowrap">
         <x-badge :variant="$item->active ? 'success' : 'danger'">
             {{ $item->active ? __('frontend-prices.Active Status') : __('frontend-prices.Inactive Status') }}
         </x-badge>
     </td>
-    <td class="px-6 py-5 text-right !transition-none">
-        <div class="flex justify-end gap-3 !transition-none">
+    <td class="px-6 py-5 text-right whitespace-nowrap !transition-none">
+        <div class="flex justify-end items-center gap-3 !transition-none">
             @can('edit_frontend_prices')
                 <x-a href="{{ route('admin.frontend-prices.edit', $item) }}" class="!rounded-xl !bg-blue-50 dark:!bg-blue-900/30 !text-blue-600 dark:!text-blue-400 !px-4 !py-1.5 !text-[10px] !font-black !uppercase !border-none">Edit</x-a>
             @endcan
