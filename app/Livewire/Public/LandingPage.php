@@ -175,8 +175,7 @@ class LandingPage extends Component
         if ($this->material_id) {
             $hasRange = true;
             $material = Material::find($this->material_id);
-            $bt = \App\Models\BodyType::find($this->body_type_id);
-            $matAdd = ($bt ? $bt->wrap_meters : 15) * ($material ? $material->sell_price : 0);
+            $matAdd = $material ? (float)$material->sell_price : 0;
 
             if ($minTotal == 0) {
                 $minTotal = $activeRange['min'] + $matAdd;

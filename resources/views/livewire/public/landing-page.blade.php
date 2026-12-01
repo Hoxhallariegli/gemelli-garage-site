@@ -595,7 +595,7 @@
                             <h3 class="fs-18 text-white font-black mb-1 uppercase" style="color: #fff !important;">{{ __('front.small_car_title') }}</h3>
                             <p class="fs-11 text-gray-400 mb-3" style="color: #aaa !important;">{{ __('front.small_car_desc') }}</p>
                             <div class="inline-block px-3 py-1.5 rounded-full text-emerald-400 font-black text-xs" style="background: rgba(40, 167, 69, 0.15); border: 1px solid rgba(40, 167, 69, 0.4); color: #28a745 !important;">
-                                Wrap: €1,000 - €1,300
+                                €1,000 - €1,300
                             </div>
                         </div>
                     </div>
@@ -609,7 +609,7 @@
                             <h3 class="fs-18 text-white font-black mb-1 uppercase" style="color: #fff !important;">{{ __('front.medium_car_title') }}</h3>
                             <p class="fs-11 text-gray-400 mb-3" style="color: #aaa !important;">{{ __('front.medium_car_desc') }}</p>
                             <div class="inline-block px-3 py-1.5 rounded-full text-emerald-400 font-black text-xs" style="background: rgba(40, 167, 69, 0.15); border: 1px solid rgba(40, 167, 69, 0.4); color: #28a745 !important;">
-                                Wrap: €1,300 - €1,700
+                                €1,300 - €1,700
                             </div>
                         </div>
                     </div>
@@ -623,7 +623,7 @@
                             <h3 class="fs-18 text-white font-black mb-1 uppercase" style="color: #fff !important;">{{ __('front.large_car_title') }}</h3>
                             <p class="fs-11 text-gray-400 mb-3" style="color: #aaa !important;">{{ __('front.large_car_desc') }}</p>
                             <div class="inline-block px-3 py-1.5 rounded-full text-emerald-400 font-black text-xs" style="background: rgba(40, 167, 69, 0.15); border: 1px solid rgba(40, 167, 69, 0.4); color: #28a745 !important;">
-                                Wrap: €1,700 - €2,300
+                                €1,700 - €2,300
                             </div>
                         </div>
                     </div>
@@ -688,7 +688,7 @@
                                 <div class="col-6">
                                     <div wire:click="selectMaterial({{ $mat->id }})" class="wizard-card p-2 {{ $material_id == $mat->id ? 'active' : '' }}" style="min-height: 50px; {{ ($validationError && !$material_id) ? 'border-color: rgba(220, 53, 69, 0.5) !important;' : '' }}">
                                         <h4 class="fs-10 mb-1 text-white">{{ $mat->name }}</h4>
-                                        <span class="text-[#28a745] font-black fs-9" style="color: #28a745 !important;">+€{{ number_format($mat->sell_price, 0) }}/m</span>
+                                        <span class="text-[#28a745] font-black fs-9" style="color: #28a745 !important;">{{ $mat->brand ? $mat->brand : '3M / Avery' }}</span>
                                     </div>
                                 </div>
                                 @endforeach
