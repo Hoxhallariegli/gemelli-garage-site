@@ -19,24 +19,32 @@
                         <x-form.input name="min_price" type="number" step="1" wire:model="min_price" :label="__('frontend-prices.Min Price')" class="dark:bg-gray-900" />
                         <x-form.input name="max_price" type="number" step="1" wire:model="max_price" :label="__('frontend-prices.Max Price')" class="dark:bg-gray-900" />
                     </div>
-
-                    <div class="space-y-3 pt-4 border-t border-gray-100 dark:border-gray-700">
-                        <label class="block text-xs font-bold uppercase tracking-widest text-gray-700 dark:text-gray-300">{{ __('frontend-prices.Select Categories') }}</label>
-                        <div class="grid grid-cols-2 gap-3 max-h-60 overflow-y-auto p-4 rounded-2xl bg-gray-50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-700">
-                            @foreach($allBodyTypes as $bt)
-                                <label wire:key="bt-check-{{ $bt->id }}" class="flex items-center gap-2 cursor-pointer p-2 rounded-xl hover:bg-white dark:hover:bg-gray-800 transition">
-                                    <input type="checkbox" wire:model="body_type_ids" value="{{ $bt->id }}" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 size-4">
-                                    <span class="text-xs font-bold text-gray-700 dark:text-gray-300">{{ $bt->name }}</span>
-                                </label>
-                            @endforeach
-                        </div>
-                    </div>
                 </div>
 
                 <div class="space-y-6">
-                    <x-form.textarea name="notes" wire:model="notes" :label="__('frontend-prices.Notes')" :placeholder="__('frontend-prices.Notes Placeholder')" class="dark:bg-gray-900" rows="5" />
-                    <div class="pt-4">
+                    <x-form.textarea name="notes" wire:model="notes" :label="__('frontend-prices.Notes')" :placeholder="__('frontend-prices.Notes Placeholder')" class="dark:bg-gray-900" rows="4" />
+                    <div class="pt-2">
                         <x-form.checkbox name="active" wire:model="active" :label="__('frontend-prices.Active')" />
+                    </div>
+                </div>
+
+                {{-- Visual Car BodyTypes Selection Grid with Photos --}}
+                <div class="space-y-3 pt-6 border-t border-gray-100 dark:border-gray-700 md:col-span-2">
+                    <label class="block text-xs font-bold uppercase tracking-widest text-gray-700 dark:text-gray-300">{{ __('frontend-prices.Select Categories') }}</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 max-h-96 overflow-y-auto p-4 rounded-3xl bg-gray-50/50 dark:bg-gray-900/50 border border-gray-100 dark:border-gray-700 custom-scrollbar">
+                        @foreach($allBodyTypes as $bt)
+                            @php
+                                $isSelected = in_array($bt->id, $body_type_ids ?? []);
+                            @endphp
+                            <label wire:key="bt-check-{{ $bt->id }}" class="flex items-center gap-3 p-3 rounded-2xl border transition-all cursor-pointer {{ $isSelected ? 'bg-blue-50/80 dark:bg-blue-900/30 border-blue-500 text-blue-600 dark:text-blue-400 shadow-sm' : 'bg-white dark:bg-gray-800 border-gray-100 dark:border-gray-700/80 text-gray-700 dark:text-gray-300 hover:border-gray-300 dark:hover:border-gray-600' }}">
+                                <input type="checkbox" wire:model.live="body_type_ids" value="{{ $bt->id }}" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500 size-4 shrink-0">
+                                <img src="{{ $bt->resolved_image }}" alt="{{ $bt->name }}" class="w-12 h-9 object-contain shrink-0 mix-blend-multiply dark:mix-blend-normal">
+                                <div class="flex flex-col min-w-0">
+                                    <span class="text-xs font-bold truncate">{{ $bt->name }}</span>
+                                    <span class="text-[9px] font-medium text-gray-400 dark:text-gray-500 italic">{{ $bt->wrap_meters }}m wrap</span>
+                                </div>
+                            </label>
+                        @endforeach
                     </div>
                 </div>
             </div>
