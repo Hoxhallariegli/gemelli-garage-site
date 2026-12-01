@@ -40,4 +40,21 @@ class FrontendPrice extends Model
         if (empty($this->body_type_ids)) return [];
         return BodyType::whereIn('id', $this->body_type_ids)->get()->pluck('name', 'id')->toArray();
     }
+
+    public function getResolvedImageAttribute(): string
+    {
+        $name = strtolower($this->name ?? '');
+
+        if (str_contains($name, 'piccola') || str_contains($name, 'vog') || str_contains($name, 'small') || str_contains($name, 'hatchback')) {
+            return asset('body_types/hatchback.webp');
+        }
+        if (str_contains($name, 'media') || str_contains($name, 'mesm') || str_contains($name, 'medium') || str_contains($name, 'sedan')) {
+            return asset('body_types/sedan_reference.webp');
+        }
+        if (str_contains($name, 'grande') || str_contains($name, 'madh') || str_contains($name, 'large') || str_contains($name, 'suv')) {
+            return asset('body_types/small_suv.webp');
+        }
+
+        return asset('body_types/sedan_reference.webp');
+    }
 }

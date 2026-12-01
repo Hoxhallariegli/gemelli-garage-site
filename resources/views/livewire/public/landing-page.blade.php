@@ -578,7 +578,7 @@
                     </div>
                 </div>
                 @endif
-                {{-- STEP 1: VEHICLE SIZE SELECTION --}}
+                {{-- STEP 1: FRONTEND PRICE PACKAGES SELECTION --}}
                 @if($step == 1)
                 <div class="row g-4 animate-fadeIn justify-content-center">
                     <div class="col-12 text-center mb-4">
@@ -586,47 +586,24 @@
                         <h2 class="fs-32">{{ __('front.step_1_title') }}</h2>
                     </div>
 
-                    {{-- Small Car --}}
-                    <div class="col-lg-4 col-md-4 col-12">
-                        <div wire:click="selectVehicleSize('small')"
-                             class="wizard-card text-center p-4 {{ $selected_size == 'small' ? 'active' : '' }}"
+                    @forelse($frontendPrices as $fp)
+                    <div class="col-lg-4 col-md-4 col-12" wire:key="fp-card-{{ $fp->id }}">
+                        <div wire:click="selectFrontendPrice({{ $fp->id }})"
+                             class="wizard-card text-center p-4 {{ $selected_frontend_price_id == $fp->id ? 'active' : '' }}"
                              style="min-height: 230px; border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                            <img src="{{ asset('body_types/hatchback.webp') }}" alt="{{ __('front.small_car_title') }}" class="img-fluid mb-3" style="max-height: 95px; object-fit: contain;">
-                            <h3 class="fs-18 text-white font-black mb-1 uppercase" style="color: #fff !important;">{{ __('front.small_car_title') }}</h3>
-                            <p class="fs-11 text-gray-400 mb-3" style="color: #aaa !important;">{{ __('front.small_car_desc') }}</p>
+                            <img src="{{ $fp->resolved_image }}" alt="{{ $fp->name }}" class="img-fluid mb-3" style="max-height: 95px; object-fit: contain;">
+                            <h3 class="fs-18 text-white font-black mb-1 uppercase" style="color: #fff !important;">{{ $fp->name }}</h3>
+                            <p class="fs-11 text-gray-400 mb-3" style="color: #aaa !important;">{{ $fp->notes }}</p>
                             <div class="inline-block px-3 py-1.5 rounded-full text-emerald-400 font-black text-xs" style="background: rgba(40, 167, 69, 0.15); border: 1px solid rgba(40, 167, 69, 0.4); color: #28a745 !important;">
-                                €1,000 - €1,300
+                                €{{ number_format($fp->min_price, 0) }} - €{{ number_format($fp->max_price, 0) }}
                             </div>
                         </div>
                     </div>
-
-                    {{-- Medium Car --}}
-                    <div class="col-lg-4 col-md-4 col-12">
-                        <div wire:click="selectVehicleSize('medium')"
-                             class="wizard-card text-center p-4 {{ $selected_size == 'medium' ? 'active' : '' }}"
-                             style="min-height: 230px; border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                            <img src="{{ asset('body_types/sedan_reference.webp') }}" alt="{{ __('front.medium_car_title') }}" class="img-fluid mb-3" style="max-height: 95px; object-fit: contain;">
-                            <h3 class="fs-18 text-white font-black mb-1 uppercase" style="color: #fff !important;">{{ __('front.medium_car_title') }}</h3>
-                            <p class="fs-11 text-gray-400 mb-3" style="color: #aaa !important;">{{ __('front.medium_car_desc') }}</p>
-                            <div class="inline-block px-3 py-1.5 rounded-full text-emerald-400 font-black text-xs" style="background: rgba(40, 167, 69, 0.15); border: 1px solid rgba(40, 167, 69, 0.4); color: #28a745 !important;">
-                                €1,300 - €1,700
-                            </div>
-                        </div>
+                    @empty
+                    <div class="col-12 text-center text-gray-400 font-bold p-8">
+                        Çmimet e paketave po përditësohen.
                     </div>
-
-                    {{-- Large Car --}}
-                    <div class="col-lg-4 col-md-4 col-12">
-                        <div wire:click="selectVehicleSize('large')"
-                             class="wizard-card text-center p-4 {{ $selected_size == 'large' ? 'active' : '' }}"
-                             style="min-height: 230px; border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                            <img src="{{ asset('body_types/small_suv.webp') }}" alt="{{ __('front.large_car_title') }}" class="img-fluid mb-3" style="max-height: 95px; object-fit: contain;">
-                            <h3 class="fs-18 text-white font-black mb-1 uppercase" style="color: #fff !important;">{{ __('front.large_car_title') }}</h3>
-                            <p class="fs-11 text-gray-400 mb-3" style="color: #aaa !important;">{{ __('front.large_car_desc') }}</p>
-                            <div class="inline-block px-3 py-1.5 rounded-full text-emerald-400 font-black text-xs" style="background: rgba(40, 167, 69, 0.15); border: 1px solid rgba(40, 167, 69, 0.4); color: #28a745 !important;">
-                                €1,700 - €2,300
-                            </div>
-                        </div>
-                    </div>
+                    @endforelse
                 </div>
                 @endif
 
@@ -657,7 +634,7 @@
                                             <h4 class="mb-0 text-white font-bold" style="font-size: 13px !important; color: #ffffff !important;">{{ $s->name }}</h4>
                                             <span class="text-[#28a745] font-black" style="color: #28a745 !important; font-size: 11px !important;">
                                                 @if(str_contains(strtolower($s->name), 'wrap'))
-                                                    {{ $this->selectedBodyTypeData ? '€' . number_format($this->selectedBodyTypeData->min_wrap_price, 0) . ' - €' . number_format($this->selectedBodyTypeData->max_wrap_price, 0) : 'Da €1,200' }}
+                                                    {{ $this->selectedFrontendPrice ? '€' . number_format($this->selectedFrontendPrice->min_price, 0) . ' - €' . number_format($this->selectedFrontendPrice->max_price, 0) : 'Da €1,000' }}
                                                 @else
                                                     €{{ number_format($s->base_price, 0) }}
                                                 @endif

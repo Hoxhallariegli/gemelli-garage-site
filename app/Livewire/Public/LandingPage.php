@@ -7,6 +7,7 @@ use App\Models\Service;
 use App\Models\VehicleBrand;
 use App\Models\VehicleModel;
 use App\Models\Material;
+use App\Models\FrontendPrice;
 use App\Models\JobRequest;
 use App\Domain\JobRequest\DTOs\JobRequestDTO;
 use App\Domain\JobRequest\Actions\CreateJobRequestAction;
@@ -19,7 +20,7 @@ class LandingPage extends Component
     public $brand;
     public $model;
     public $body_type_id = 3;
-    public $selected_size = 'small'; // 'small', 'medium', 'large'
+    public $selected_frontend_price_id;
     public $selected_services = [];
     public $material_id;
     public $name, $email, $phone, $message;
@@ -29,18 +30,27 @@ class LandingPage extends Component
     public $success = false;
     public $validationError = null;
 
-    public function selectVehicleSize($size)
+    public function mount()
     {
-        $this->selected_size = $size;
+        $firstFp = FrontendPrice::where('active', true)->first();
+        if ($firstFp) {
+            $this->selected_frontend_price_id = $firstFp->id;
+            if (!empty($firstFp->body_type_ids) && is_array($firstFp->body_type_ids)) {
+                $this->body_type_id = $firstFp->body_type_ids[0];
+            }
+        }
+    }
+
+    public function selectFrontendPrice($id)
+    {
+        $this->selected_frontend_price_id = $id;
         $this->validationError = null;
 
-        $map = [
-            'small' => 3,  // Hatchback / Small
-            'medium' => 1, // Sedan / Medium
-            'large' => 2,  // SUV / Large
-        ];
+        $fp = FrontendPrice::find($id);
+        if ($fp && !empty($fp->body_type_ids) && is_array($fp->body_type_ids)) {
+            $this->body_type_id = $fp->body_type_ids[0];
+        }
 
-        $this->body_type_id = $map[$size] ?? 3;
         $this->step = 2;
         $this->dispatch('scroll-to-configurator');
     }
@@ -49,15 +59,6 @@ class LandingPage extends Component
     {
         $this->body_type_id = $id;
         $this->validationError = null;
-
-        if (in_array($id, [3, 5, 9, 17, 18])) {
-            $this->selected_size = 'small';
-        } elseif (in_array($id, [1, 6, 7, 8])) {
-            $this->selected_size = 'medium';
-        } else {
-            $this->selected_size = 'large';
-        }
-
         $this->step = 2;
         $this->dispatch('scroll-to-configurator');
     }
@@ -111,7 +112,7 @@ class LandingPage extends Component
             }
         }
 
-        if ($step == 2 && !$this->body_type_id) {
+        if ($step == 2 && !$this->body_type_id && !$this->selected_frontend_price_id) {
             $this->step = 1;
             $this->dispatch('scroll-to-configurator');
             return;
@@ -121,50 +122,32 @@ class LandingPage extends Component
         $this->dispatch('scroll-to-configurator');
     }
 
+    public function getSelectedFrontendPriceProperty()
+    {
+        if ($this->selected_frontend_price_id) {
+            return FrontendPrice::find($this->selected_frontend_price_id);
+        }
+        return FrontendPrice::where('active', true)->first();
+    }
+
     public function getEstimatedPriceRangeProperty(): array
     {
         $minTotal = 0;
         $maxTotal = 0;
         $hasRange = false;
 
-        $sizeRanges = [
-            'small' => ['min' => 1000, 'max' => 1300],
-            'medium' => ['min' => 1300, 'max' => 1700],
-            'large' => ['min' => 1700, 'max' => 2300],
-        ];
+        $activeFp = $this->selectedFrontendPrice;
 
-        try {
-            $fpSmall = \App\Models\FrontendPrice::where('active', true)->where(function($q) {
-                $q->where('name', 'LIKE', '%Piccola%')->orWhere('name', 'LIKE', '%Vog%')->orWhere('name', 'LIKE', '%Small%');
-            })->first();
-            if ($fpSmall) {
-                $sizeRanges['small'] = ['min' => (float)$fpSmall->min_price, 'max' => (float)$fpSmall->max_price];
-            }
-
-            $fpMedium = \App\Models\FrontendPrice::where('active', true)->where(function($q) {
-                $q->where('name', 'LIKE', '%Media%')->orWhere('name', 'LIKE', '%Mesm%')->orWhere('name', 'LIKE', '%Medium%');
-            })->first();
-            if ($fpMedium) {
-                $sizeRanges['medium'] = ['min' => (float)$fpMedium->min_price, 'max' => (float)$fpMedium->max_price];
-            }
-
-            $fpLarge = \App\Models\FrontendPrice::where('active', true)->where(function($q) {
-                $q->where('name', 'LIKE', '%Grande%')->orWhere('name', 'LIKE', '%Madh%')->orWhere('name', 'LIKE', '%Large%');
-            })->first();
-            if ($fpLarge) {
-                $sizeRanges['large'] = ['min' => (float)$fpLarge->min_price, 'max' => (float)$fpLarge->max_price];
-            }
-        } catch (\Throwable $e) {}
-
-        $activeRange = $sizeRanges[$this->selected_size] ?? $sizeRanges['small'];
+        $minBase = $activeFp ? (float)$activeFp->min_price : 1000.0;
+        $maxBase = $activeFp ? (float)$activeFp->max_price : 1300.0;
 
         foreach ($this->selected_services as $sId) {
             $service = Service::find($sId);
             if ($service) {
                 if (str_contains(strtolower($service->name), 'wrap')) {
                     $hasRange = true;
-                    $minTotal += $activeRange['min'];
-                    $maxTotal += $activeRange['max'];
+                    $minTotal += $minBase;
+                    $maxTotal += $maxBase;
                 } else {
                     $minTotal += (float) $service->base_price;
                     $maxTotal += (float) $service->base_price;
@@ -178,8 +161,8 @@ class LandingPage extends Component
             $matAdd = $material ? (float)$material->sell_price : 0;
 
             if ($minTotal == 0) {
-                $minTotal = $activeRange['min'] + $matAdd;
-                $maxTotal = $activeRange['max'] + $matAdd;
+                $minTotal = $minBase + $matAdd;
+                $maxTotal = $maxBase + $matAdd;
             } else {
                 $minTotal += $matAdd;
                 $maxTotal += $matAdd;
@@ -190,7 +173,7 @@ class LandingPage extends Component
             'min' => $minTotal,
             'max' => $maxTotal,
             'has_range' => $hasRange && ($maxTotal > $minTotal),
-            'active_range' => $activeRange,
+            'active_fp' => $activeFp,
         ];
     }
 
@@ -325,6 +308,7 @@ class LandingPage extends Component
             'services' => Service::where('active', true)->get(),
             'materials' => Material::all(),
             'bodyTypes' => \App\Models\BodyType::all(),
+            'frontendPrices' => FrontendPrice::where('active', true)->get(),
             'materialBrands' => $materialBrands,
         ])->layout('components.layouts.guest');
     }
