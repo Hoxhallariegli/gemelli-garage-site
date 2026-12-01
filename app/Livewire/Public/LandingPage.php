@@ -45,8 +45,27 @@ class LandingPage extends Component
     {
         return json_encode(Service::where('active', true)->get()->map(fn($s) => [
             'id' => $s->id,
-            'name' => strtolower($s->name),
-        ])->toArray(), JSON_UNESCAPED_UNICODE);
+            'name' => $s->name,
+            'base_price' => (float)$s->base_price,
+            'is_wrap' => str_contains(strtolower($s->name), 'wrap'),
+        ])->values()->toArray(), JSON_UNESCAPED_UNICODE);
+    }
+
+    public function getPackagesListJsonProperty(): string
+    {
+        return json_encode(FrontendPrice::where('active', true)->get()->map(fn($f) => [
+            'id' => $f->id,
+            'min_price' => (float)$f->min_price,
+            'max_price' => (float)$f->max_price,
+        ])->values()->toArray(), JSON_UNESCAPED_UNICODE);
+    }
+
+    public function getMaterialsListJsonProperty(): string
+    {
+        return json_encode(Material::all()->map(fn($m) => [
+            'id' => $m->id,
+            'sell_price' => (float)$m->sell_price,
+        ])->values()->toArray(), JSON_UNESCAPED_UNICODE);
     }
 
     public function selectFrontendPrice($id)

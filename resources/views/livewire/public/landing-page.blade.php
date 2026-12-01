@@ -83,9 +83,9 @@
                 selectedServices: @json($selected_services ?? []),
                 selectedMaterialId: {{ $material_id ? $material_id : 'null' }},
                 validationError: null,
-                services: @json($services->map(fn($s) => ['id' => $s->id, 'name' => $s->name, 'base_price' => (float)$s->base_price, 'is_wrap' => str_contains(strtolower($s->name), 'wrap')] )),
-                packages: @json($frontendPrices->map(fn($f) => ['id' => $f->id, 'min_price' => (float)$f->min_price, 'max_price' => (float)$f->max_price] )),
-                materials: @json($materials->map(fn($m) => ['id' => $m->id, 'sell_price' => (float)$m->sell_price] )),
+                services: {!! $this->servicesListJson !!},
+                packages: {!! $this->packagesListJson !!},
+                materials: {!! $this->materialsListJson !!},
 
                 get activeFp() {
                     return this.packages.find(p => p.id == this.selectedFpId) || this.packages[0] || {};
@@ -421,7 +421,6 @@
                         </div>
                     </div>
                 </div>
-                @endif
             @endif
         </div>
 
@@ -433,6 +432,11 @@
                 <span class="text-xl font-black text-white" x-text="computedPriceDisplay"></span>
             </div>
             <button @click="goToStep(3)" class="btn-main fx-slide" style="padding: 10px 20px;">
+                <span>{{ __('front.continue') ?? 'Vazhdo' }} <i class="fa fa-arrow-right ms-2"></i></span>
+            </button>
+        </div>
+        @endif
+    </section>
                 <span>{{ __('front.continue') ?? 'Vazhdo' }} <i class="fa fa-arrow-right ms-2"></i></span>
             </button>
         </div>
