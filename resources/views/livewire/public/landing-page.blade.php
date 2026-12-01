@@ -497,7 +497,29 @@
     </section>
     @endif
 
-    <section id="configurator" class="pb-100">
+    <section id="configurator" class="pb-100"
+             x-data="{
+                selectedServices: @entangle('selected_services'),
+                selectedMaterialId: @entangle('material_id'),
+                servicesList: @json($services->map(fn($s) => ['id' => $s->id, 'name' => strtolower($s->name)] )->toArray()),
+
+                get isWrapSelected() {
+                    return this.selectedServices.some(sId => {
+                        let item = this.servicesList.find(s => s.id == sId);
+                        return item && (item.name.includes('wrap') || item.name.includes('veshj'));
+                    });
+                },
+
+                selectMaterial(id) {
+                    if (this.selectedMaterialId == id) {
+                        this.selectedMaterialId = null;
+                        $wire.set('material_id', null);
+                    } else {
+                        this.selectedMaterialId = id;
+                        $wire.set('material_id', id);
+                    }
+                }
+             }">
         <div class="container">
             {{-- Progress Indicator --}}
             <div class="row justify-content-center mb-5">
@@ -668,8 +690,7 @@
                         </div>
                     </div>
 
-                    @if($this->isWrapSelected)
-                    <div class="col-lg-5 animate-fadeIn">
+                    <div class="col-lg-5 animate-fadeIn" x-show="isWrapSelected" x-cloak x-transition:enter="transition ease-out duration-300">
                         <div class="p-4 bg-dark-2 rounded-1 shadow-2xl transition-all" style="border: 2px solid {{ ($validationError && !$material_id) ? '#dc3545' : '#28a745' }} !important; {{ ($validationError && !$material_id) ? 'box-shadow: 0 0 25px rgba(220, 53, 69, 0.5) !important;' : '' }}">
                             <h5 class="{{ ($validationError && !$material_id) ? 'text-danger' : 'text-white' }} text-uppercase tracking-widest fs-10 mb-4 flex align-items-center gap-2">
                                 @if($validationError && !$material_id)
@@ -679,8 +700,8 @@
                             </h5>
                             <div class="row g-2">
                                 @foreach($materials as $mat)
-                                <div class="col-6">
-                                    <div wire:click="selectMaterial({{ $mat->id }})" class="wizard-card p-2 {{ $material_id == $mat->id ? 'active' : '' }}" style="min-height: 50px; {{ ($validationError && !$material_id) ? 'border-color: rgba(220, 53, 69, 0.5) !important;' : '' }}">
+                                <div class="col-6" wire:key="mat-card-{{ $mat->id }}">
+                                    <div @click="selectMaterial({{ $mat->id }})" class="wizard-card p-2" :class="{ 'active': selectedMaterialId == {{ $mat->id }} }" style="min-height: 50px; cursor: pointer;">
                                         <h4 class="fs-10 mb-1 text-white">{{ $mat->name }}</h4>
                                         <span class="text-[#28a745] font-black fs-9" style="color: #28a745 !important;">{{ $mat->brand ? $mat->brand : '3M / Avery' }}</span>
                                     </div>
@@ -689,7 +710,6 @@
                             </div>
                         </div>
                     </div>
-                    @endif
 
                     <div class="col-12 mt-4">
                         <div class="price-estimate-container border border-white/5 rounded-1 p-3 m-0">
