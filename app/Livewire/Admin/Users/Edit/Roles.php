@@ -40,25 +40,20 @@ class Roles extends Component
 
     public function update(): bool
     {
-        $role = Role::where('name', 'admin')
-            ->firstOrFail();
+        $adminRole = Role::whereIn('name', ['Admin', 'admin', 'ADMIN'])->first();
 
         // if admin role is not in array
-        if (! in_array(needle: $role->id, haystack: $this->roleSelections, strict: true)) {
-            $adminRolesCount = User::role('admin')->count();
+        if ($adminRole && ! in_array(needle: (int)$adminRole->id, haystack: array_map('intval', $this->roleSelections), strict: true)) {
+            $adminRolesCount = User::whereHas('roles', function($q) use ($adminRole) {
+                $q->where('id', $adminRole->id);
+            })->count();
 
             // when there is only 1 admin role alert user and stop
-            if ($adminRolesCount === 1 && $this->user->hasRole('admin')) {
-                flash('there must be at least one admin user!')->error();
+            if ($adminRolesCount === 1 && $this->user->roles->pluck('id')->contains($adminRole->id)) {
+                $this->dispatch('toast', message: 'Të paktën 1 përdorues duhet të mbetet me rolin Admin!', type: 'error');
 
                 return false;
             }
-
-            // @codeCoverageIgnoreStart
-            $this->syncRoles();
-
-            return false;
-            // @codeCoverageIgnoreEnd
         }
 
         $this->syncRoles();
@@ -68,15 +63,15 @@ class Roles extends Component
 
     protected function syncRoles(): void
     {
-        $adminRole = Role::where('name', 'admin')->first();
+        $adminRole = Role::whereIn('name', ['Admin', 'admin', 'ADMIN'])->first();
         $adminRoleId = $adminRole ? $adminRole->id : null;
 
         $tenantId = $this->user->tenant_id ?: 1;
 
-        $rolesWithPivot = collect($this->roleSelections)->mapWithKeys(function (string $roleId) use ($tenantId, $adminRoleId) {
-            $tId = ($adminRoleId && $roleId === $adminRoleId) ? 0 : $tenantId;
+        $rolesWithPivot = collect($this->roleSelections)->mapWithKeys(function ($roleId) use ($tenantId, $adminRoleId) {
+            $tId = ($adminRoleId && (int)$roleId === (int)$adminRoleId) ? 0 : $tenantId;
             return [
-                $roleId => ['tenant_id' => $tId]
+                (int)$roleId => ['tenant_id' => $tId]
             ];
         })->toArray();
 
@@ -98,6 +93,6 @@ class Roles extends Component
             'type' => 'Update',
         ]);
 
-        flash('Roles Updated!')->success();
+        $this->dispatch('toast', message: 'Rolet u përditësuan me sukses!', type: 'success');
     }
 }
