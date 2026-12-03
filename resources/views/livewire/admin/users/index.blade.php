@@ -81,22 +81,25 @@
                         @endif
                     </td>
                     <td>
-                        <div class="flex flex-col gap-1.5">
-                            @forelse($user->roles as $role)
-                                @php
-                                    $pCount = $role->permissions ? $role->permissions->count() : 0;
-                                @endphp
-                                <div class="inline-flex items-center gap-1.5">
-                                    <x-badge variant="blue" class="font-bold">
-                                        {{ $role->label ?? ucfirst($role->name) }}
-                                    </x-badge>
-                                    <span class="px-2 py-0.5 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-[10px] font-black tracking-tight border border-blue-100 dark:border-blue-800/40">
-                                        {{ $pCount }} perm.
-                                    </span>
-                                </div>
-                            @empty
-                                <span class="text-xs text-gray-400 italic">No Role</span>
-                            @endforelse
+                        <div class="flex flex-wrap gap-1">
+                            @php
+                                $allRoles = \Illuminate\Support\Facades\DB::table('model_has_roles')
+                                    ->join('roles', 'model_has_roles.role_id', '=', 'roles.id')
+                                    ->leftJoin('garages', 'model_has_roles.tenant_id', '=', 'garages.id')
+                                    ->where('model_id', $user->id)
+                                    ->select('roles.label', 'roles.name as role_name', 'garages.name as garage_name', 'model_has_roles.tenant_id')
+                                    ->get();
+                            @endphp
+
+                            @foreach($allRoles as $role)
+                                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[10px] font-black uppercase bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300 mr-1 mb-1">
+                                    {{ $role->label ?: $role->role_name }}
+                                </span>
+                            @endforeach
+
+                            @if($allRoles->isEmpty())
+                                <span class="text-gray-400 text-xs italic">No Role</span>
+                            @endif
                         </div>
                     </td>
                     <td>
