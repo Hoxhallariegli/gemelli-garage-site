@@ -13,6 +13,5 @@
     @can('edit_roles')
         <livewire:admin.users.edit.garages :user="$user"/>
         <livewire:admin.users.edit.admin-settings :user="$user"/>
-        <livewire:admin.users.edit.roles :user="$user"/>
     @endcan
 </div>
