@@ -86,6 +86,48 @@ if (! function_exists('get_initials')) {
     }
 }
 
+if (! function_exists('create_avatar')) {
+    /**
+     * Create avatar image with initials if GD is available, or return path.
+     */
+    function create_avatar(string $name, string $filename, string $path = 'users/'): string
+    {
+        try {
+            $targetDir = storage_path('app/public/' . rtrim($path, '/'));
+            if (!\Illuminate\Support\Facades\File::exists($targetDir)) {
+                \Illuminate\Support\Facades\File::makeDirectory($targetDir, 0755, true);
+            }
+
+            $targetPath = $targetDir . '/' . $filename;
+
+            $initials = strtoupper(substr($name, 0, 2));
+
+            if (extension_loaded('gd')) {
+                $im = imagecreatetruecolor(200, 200);
+                $bg = imagecolorallocate($im, 40, 167, 69);
+                $text = imagecolorallocate($im, 255, 255, 255);
+                imagefill($im, 0, 0, $bg);
+
+                $font = 5;
+                $fw = imagefontwidth($font) * strlen($initials);
+                $fh = imagefontheight($font);
+                $x = (200 - $fw) / 2;
+                $y = (200 - $fh) / 2;
+                imagestring($im, $font, (int)$x, (int)$y, $initials, $text);
+
+                imagepng($im, $targetPath);
+                imagedestroy($im);
+
+                return rtrim($path, '/') . '/' . $filename;
+            }
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('create_avatar failed: ' . $e->getMessage());
+        }
+
+        return rtrim($path, '/') . '/' . $filename;
+    }
+}
+
 if (! function_exists('is_active_route')) {
     /**
      * Helper to check if the current route matches given names for active menu styling.
