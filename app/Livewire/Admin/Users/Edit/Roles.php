@@ -63,12 +63,15 @@ class Roles extends Component
 
     protected function syncRoles(): void
     {
+        // Filter roleSelections to only include IDs that actually exist in the database table
+        $validRoleIds = Role::whereIn('id', array_map('intval', $this->roleSelections))->pluck('id')->toArray();
+
         $adminRole = Role::whereIn('name', ['Admin', 'admin', 'ADMIN'])->first();
         $adminRoleId = $adminRole ? $adminRole->id : null;
 
         $tenantId = $this->user->tenant_id ?: 1;
 
-        $rolesWithPivot = collect($this->roleSelections)->mapWithKeys(function ($roleId) use ($tenantId, $adminRoleId) {
+        $rolesWithPivot = collect($validRoleIds)->mapWithKeys(function ($roleId) use ($tenantId, $adminRoleId) {
             $tId = ($adminRoleId && (int)$roleId === (int)$adminRoleId) ? 0 : $tenantId;
             return [
                 (int)$roleId => ['tenant_id' => $tId]
