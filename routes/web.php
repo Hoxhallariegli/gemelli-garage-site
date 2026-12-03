@@ -31,6 +31,31 @@ Route::get('language/{locale}', function ($locale) {
     return redirect()->back();
 })->name('language.switch');
 
+// Secure Storage File Serve Route for Shared Hosting / Hostinger
+Route::get('storage-file/{path}', function (string $path) {
+    if (!auth()->check()) {
+        abort(403, 'Unauthorized storage access.');
+    }
+
+    $cleanPath = str_replace(['..', '\\'], ['', '/'], $path);
+    $fullPath = storage_path('app/public/' . $cleanPath);
+
+    if (!file_exists($fullPath)) {
+        $fullPath = storage_path('app/' . $cleanPath);
+    }
+
+    if (!file_exists($fullPath)) {
+        abort(404, 'Storage file not found.');
+    }
+
+    $mime = @mime_content_type($fullPath) ?: 'image/png';
+
+    return response()->file($fullPath, [
+        'Content-Type' => $mime,
+        'Cache-Control' => 'max-age=86400, public',
+    ]);
+})->where('path', '.*')->middleware(['web', 'auth'])->name('storage.file');
+
 // SMS Action Routes
 Route::get('sms/confirm/{token}', [App\Http\Controllers\Public\SmsActionController::class, 'confirm'])->name('sms.confirm');
 Route::get('sms/cancel/{token}', [App\Http\Controllers\Public\SmsActionController::class, 'cancel'])->name('sms.cancel');

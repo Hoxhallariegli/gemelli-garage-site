@@ -75,9 +75,23 @@
                         @endif
                     </td>
                     <td>
-                        @foreach($user->roles as $role)
-                            <x-badge variant="blue">{{ $role->label }}</x-badge>
-                        @endforeach
+                        <div class="flex flex-col gap-1.5">
+                            @forelse($user->roles as $role)
+                                @php
+                                    $pCount = $role->permissions ? $role->permissions->count() : 0;
+                                @endphp
+                                <div class="inline-flex items-center gap-1.5">
+                                    <x-badge variant="blue" class="font-bold">
+                                        {{ $role->label ?? ucfirst($role->name) }}
+                                    </x-badge>
+                                    <span class="px-2 py-0.5 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-[10px] font-black tracking-tight border border-blue-100 dark:border-blue-800/40">
+                                        {{ $pCount }} perm.
+                                    </span>
+                                </div>
+                            @empty
+                                <span class="text-xs text-gray-400 italic">No Role</span>
+                            @endforelse
+                        </div>
                     </td>
                     <td>
                         <div class="flex space-x-2">
