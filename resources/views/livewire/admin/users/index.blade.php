@@ -96,7 +96,7 @@
                                 </div>
                             @empty
                                 @php
-                                    $directPermCount = $user->getAllPermissions()->count();
+                                    $directPermCount = $user->permissions ? $user->permissions->count() : 0;
                                 @endphp
                                 @if($directPermCount > 0)
                                     <div class="inline-flex items-center gap-1.5">
