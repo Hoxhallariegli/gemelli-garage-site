@@ -75,23 +75,33 @@ if (! function_exists('get_initials')) {
     /**
      * Get initials from name string.
      */
-    function get_initials(?string $name): string
+    function get_initials(string $name): string
     {
-        if (empty($name)) return 'GG';
         $words = explode(' ', trim($name));
-        if (count($words) >= 2) {
-            return strtoupper(substr($words[0], 0, 1) . substr($words[1], 0, 1));
+        $initials = '';
+        foreach ($words as $w) {
+            if (!empty($w)) {
+                $initials .= mb_substr($w, 0, 1);
+            }
         }
-        return strtoupper(substr($name, 0, 2));
+        return strtoupper($initials ?: mb_substr($name, 0, 2));
     }
 }
 
 if (! function_exists('create_avatar')) {
     /**
-     * Create avatar image with initials if GD is available, or return path.
+     * Create avatar image with initials.
      */
-    function create_avatar(string $name, string $filename, string $path = 'users/'): string
+    function create_avatar(string $name, string $filename, string $path = 'users/', string $disk = 'public'): string
     {
+        try {
+            if (class_exists(\Laravolt\Avatar\Facade::class)) {
+                Storage::disk($disk)->makeDirectory($path);
+                \Laravolt\Avatar\Facade::create($name)->save(Storage::disk($disk)->path($path.$filename), 100);
+                return $path.$filename;
+            }
+        } catch (\Throwable $e) {}
+
         try {
             $targetDir = storage_path('app/public/' . rtrim($path, '/'));
             if (!\Illuminate\Support\Facades\File::exists($targetDir)) {
@@ -99,8 +109,7 @@ if (! function_exists('create_avatar')) {
             }
 
             $targetPath = $targetDir . '/' . $filename;
-
-            $initials = strtoupper(substr($name, 0, 2));
+            $initials = get_initials($name);
 
             if (extension_loaded('gd')) {
                 $im = imagecreatetruecolor(200, 200);
@@ -120,9 +129,7 @@ if (! function_exists('create_avatar')) {
 
                 return rtrim($path, '/') . '/' . $filename;
             }
-        } catch (\Throwable $e) {
-            \Illuminate\Support\Facades\Log::warning('create_avatar failed: ' . $e->getMessage());
-        }
+        } catch (\Throwable $e) {}
 
         return rtrim($path, '/') . '/' . $filename;
     }
