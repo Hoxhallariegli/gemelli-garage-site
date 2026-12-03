@@ -38,7 +38,7 @@ class Garages extends Component
         foreach ($access as $row) {
             $gid = (int)$row->tenant_id;
             if ($gid > 0 && isset($this->garageRoles[$gid])) {
-                $this->garageRoles[$gid][] = (string)$row->role_id;
+                $this->garageRoles[$gid][] = (int)$row->role_id;
             }
         }
     }
@@ -78,12 +78,15 @@ class Garages extends Component
         foreach ($this->garageRoles as $garageId => $roleIds) {
             if (!empty($roleIds) && in_array((int)$garageId, $selectedIds)) {
                 foreach ($roleIds as $roleId) {
-                    DB::table('model_has_roles')->insertOrIgnore([
-                        'role_id' => $roleId,
-                        'model_id' => $this->user->id,
-                        'model_type' => 'App\Models\User',
-                        'tenant_id' => (int)$garageId
-                    ]);
+                    $validRole = Role::find((int)$roleId);
+                    if ($validRole) {
+                        DB::table('model_has_roles')->insertOrIgnore([
+                            'role_id' => (int)$roleId,
+                            'model_id' => $this->user->id,
+                            'model_type' => 'App\Models\User',
+                            'tenant_id' => (int)$garageId
+                        ]);
+                    }
                 }
             }
         }
@@ -116,7 +119,7 @@ class Garages extends Component
             $allGarages = Garage::where('id', $currentUser?->tenant_id)->get();
         }
 
-        $rolesQuery = Role::query()->where('name', '!=', 'admin');
+        $rolesQuery = Role::query()->whereNotIn('name', ['Admin', 'admin', 'ADMIN']);
 
         return view('livewire.admin.users.edit.garages', [
             'allGarages' => $allGarages,
