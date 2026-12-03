@@ -30,7 +30,7 @@ class Roles extends Component
         if (function_exists('setPermissionsTeamId')) {
             setPermissionsTeamId($this->user->tenant_id ?: 1);
         }
-        $this->roleSelections = $this->user->roles->pluck('id')->toArray();
+        $this->roleSelections = $this->user->roles->pluck('id')->map(fn($id) => (int)$id)->toArray();
     }
 
     public function render(): View
@@ -45,7 +45,7 @@ class Roles extends Component
         // if admin role is not in array
         if ($adminRole && ! in_array(needle: (int)$adminRole->id, haystack: array_map('intval', $this->roleSelections), strict: true)) {
             $adminRolesCount = User::whereHas('roles', function($q) use ($adminRole) {
-                $q->where('id', $adminRole->id);
+                $q->where('roles.id', $adminRole->id);
             })->count();
 
             // when there is only 1 admin role alert user and stop
