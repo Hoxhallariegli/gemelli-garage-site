@@ -398,9 +398,8 @@
                 <p>{{ __('front.footer_about') }}</p>
 
                 <div class="social-icons mb-sm-30">
-                  <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                  <a href="https://instagram.com/gemellicargarage"><i class="fa-brands fa-instagram"></i></a>
-                  <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                  <a href="https://instagram.com/gemellicargarage" target="_blank" rel="noopener" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                  <a href="https://wa.me/393248019211" target="_blank" rel="noopener" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
                 </div>
               </div>
 
@@ -516,7 +515,8 @@
             <h5>{{ __('front.contact') }}</h5>
             <div><i class="icofont-location-pin me-2 op-5"></i>{{ __('front.location') }}</div>
             <div class="social-icons mt-4">
-                <a href="https://instagram.com/gemellicargarage"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://instagram.com/gemellicargarage" target="_blank" rel="noopener" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://wa.me/393248019211" target="_blank" rel="noopener" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
             </div>
             <div class="spacer-30-line"></div>
             <a href="{{ route('login') }}" class="btn-main fx-slide hover-white w-100 text-center"><span>{{ __('front.admin_login') }}</span></a>
