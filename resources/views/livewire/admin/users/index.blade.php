@@ -53,13 +53,19 @@
             <tbody>
             @foreach($this->users() as $user)
                 <tr wire:key="{{ $user->id }}">
-                    <td class="flex">
-                        <div>
-                            @if (storage_exists($user->image))
-                                <img src="{{ storage_url($user->image) }}" alt="{{ $user->name }}" width="30" class="h-8 w-8 rounded-full">
-                            @endif
+                    <td>
+                        <div class="flex items-center gap-3">
+                            <div class="shrink-0">
+                                @if (!empty($user->image) && storage_exists($user->image))
+                                    <img src="{{ storage_url($user->image) }}" alt="{{ $user->name }}" class="h-9 w-9 rounded-full object-cover border border-gray-200 dark:border-gray-700 shadow-sm">
+                                @else
+                                    <div class="h-9 w-9 rounded-full bg-emerald-600 text-white font-black text-xs flex items-center justify-center border border-emerald-500/30 uppercase shadow-sm">
+                                        {{ strtoupper(substr($user->name, 0, 2)) }}
+                                    </div>
+                                @endif
+                            </div>
+                            <div class="font-bold text-gray-900 dark:text-white">{{ $user->name }}</div>
                         </div>
-                        <div class="pl-1 pt-1">{{ $user->name }}</div>
                     </td>
                     <td>{{ $user->email }}</td>
                     <td>
