@@ -796,7 +796,8 @@
                                 <i class="bg-color i-circle fa fa-envelope mb-3"></i>
                                 <div class="text">
                                     <h4 class="text-white font-bold mb-2" style="color: #ffffff !important; font-size: 16px !important; font-weight: 800 !important;">{{ __('front.message_us') }}</h4>
-                                    <a href="mailto:gemellicargarage@gmail.com" class="text-white text-decoration-none block" style="color: #ffffff !important; font-size: 15px !important; font-weight: 700 !important; opacity: 1 !important;">gemellicargarage@gmail.com</a>
+                                    <a href="mailto:gemellicargarage@gmail.com" class="text-white text-decoration-none block mb-1" style="color: #ffffff !important; font-size: 14px !important; font-weight: 700 !important; opacity: 1 !important;">gemellicargarage@gmail.com</a>
+                                    <a href="mailto:info@gemellicargarage.it" class="text-white text-decoration-none block" style="color: #ffffff !important; font-size: 14px !important; font-weight: 700 !important; opacity: 1 !important;">info@gemellicargarage.it</a>
                                 </div>
                             </div>
                         </div>

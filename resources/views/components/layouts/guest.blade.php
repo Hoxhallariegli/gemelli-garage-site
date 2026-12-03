@@ -398,8 +398,9 @@
                 <p>{{ __('front.footer_about') }}</p>
 
                 <div class="social-icons mb-sm-30">
-                  <a href="https://instagram.com/gemellicargarage" target="_blank" rel="noopener" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                  <a href="https://wa.me/393248019211" target="_blank" rel="noopener" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                  <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                  <a href="https://instagram.com/gemellicargarage"><i class="fa-brands fa-instagram"></i></a>
+                  <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
                 </div>
               </div>
 
@@ -450,12 +451,10 @@
 
                   <div class="spacer-20"></div>
 
-                  <div class="fw-bold text-white mb-1">
+                  <div class="fw-bold text-white">
                     <i class="icofont-phone me-2 id-color"></i>{{ __('front.call_us') }}
                   </div>
-                  <a href="tel:+393248019211" class="btn-main fx-slide mt-1 d-inline-block text-center py-2 px-4" style="background: #28a745 !important; border-color: #28a745 !important; color: #ffffff !important; font-size: 13px !important; font-weight: 800 !important; text-decoration: none !important; border-radius: 6px !important;">
-                      <span><i class="fa fa-phone me-2"></i> +39 324 801 9211</span>
-                  </a>
+                  +39 324 801 9211
 
                   <div class="spacer-20"></div>
 
@@ -477,6 +476,7 @@
                       &copy; {{ date('Y') }} - Gemelli Car Garage by E4ProTech
                     </div>
                     <ul class="menu-simple">
+                      <li><a href="{{ route('terms') }}">{{ __('front.terms') }}</a></li>
                       <li><a href="{{ route('privacy') }}">{{ __('front.privacy') }}</a></li>
                     </ul>
                   </div>
@@ -516,8 +516,7 @@
             <h5>{{ __('front.contact') }}</h5>
             <div><i class="icofont-location-pin me-2 op-5"></i>{{ __('front.location') }}</div>
             <div class="social-icons mt-4">
-                <a href="https://instagram.com/gemellicargarage" target="_blank" rel="noopener" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://wa.me/393248019211" target="_blank" rel="noopener" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="https://instagram.com/gemellicargarage"><i class="fa-brands fa-instagram"></i></a>
             </div>
             <div class="spacer-30-line"></div>
             <a href="{{ route('login') }}" class="btn-main fx-slide hover-white w-100 text-center"><span>{{ __('front.admin_login') }}</span></a>

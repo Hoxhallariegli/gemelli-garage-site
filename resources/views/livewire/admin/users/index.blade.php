@@ -53,19 +53,13 @@
             <tbody>
             @foreach($this->users() as $user)
                 <tr wire:key="{{ $user->id }}">
-                    <td>
-                        <div class="flex items-center gap-3">
-                            <div class="shrink-0">
-                                @if (!empty($user->image) && storage_exists($user->image))
-                                    <img src="{{ storage_url($user->image) }}" alt="{{ $user->name }}" class="h-9 w-9 rounded-full object-cover border border-gray-200 dark:border-gray-700 shadow-sm">
-                                @else
-                                    <div class="h-9 w-9 rounded-full bg-emerald-600 text-white font-black text-xs flex items-center justify-center border border-emerald-500/30 uppercase shadow-sm">
-                                        {{ strtoupper(substr($user->name, 0, 2)) }}
-                                    </div>
-                                @endif
-                            </div>
-                            <div class="font-bold text-gray-900 dark:text-white">{{ $user->name }}</div>
+                    <td class="flex">
+                        <div>
+                            @if (storage_exists($user->image))
+                                <img src="{{ storage_url($user->image) }}" alt="{{ $user->name }}" width="30" class="h-8 w-8 rounded-full">
+                            @endif
                         </div>
+                        <div class="pl-1 pt-1">{{ $user->name }}</div>
                     </td>
                     <td>{{ $user->email }}</td>
                     <td>
@@ -81,37 +75,9 @@
                         @endif
                     </td>
                     <td>
-                        <div class="flex flex-col gap-1.5">
-                            @forelse($user->roles as $role)
-                                @php
-                                    $pCount = $role->permissions->count();
-                                @endphp
-                                <div class="inline-flex items-center gap-1.5">
-                                    <x-badge variant="blue" class="font-bold">
-                                        {{ $role->label ?? ucfirst($role->name) }}
-                                    </x-badge>
-                                    <span class="px-2 py-0.5 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-[10px] font-black tracking-tight border border-blue-100 dark:border-blue-800/40" title="{{ $pCount }} permissions assigned">
-                                        {{ $pCount }} {{ __('perm.') }}
-                                    </span>
-                                </div>
-                            @empty
-                                @php
-                                    $directPermCount = $user->permissions ? $user->permissions->count() : 0;
-                                @endphp
-                                @if($directPermCount > 0)
-                                    <div class="inline-flex items-center gap-1.5">
-                                        <x-badge variant="amber" class="font-bold">
-                                            {{ __('Direct') }}
-                                        </x-badge>
-                                        <span class="px-2 py-0.5 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 text-[10px] font-black tracking-tight border border-amber-100 dark:border-amber-800/40">
-                                            {{ $directPermCount }} {{ __('perm.') }}
-                                        </span>
-                                    </div>
-                                @else
-                                    <span class="text-xs text-gray-400 italic">No Role</span>
-                                @endif
-                            @endforelse
-                        </div>
+                        @foreach($user->roles as $role)
+                            <x-badge variant="blue">{{ $role->label }}</x-badge>
+                        @endforeach
                     </td>
                     <td>
                         <div class="flex space-x-2">

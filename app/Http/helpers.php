@@ -1,85 +1,102 @@
 <?php
 
-use Illuminate\Support\Carbon;
+declare(strict_types=1);
+
+use App\Models\AuditTrail;
 use Illuminate\Support\Facades\Storage;
 
-if (! function_exists('format_date')) {
-    /**
-     * Format a date string or Carbon instance to a readable format.
-     */
-    function format_date(string|Carbon $date, string $format = 'jS M Y'): string
-    {
-        if (! $date instanceof Carbon) {
-            $date = Carbon::parse($date);
-        }
-
-        return $date->format($format);
-    }
-}
-
 if (! function_exists('can')) {
-    /**
-     * Helper to check if the authenticated user has a specific permission.
-     */
-    function can(string $permission): bool
+    function can(string $action): bool
     {
-        return auth()->check() && auth()->user()->can($permission);
+        return auth()->user()->can($action);
     }
 }
 
 if (! function_exists('cannot')) {
-    /**
-     * Helper to check if the authenticated user does not have a specific permission.
-     */
-    function cannot(string $permission): bool
+    function cannot(string $action): bool
     {
-        return ! can($permission);
+        return auth()->user()->cannot($action);
+    }
+}
+
+if (! function_exists('hasRole')) {
+    function hasRole(string $role): bool
+    {
+        return auth()->user()->hasRole($role);
     }
 }
 
 if (! function_exists('abort_if_cannot')) {
-    /**
-     * Helper to abort the request if the user lacks permission.
-     */
-    function abort_if_cannot(string $permission, int $code = 403, string $message = 'Forbidden'): void
+    function abort_if_cannot(string $action, int $code = 403): void
     {
-        if (cannot($permission)) {
-            abort($code, $message);
-        }
+        $message = 'You do not have permissions to '.mb_strtolower(str_replace('_', ' ', $action));
+        abort_unless(auth()->user()->can($action), $code, $message);
     }
 }
 
-if (! function_exists('is_active_route')) {
+if (! function_exists('add_user_log')) {
     /**
-     * Helper to check if the current route matches given names for active menu styling.
+     * @param  array<string, mixed>  $data
      */
-    function is_active_route(array|string $routes, string $activeClass = 'active', string $defaultClass = ''): string
+    function add_user_log(array $data): void
     {
-        $routes = (array) $routes;
-
-        foreach ($routes as $route) {
-            if (request()->routeIs($route)) {
-                return $activeClass;
-            }
-        }
-
-        return $defaultClass;
+        AuditTrail::create([
+            'user_id' => auth()->id(),
+            'tenant_id' => auth()->user()?->tenant_id ?? 1,
+            'title' => $data['title'] ?? '',
+            'link' => $data['link'] ?? '',
+            'reference_id' => $data['id'] ?? 0,
+            'section' => $data['section'] ?? '',
+            'type' => $data['type'] ?? '',
+        ]);
     }
 }
 
-if (! function_exists('get_active_tenant_id')) {
-    /**
-     * Helper to get the active tenant ID for the current context.
-     */
-    function get_active_tenant_id(): ?int
+if (! function_exists('get_initials')) {
+    function get_initials(string $name): string
     {
-        return auth()->check() ? auth()->user()->tenant_id : null;
+        $words = explode(' ', $name);
+        $initials = null;
+        foreach ($words as $w) {
+            $initials .= $w[0] ?? '';
+        }
+
+        return $initials;
+    }
+}
+
+if (! function_exists('create_avatar')) {
+    function create_avatar(string $name, string $filename, string $path, string $disk = 'public'): string
+    {
+        Storage::disk($disk)->makeDirectory($path);
+
+        Avatar::create($name)->save(Storage::disk($disk)->path($path.$filename), 100);
+
+        return $path.$filename;
+    }
+}
+
+if (! function_exists('vat')) {
+    function vat(float $price, int $vat): string
+    {
+        $total = $price * ($vat / 100) + $price;
+
+        return number_format($total / 100, 2);
+    }
+}
+
+if (! function_exists('size_readable')) {
+    function size_readable(int $bytes): string
+    {
+        $i = floor(log($bytes, 1024));
+
+        return round($bytes / (1024 ** $i), [0, 0, 2, 2, 3][$i]).['B', 'kB', 'MB', 'GB', 'TB'][$i];
     }
 }
 
 if (! function_exists('in_array_r')) {
     /**
-     * Recursive in_array check for nested arrays.
+     * @param  array<string, mixed>  $haystack
      */
     function in_array_r(string|int $needle, array $haystack, bool $strict = false): bool
     {
@@ -96,44 +113,18 @@ if (! function_exists('in_array_r')) {
 if (! function_exists('storage_exists')) {
     function storage_exists(?string $file, string $disk = 'public'): bool
     {
-        if (empty($file)) {
+        if ($file === null) {
             return false;
         }
 
-        if (file_exists(public_path($file)) || file_exists(public_path('storage/' . $file))) {
-            return true;
-        }
-
-        try {
-            return Storage::disk($disk)->exists($file);
-        } catch (\Throwable $e) {
-            return false;
-        }
+        return Storage::disk($disk)->exists($file);
     }
 }
 
 if (! function_exists('storage_url')) {
-    function storage_url(?string $file): string
+    function storage_url(string $file): string
     {
-        if (empty($file)) return '';
-
-        if (str_starts_with($file, 'http') || str_starts_with($file, 'data:')) {
-            return $file;
-        }
-
-        if (file_exists(public_path($file))) {
-            return asset($file);
-        }
-
-        if (file_exists(public_path('storage/' . $file))) {
-            return asset('storage/' . $file);
-        }
-
-        try {
-            return Storage::url($file);
-        } catch (\Throwable $e) {
-            return asset($file);
-        }
+        return Storage::url($file);
     }
 }
 
