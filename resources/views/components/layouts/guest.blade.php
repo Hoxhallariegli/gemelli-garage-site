@@ -450,10 +450,12 @@
 
                   <div class="spacer-20"></div>
 
-                  <div class="fw-bold text-white">
+                  <div class="fw-bold text-white mb-1">
                     <i class="icofont-phone me-2 id-color"></i>{{ __('front.call_us') }}
                   </div>
-                  +39 324 801 9211
+                  <a href="tel:+393248019211" class="btn-main fx-slide mt-1 d-inline-block text-center py-2 px-4" style="background: #28a745 !important; border-color: #28a745 !important; color: #ffffff !important; font-size: 13px !important; font-weight: 800 !important; text-decoration: none !important; border-radius: 6px !important;">
+                      <span><i class="fa fa-phone me-2"></i> +39 324 801 9211</span>
+                  </a>
 
                   <div class="spacer-20"></div>
 
@@ -475,7 +477,6 @@
                       &copy; {{ date('Y') }} - Gemelli Car Garage by E4ProTech
                     </div>
                     <ul class="menu-simple">
-                      <li><a href="{{ route('terms') }}">{{ __('front.terms') }}</a></li>
                       <li><a href="{{ route('privacy') }}">{{ __('front.privacy') }}</a></li>
                     </ul>
                   </div>
