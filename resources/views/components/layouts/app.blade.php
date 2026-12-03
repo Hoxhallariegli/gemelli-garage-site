@@ -127,7 +127,22 @@
       </div>
     </div>
 
-    <div class="overflow-y-auto">
+    <div id="admin-sidebar-scroll"
+         class="overflow-y-auto flex-1"
+         x-data="{
+            saveScroll() {
+                sessionStorage.setItem('admin_sidebar_scroll', $el.scrollTop);
+            },
+            restoreScroll() {
+                let pos = sessionStorage.getItem('admin_sidebar_scroll');
+                if (pos !== null) {
+                    $el.scrollTop = parseInt(pos);
+                }
+            }
+         }"
+         x-init="restoreScroll()"
+         @scroll.debounce.100ms="saveScroll()"
+         @click="saveScroll()">
       <div class="w-full p-4">
         <nav class="space-y-1">
             @include('components.layouts.app.navigation')
@@ -243,8 +258,15 @@
         });
     });
 
-    // Final safety check: if we are on login but dashboard assets are still here
+    // Restore Sidebar Scroll Position on wire:navigate
     document.addEventListener('livewire:navigated', () => {
+        const sidebar = document.getElementById('admin-sidebar-scroll');
+        if (sidebar) {
+            const savedPos = sessionStorage.getItem('admin_sidebar_scroll');
+            if (savedPos !== null) {
+                sidebar.scrollTop = parseInt(savedPos);
+            }
+        }
         if (window.location.pathname.includes('/login')) {
             window.location.reload();
         }
