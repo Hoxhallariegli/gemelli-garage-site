@@ -84,8 +84,9 @@ return [
     'brands_title' => 'Marchi di cui ci fidiamo',
 
     // Header & Footer
-    'meta_title' => 'Gemelli Car Garage - Car Detailing, Wrapping & Oscuramento Vetri',
-    'meta_description' => 'Gemelli Car Garage - Benvenuti dove ridefiniamo stile, comfort e protezione per la tua auto.',
+    'meta_title' => 'Gemelli Car Garage - Car Detailing, Wrapping e Oscuramento Vetri Melegnano Milano',
+    'meta_description' => 'Centro professionale specializzato in Car Detailing, Car Wrapping, Oscuramento Vetri e Lucidatura Auto a Melegnano, Milano. Richiedi un preventivo gratuito online!',
+    'meta_keywords' => 'car detailing melegnano, oscuramento vetri milano, car wrapping milano, lucidatura auto melegnano, oscuramento fari, wrapping totale auto, gemelli car garage, wrapping melegnano, pellicole vetri auto, car detailing lombardia',
     'topbar_promo' => 'Ottieni il 50% di Sconto per i Nuovi Membri',
     'call_us' => 'Chiamaci',
     'message_us' => 'Inviaci un messaggio',

@@ -86,7 +86,8 @@ return [
 
     // Header & Footer
     'meta_title' => 'Gemelli Car Garage - Detailing, Wrapping & Errësim Xhamash',
-    'meta_description' => 'Gemelli Car Garage - Mirësevini ku ri-definojmë stilin, komfortin dhe mbrojtjen për makinën tuaj.',
+    'meta_description' => 'Qendër profesionale specializuar në Car Detailing, Car Wrapping, Errësim Xhamash dhe Polirim Makinash në Melegnano, Milano. Kërkoni një preventiv falas online!',
+    'meta_keywords' => 'car detailing melegnano, oscuramento vetri milano, car wrapping milano, lucidatura auto melegnano, errësim xhamash, wrapping totale, gemelli car garage',
     'topbar_promo' => 'Përfitoni 50% Ulje për Anëtarët e Rinj',
     'call_us' => 'Na telefononi',
     'message_us' => 'Na shkruani',

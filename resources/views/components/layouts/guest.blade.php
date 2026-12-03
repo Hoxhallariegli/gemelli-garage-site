@@ -5,11 +5,143 @@
     <title>{{ __('front.meta_title') }}</title>
     <link rel="icon" href="{{ asset('assets/front/gemelli-garage/images/icon.webp') }}" type="image/gif" sizes="16x16">
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
+    <link rel="canonical" href="{{ url()->current() }}">
+
+    <!-- Multi-language Alternate Indexing (hreflang) -->
+    <link rel="alternate" hreflang="it" href="{{ url()->current() }}?lang=it">
+    <link rel="alternate" hreflang="sq" href="{{ url()->current() }}?lang=sq">
+    <link rel="alternate" hreflang="en" href="{{ url()->current() }}?lang=en">
+    <link rel="alternate" hreflang="x-default" href="{{ url()->current() }}">
+
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" >
-    <meta content="{{ __('front.meta_description') }}" name="description" >
-    <meta content="" name="keywords" >
-    <meta content="" name="author" >
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="{{ __('front.meta_description') }}" name="description">
+    <meta content="{{ __('front.meta_keywords') ?? '' }}" name="keywords">
+    <meta content="Gemelli Car Garage" name="author">
+    <meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots">
+
+    <!-- Geo Targeting for Italy / Lombardia / Milano / Melegnano -->
+    <meta name="geo.region" content="IT-MI">
+    <meta name="geo.placename" content="Melegnano">
+    <meta name="geo.position" content="45.3582;9.3243">
+    <meta name="ICBM" content="45.3582, 9.3243">
+
+    <!-- Schema.org JSON-LD Structured Data for Google Italy Search & Maps Indexing -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "AutoRepair",
+        "name": "Gemelli Car Garage",
+        "image": "{{ asset('assets/front/gemelli-garage/images/logo-gemelli.png') }}",
+        "@id": "https://www.gemellicargarage.com",
+        "url": "https://www.gemellicargarage.com",
+        "telephone": "+393248019211",
+        "priceRange": "€€",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Viale della Repubblica 30",
+            "addressLocality": "Melegnano",
+            "postalCode": "20077",
+            "addressRegion": "MI",
+            "addressCountry": "IT"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 45.3582,
+            "longitude": 9.3243
+        },
+        "openingHoursSpecification": [
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                "opens": "08:00",
+                "closes": "18:00"
+            },
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "Saturday",
+                "opens": "08:30",
+                "closes": "02:30"
+            }
+        ],
+        "sameAs": [
+            "https://instagram.com/gemellicargarage"
+        ],
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Servizi di Car Detailing e Wrapping",
+            "itemListElement": [
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Car Wrapping Totale"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Oscuramento Vetri"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Lucidatura Auto e Detailing"
+                    }
+                }
+            ]
+        }
+    }
+    </script>
+
+    <!-- Schema.org JSON-LD SiteNavigationElement for Google Sitelinks -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "I Nostri Servizi - Gemelli Car Garage",
+        "itemListElement": [
+            {
+                "@type": "SiteNavigationElement",
+                "position": 1,
+                "name": "Car Wrapping Totale",
+                "description": "Servizio di wrapping completo per la tua auto con pellicole premium 3M e Avery Dennison.",
+                "url": "https://www.gemellicargarage.com/#section-services"
+            },
+            {
+                "@type": "SiteNavigationElement",
+                "position": 2,
+                "name": "Oscuramento Vetri",
+                "description": "Oscuramento vetri professionale con protezione UV e massima privacy.",
+                "url": "https://www.gemellicargarage.com/#section-services"
+            },
+            {
+                "@type": "SiteNavigationElement",
+                "position": 3,
+                "name": "Lucidatura Auto e Detailing",
+                "description": "Lucidatura professionale e detailing interno ed esterno per far risplendere il tuo veicolo.",
+                "url": "https://www.gemellicargarage.com/#section-services"
+            },
+            {
+                "@type": "SiteNavigationElement",
+                "position": 4,
+                "name": "Configuratore Preventivo Online",
+                "description": "Calcola il preventivo e fissa un appuntamento online per la tua auto.",
+                "url": "https://www.gemellicargarage.com/#configurator"
+            },
+            {
+                "@type": "SiteNavigationElement",
+                "position": 5,
+                "name": "Contatti e Sede",
+                "description": "Contattaci o vieni a trovarci a Melegnano, Milano.",
+                "url": "https://www.gemellicargarage.com/#contact"
+            }
+        ]
+    }
+    </script>
 
     <!-- Google Fonts Preconnect for Fast LCP & Zero CLS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

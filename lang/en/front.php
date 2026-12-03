@@ -85,8 +85,9 @@ return [
     'brands_title' => 'Brands we trust',
 
     // Header & Footer
-    'meta_title' => 'Gemelli Car Garage - Car Detailing, Wrapping & Window Tinting',
-    'meta_description' => 'Gemelli Car Garage - Welcome to where we redefine style, comfort, and protection for your car.',
+    'meta_title' => 'Gemelli Car Garage - Car Detailing, Wrapping & Window Tinting Melegnano Milan',
+    'meta_description' => 'Professional studio specialized in Car Detailing, Car Wrapping, Window Tinting, and Car Polishing in Melegnano, Milan. Request a free online estimate!',
+    'meta_keywords' => 'car detailing melegnano, window tinting milan, car wrapping milan, car polishing melegnano, gemelli car garage',
     'topbar_promo' => 'Get 50% Discount for New Members',
     'call_us' => 'Call us',
     'message_us' => 'Message us',
