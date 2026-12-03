@@ -75,9 +75,37 @@
                         @endif
                     </td>
                     <td>
-                        @foreach($user->roles as $role)
-                            <x-badge variant="blue">{{ $role->label }}</x-badge>
-                        @endforeach
+                        <div class="flex flex-col gap-1.5">
+                            @forelse($user->roles as $role)
+                                @php
+                                    $pCount = $role->permissions->count();
+                                @endphp
+                                <div class="inline-flex items-center gap-1.5">
+                                    <x-badge variant="blue" class="font-bold">
+                                        {{ $role->label ?? ucfirst($role->name) }}
+                                    </x-badge>
+                                    <span class="px-2 py-0.5 rounded-lg bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-[10px] font-black tracking-tight border border-blue-100 dark:border-blue-800/40" title="{{ $pCount }} permissions assigned">
+                                        {{ $pCount }} {{ __('perm.') }}
+                                    </span>
+                                </div>
+                            @empty
+                                @php
+                                    $directPermCount = $user->getAllPermissions()->count();
+                                @endphp
+                                @if($directPermCount > 0)
+                                    <div class="inline-flex items-center gap-1.5">
+                                        <x-badge variant="amber" class="font-bold">
+                                            {{ __('Direct') }}
+                                        </x-badge>
+                                        <span class="px-2 py-0.5 rounded-lg bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 text-[10px] font-black tracking-tight border border-amber-100 dark:border-amber-800/40">
+                                            {{ $directPermCount }} {{ __('perm.') }}
+                                        </span>
+                                    </div>
+                                @else
+                                    <span class="text-xs text-gray-400 italic">No Role</span>
+                                @endif
+                            @endforelse
+                        </div>
                     </td>
                     <td>
                         <div class="flex space-x-2">
