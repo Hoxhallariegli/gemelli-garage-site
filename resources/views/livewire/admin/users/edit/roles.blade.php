@@ -12,8 +12,8 @@
                     @foreach($roles as $role)
                         <x-form.checkbox
                             wire:model="roleSelections"
-                            id="{{ $role->id }}"
-                            value="{{ (int)$role->id }}"
+                            id="role-check-{{ $role->id }}"
+                            value="{{ $role->id }}"
                             label="{{ $role->label ?: $role->name }}"
                         />
                     @endforeach
