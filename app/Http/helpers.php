@@ -49,6 +49,43 @@ if (! function_exists('abort_if_cannot')) {
     }
 }
 
+if (! function_exists('add_user_log')) {
+    /**
+     * Custom helper to create audit trail user logs.
+     */
+    function add_user_log(array $data): void
+    {
+        try {
+            \App\Models\AuditTrail::create([
+                'user_id' => auth()->id(),
+                'tenant_id' => auth()->user()?->tenant_id ?? 1,
+                'title' => $data['title'] ?? '',
+                'link' => $data['link'] ?? '',
+                'reference_id' => $data['id'] ?? 0,
+                'section' => $data['section'] ?? '',
+                'type' => $data['type'] ?? '',
+            ]);
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::warning('add_user_log failed: ' . $e->getMessage());
+        }
+    }
+}
+
+if (! function_exists('get_initials')) {
+    /**
+     * Get initials from name string.
+     */
+    function get_initials(?string $name): string
+    {
+        if (empty($name)) return 'GG';
+        $words = explode(' ', trim($name));
+        if (count($words) >= 2) {
+            return strtoupper(substr($words[0], 0, 1) . substr($words[1], 0, 1));
+        }
+        return strtoupper(substr($name, 0, 2));
+    }
+}
+
 if (! function_exists('is_active_route')) {
     /**
      * Helper to check if the current route matches given names for active menu styling.
