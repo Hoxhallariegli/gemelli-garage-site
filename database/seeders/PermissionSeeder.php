@@ -67,35 +67,37 @@ class PermissionSeeder extends Seeder
         Permission::firstOrCreate(['name' => 'view_users_activity', 'label' => 'View Users Activity', 'module' => 'Users']);
         Permission::firstOrCreate(['name' => 'edit_own_account', 'label' => 'Edit Own Account', 'module' => 'Users']);
 
-        // 2. Create Global Roles with tenant_id = 0 explicitly
-        $adminRole = Role::firstOrCreate(
-            ['name' => 'admin'],
-            ['guard_name' => 'web', 'label' => 'Administrator', 'tenant_id' => 0]
-        );
+        // 2. Create or Find Global Roles
+        $adminRole = Role::whereIn('name', ['admin', 'Admin', 'ADMIN'])->first()
+            ?: Role::create(['name' => 'admin', 'guard_name' => 'web', 'label' => 'Administrator', 'tenant_id' => 0]);
 
-        $managerRole = Role::firstOrCreate(
-            ['name' => 'manager'],
-            ['guard_name' => 'web', 'label' => 'Manager', 'tenant_id' => 0]
-        );
+        $managerRole = Role::whereIn('name', ['manager', 'Manager', 'MANAGER'])->first()
+            ?: Role::create(['name' => 'manager', 'guard_name' => 'web', 'label' => 'Manager', 'tenant_id' => 0]);
 
-        $staffRole = Role::firstOrCreate(
-            ['name' => 'staff'],
-            ['guard_name' => 'web', 'label' => 'Staff / Mechanist', 'tenant_id' => 0]
-        );
+        $staffRole = Role::whereIn('name', ['staff', 'Staff', 'STAFF', 'Staff / Mechanist'])->first()
+            ?: Role::create(['name' => 'staff', 'guard_name' => 'web', 'label' => 'Staff / Mechanist', 'tenant_id' => 0]);
 
-        // Assign ALL permissions to Global Admin role
+        // Sync ALL role variations (Admin / admin, Manager / manager, Staff / staff) with permissions
+        $allAdminRoles = Role::whereIn('name', ['admin', 'Admin', 'ADMIN'])->get();
+        $allManagerRoles = Role::whereIn('name', ['manager', 'Manager', 'MANAGER'])->get();
+        $allStaffRoles = Role::whereIn('name', ['staff', 'Staff', 'STAFF', 'Staff / Mechanist'])->get();
+
         $allPermissions = Permission::all();
-        $adminRole->syncPermissions($allPermissions);
+        foreach ($allAdminRoles as $r) {
+            $r->syncPermissions($allPermissions);
+        }
 
-        // Assign standard operational permissions to Manager (excluding sensitive Admin settings)
         $managerPermissions = Permission::whereNotIn('module', ['Roles', 'SystemSettings', 'AuditTrails'])->get();
-        $managerRole->syncPermissions($managerPermissions);
+        foreach ($allManagerRoles as $r) {
+            $r->syncPermissions($managerPermissions);
+        }
 
-        // Assign view & add permissions to Staff
         $staffPermissions = Permission::whereIn('name', [
             'view_dashboard', 'view_workdesk', 'view_jobs', 'add_jobs', 'view_cars', 'add_cars', 'view_clients', 'add_clients', 'view_services', 'view_materials', 'view_parts'
         ])->get();
-        $staffRole->syncPermissions($staffPermissions);
+        foreach ($allStaffRoles as $r) {
+            $r->syncPermissions($staffPermissions);
+        }
 
         if (function_exists('app')) {
             app(\Spatie\Permission\PermissionRegistrar::class)->forgetCachedPermissions();
