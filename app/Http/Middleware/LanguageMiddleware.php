@@ -14,9 +14,14 @@ class LanguageMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (auth()->check() && function_exists('setPermissionsTeamId')) {
-            $teamId = auth()->user()->tenant_id ?: 1;
-            setPermissionsTeamId($teamId);
+        if (auth()->check()) {
+            $user = auth()->user();
+            $teamId = (int)($user->tenant_id ?: 1);
+            if (function_exists('setPermissionsTeamId')) {
+                setPermissionsTeamId($teamId);
+            }
+            $user->unsetRelation('roles');
+            $user->unsetRelation('permissions');
         }
 
         if (session()->has('locale')) {
