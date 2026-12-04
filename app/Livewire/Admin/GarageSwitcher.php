@@ -15,10 +15,6 @@ class GarageSwitcher extends Component
     {
         $user = Auth::user();
 
-        if ($user && empty($user->tenant_id)) {
-            $user->update(['tenant_id' => 1]);
-        }
-
         if ($user && $user->is_global_admin) {
             $this->garages = Garage::all();
         } elseif ($user) {
@@ -30,11 +26,7 @@ class GarageSwitcher extends Component
             $this->garages = collect([]);
         }
 
-        $this->activeGarageId = $user ? ($user->tenant_id ?: 1) : null;
-
-        if (function_exists('setPermissionsTeamId') && $this->activeGarageId) {
-            setPermissionsTeamId((int)$this->activeGarageId);
-        }
+        $this->activeGarageId = $user ? $user->getAttribute('tenant_id') : null;
     }
 
     public function switchGarage($garageId)
@@ -56,11 +48,11 @@ class GarageSwitcher extends Component
         }
 
         if ($hasAccess) {
-            $user->tenant_id = (int)$garageId;
+            $user->tenant_id = $garageId;
             $user->save();
 
             if (function_exists('setPermissionsTeamId')) {
-                setPermissionsTeamId((int)$garageId);
+                setPermissionsTeamId($garageId);
             }
 
             $this->dispatch('toast', message: 'Garazhi u ndryshua me sukses!', type: 'success');
