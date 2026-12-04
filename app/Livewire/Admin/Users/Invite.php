@@ -128,13 +128,16 @@ class Invite extends Component
         // Assign per-garage roles
         foreach ($this->garageRoles as $garageId => $roleIds) {
             if (!empty($roleIds)) {
-                foreach ($roleIds as $roleId) {
-                    DB::table('model_has_roles')->insertOrIgnore([
-                        'role_id' => $roleId,
-                        'model_id' => $user->id,
-                        'model_type' => 'App\Models\User',
-                        'tenant_id' => (int)$garageId
-                    ]);
+                foreach ((array)$roleIds as $roleId) {
+                    $roleIdStr = (string)$roleId;
+                    if (!empty($roleIdStr)) {
+                        DB::table('model_has_roles')->insertOrIgnore([
+                            'role_id' => $roleIdStr,
+                            'model_id' => $user->id,
+                            'model_type' => get_class($user),
+                            'tenant_id' => (int)$garageId
+                        ]);
+                    }
                 }
             }
         }
