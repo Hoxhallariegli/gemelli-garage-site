@@ -14,6 +14,11 @@ class LanguageMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
+        if (auth()->check() && function_exists('setPermissionsTeamId')) {
+            $teamId = auth()->user()->tenant_id ?: 1;
+            setPermissionsTeamId($teamId);
+        }
+
         if (session()->has('locale')) {
             App::setLocale(session()->get('locale'));
         } else {
