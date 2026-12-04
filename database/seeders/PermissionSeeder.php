@@ -67,20 +67,20 @@ class PermissionSeeder extends Seeder
         Permission::firstOrCreate(['name' => 'view_users_activity', 'label' => 'View Users Activity', 'module' => 'Users']);
         Permission::firstOrCreate(['name' => 'edit_own_account', 'label' => 'Edit Own Account', 'module' => 'Users']);
 
-        // 2. Create Global Roles with tenant_id = 0 explicitly
+        // 2. Create Global Roles with tenant_id = null explicitly
         $adminRole = Role::firstOrCreate(
             ['name' => 'admin'],
-            ['guard_name' => 'web', 'label' => 'Administrator', 'tenant_id' => 0]
+            ['guard_name' => 'web', 'label' => 'Administrator', 'tenant_id' => null]
         );
 
         $managerRole = Role::firstOrCreate(
             ['name' => 'manager'],
-            ['guard_name' => 'web', 'label' => 'Manager', 'tenant_id' => 0]
+            ['guard_name' => 'web', 'label' => 'Manager', 'tenant_id' => null]
         );
 
         $staffRole = Role::firstOrCreate(
             ['name' => 'staff'],
-            ['guard_name' => 'web', 'label' => 'Staff / Mechanist', 'tenant_id' => 0]
+            ['guard_name' => 'web', 'label' => 'Staff / Mechanist', 'tenant_id' => null]
         );
 
         // Assign ALL permissions to Global Admin role
