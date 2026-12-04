@@ -21,7 +21,7 @@ class Garages extends Component
         $this->primaryGarageId = $this->user->tenant_id;
 
         $currentUser = auth()->user();
-        if ($currentUser?->is_global_admin) {
+        if ($currentUser && $currentUser->is_global_admin) {
             $allGarages = Garage::all();
         } else {
             $allGarages = Garage::where('id', $currentUser?->tenant_id)->get();
@@ -46,6 +46,11 @@ class Garages extends Component
         }
     }
 
+    public function updatedGarageRoles()
+    {
+        $this->updateAccess();
+    }
+
     public function updateAccess()
     {
         $currentUser = auth()->user();
@@ -68,7 +73,7 @@ class Garages extends Component
         }
 
         // 2. Clear ONLY garage-specific roles for the garages currently being edited
-        $editableGarageIds = $currentUser?->is_global_admin
+        $editableGarageIds = ($currentUser && $currentUser->is_global_admin)
             ? Garage::pluck('id')->toArray()
             : [$currentUser?->tenant_id];
 
@@ -77,22 +82,25 @@ class Garages extends Component
             ->whereIn('tenant_id', $editableGarageIds)
             ->delete();
 
-        // 3. Assign new roles per garage
+        // 3. Assign new roles per garage (preserving UUID strings!)
         foreach ($this->garageRoles as $garageId => $roleIds) {
             if (!empty($roleIds) && in_array((int)$garageId, $selectedIds)) {
-                foreach ($roleIds as $roleId) {
-                    DB::table('model_has_roles')->insertOrIgnore([
-                        'role_id' => (int)$roleId,
-                        'model_id' => $this->user->id,
-                        'model_type' => 'App\Models\User',
-                        'tenant_id' => (int)$garageId
-                    ]);
+                foreach ((array)$roleIds as $roleId) {
+                    $roleIdStr = (string)$roleId;
+                    if (!empty($roleIdStr)) {
+                        DB::table('model_has_roles')->insertOrIgnore([
+                            'role_id' => $roleIdStr,
+                            'model_id' => $this->user->id,
+                            'model_type' => get_class($this->user),
+                            'tenant_id' => (int)$garageId
+                        ]);
+                    }
                 }
             }
         }
 
         // 4. Sync pivot table garage_user for active garage
-        if ($currentUser?->is_global_admin) {
+        if ($currentUser && $currentUser->is_global_admin) {
             $this->user->garages()->sync($selectedIds);
         } else {
             if (!empty($selectedIds)) {
@@ -117,7 +125,7 @@ class Garages extends Component
     public function render()
     {
         $currentUser = auth()->user();
-        if ($currentUser?->is_global_admin) {
+        if ($currentUser && $currentUser->is_global_admin) {
             $allGarages = Garage::all();
         } else {
             $allGarages = Garage::where('id', $currentUser?->tenant_id)->get();
