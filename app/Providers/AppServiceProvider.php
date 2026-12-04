@@ -65,6 +65,11 @@ class AppServiceProvider extends ServiceProvider
         Gate::before(function (?User $user) {
             if (!$user) return null;
 
+            if (function_exists('setPermissionsTeamId')) {
+                $teamId = (int)($user->tenant_id ?: 1);
+                setPermissionsTeamId($teamId);
+            }
+
             if ($user->is_global_admin) {
                 return true;
             }
