@@ -18,7 +18,7 @@ class Garages extends Component
 
     public function mount()
     {
-        $this->primaryGarageId = $this->user->tenant_id;
+        $this->primaryGarageId = $this->user->tenant_id ?: 1;
 
         $currentUser = auth()->user();
         if ($currentUser && $currentUser->is_global_admin) {
@@ -111,6 +111,10 @@ class Garages extends Component
         // 5. Update Primary Garage
         if ($this->primaryGarageId) {
             $this->user->update(['tenant_id' => $this->primaryGarageId]);
+        } else if (!empty($selectedIds)) {
+            $this->user->update(['tenant_id' => $selectedIds[0]]);
+        } else {
+            $this->user->update(['tenant_id' => 1]);
         }
 
         // 6. FORCE Spatie to forget EVERYTHING about this user's permissions
