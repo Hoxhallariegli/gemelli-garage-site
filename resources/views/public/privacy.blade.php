@@ -1,6 +1,8 @@
-<x-layouts.guest>
-    <section class="jarallax" style="min-height: 40vh; padding: 100px 0;">
-        <img src="{{ asset('assets/front/gemelli-garage/images/background/4.webp') }}" class="jarallax-img" alt="">
+<x-layouts.guest
+    :meta-title="__('front.privacy') . ' | Gemelli Car Garage'"
+    meta-robots="noindex, follow"
+>
+    <section class="page-hero" style="background-image: url('{{ asset('assets/front/gemelli-garage/images/background/4.webp') }}'); background-position: center; background-size: cover; background-repeat: no-repeat; min-height: 36vh; padding: 145px 0 60px 0; position: relative;">
         <div class="sw-overlay"></div>
         <div class="container relative z-3">
             <div class="row justify-content-center">

@@ -1,8 +1,19 @@
+@props([
+    'metaTitle' => null,
+    'metaDescription' => null,
+    'metaKeywords' => null,
+    'metaRobots' => 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
+])
+@php
+    $resolvedTitle = $metaTitle ?: __('front.meta_title');
+    $resolvedDescription = $metaDescription ?: __('front.meta_description');
+    $resolvedKeywords = $metaKeywords ?: (__('front.meta_keywords') ?? '');
+@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 
 <head>
-    <title>{{ __('front.meta_title') }}</title>
+    <title>{{ $resolvedTitle }}</title>
     <link rel="icon" href="{{ asset('assets/front/gemelli-garage/images/icon.webp') }}" type="image/gif" sizes="16x16">
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
     <link rel="canonical" href="{{ url()->current() }}">
@@ -15,10 +26,10 @@
 
     <meta content="text/html;charset=utf-8" http-equiv="Content-Type">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <meta content="{{ __('front.meta_description') }}" name="description">
-    <meta content="{{ __('front.meta_keywords') ?? '' }}" name="keywords">
+    <meta content="{{ $resolvedDescription }}" name="description">
+    <meta content="{{ $resolvedKeywords }}" name="keywords">
     <meta content="Gemelli Car Garage" name="author">
-    <meta content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" name="robots">
+    <meta content="{{ $metaRobots }}" name="robots">
 
     <!-- Geo Targeting for Italy / Lombardia / Milano / Melegnano -->
     <meta name="geo.region" content="IT-MI">
@@ -61,35 +72,53 @@
                 "@type": "OpeningHoursSpecification",
                 "dayOfWeek": "Saturday",
                 "opens": "08:30",
-                "closes": "02:30"
+                "closes": "14:30"
             }
+        ],
+        "areaServed": [
+            {"@type": "City", "name": "Melegnano"},
+            {"@type": "City", "name": "Milano"},
+            {"@type": "City", "name": "San Giuliano Milanese"},
+            {"@type": "City", "name": "San Donato Milanese"},
+            {"@type": "City", "name": "Lodi"}
         ],
         "sameAs": [
             "https://instagram.com/gemellicargarage"
         ],
         "hasOfferCatalog": {
             "@type": "OfferCatalog",
-            "name": "Servizi di Car Detailing e Wrapping",
+            "name": "Servizi di Car Wrapping, Oscuramento Vetri e Detailing",
             "itemListElement": [
                 {
                     "@type": "Offer",
+                    "url": "https://www.gemellicargarage.com/servizi/car-wrapping",
                     "itemOffered": {
                         "@type": "Service",
-                        "name": "Car Wrapping Totale"
+                        "name": "Car Wrapping Milano e Melegnano"
                     }
                 },
                 {
                     "@type": "Offer",
+                    "url": "https://www.gemellicargarage.com/servizi/oscuramento-vetri",
                     "itemOffered": {
                         "@type": "Service",
-                        "name": "Oscuramento Vetri"
+                        "name": "Oscuramento Vetri Auto e Oscuramento Fari"
                     }
                 },
                 {
                     "@type": "Offer",
+                    "url": "https://www.gemellicargarage.com/servizi/car-detailing",
                     "itemOffered": {
                         "@type": "Service",
-                        "name": "Lucidatura Auto e Detailing"
+                        "name": "Auto Detailing e Lavaggio Tappezzeria"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "url": "https://www.gemellicargarage.com/servizi/lucidatura-auto",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Lucidatura Auto e Protezione Carrozzeria"
                     }
                 }
             ]
@@ -102,42 +131,49 @@
     {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        "name": "I Nostri Servizi - Gemelli Car Garage",
+        "name": "Gemelli Car Garage - Navigazione Principale",
         "itemListElement": [
             {
                 "@type": "SiteNavigationElement",
                 "position": 1,
-                "name": "Car Wrapping Totale",
-                "description": "Servizio di wrapping completo per la tua auto con pellicole premium 3M e Avery Dennison.",
-                "url": "https://www.gemellicargarage.com/#section-services"
+                "name": "Preventivo Online Gratuito",
+                "description": "Calcola subito il preventivo gratuito online per Car Wrapping, Oscuramento Vetri, Detailing e Lucidatura a Melegnano, Milano.",
+                "url": "https://www.gemellicargarage.com/preventivo"
             },
             {
                 "@type": "SiteNavigationElement",
                 "position": 2,
-                "name": "Oscuramento Vetri",
-                "description": "Oscuramento vetri professionale con protezione UV e massima privacy.",
-                "url": "https://www.gemellicargarage.com/#section-services"
+                "name": "Car Wrapping Milano e Melegnano",
+                "description": "Servizio di car wrapping totale e parziale con pellicole cast professionali APA (Made in Italy).",
+                "url": "https://www.gemellicargarage.com/servizi/car-wrapping"
             },
             {
                 "@type": "SiteNavigationElement",
                 "position": 3,
-                "name": "Lucidatura Auto e Detailing",
-                "description": "Lucidatura professionale e detailing interno ed esterno per far risplendere il tuo veicolo.",
-                "url": "https://www.gemellicargarage.com/#section-services"
+                "name": "Oscuramento Vetri e Fari",
+                "description": "Oscuramento vetri auto omologato con protezione UV 99% e oscuramento fanali.",
+                "url": "https://www.gemellicargarage.com/servizi/oscuramento-vetri"
             },
             {
                 "@type": "SiteNavigationElement",
                 "position": 4,
-                "name": "Configuratore Preventivo Online",
-                "description": "Calcola il preventivo e fissa un appuntamento online per la tua auto.",
-                "url": "https://www.gemellicargarage.com/#configurator"
+                "name": "Auto Detailing e Tappezzeria",
+                "description": "Detailing interno ed esterno, lavaggio tappezzeria e sanificazione abitacolo a Melegnano e Milano.",
+                "url": "https://www.gemellicargarage.com/servizi/car-detailing"
             },
             {
                 "@type": "SiteNavigationElement",
                 "position": 5,
-                "name": "Contatti e Sede",
-                "description": "Contattaci o vieni a trovarci a Melegnano, Milano.",
-                "url": "https://www.gemellicargarage.com/#contact"
+                "name": "Lucidatura Auto",
+                "description": "Lucidatura auto multi-step, rimozione graffi superficiali e protezione carrozzeria.",
+                "url": "https://www.gemellicargarage.com/servizi/lucidatura-auto"
+            },
+            {
+                "@type": "SiteNavigationElement",
+                "position": 6,
+                "name": "Contatti e Sede Melegnano",
+                "description": "Contattaci, scopri orari e sede a Melegnano (Milano), Viale della Repubblica 30.",
+                "url": "https://www.gemellicargarage.com/contatti"
             }
         ]
     }
@@ -152,8 +188,8 @@
     <meta property="og:site_name" content="Gemelli Car Garage">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:title" content="{{ __('front.meta_title') }}">
-    <meta property="og:description" content="{{ __('front.meta_description') }}">
+    <meta property="og:title" content="{{ $resolvedTitle }}">
+    <meta property="og:description" content="{{ $resolvedDescription }}">
     <meta property="og:image" content="{{ asset('assets/front/gemelli-garage/images/og-share.png') }}">
     <meta property="og:image:secure_url" content="{{ asset('assets/front/gemelli-garage/images/og-share.png') }}">
     <meta property="og:image:type" content="image/png">
@@ -162,12 +198,13 @@
 
     <!-- Twitter Card Meta -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ __('front.meta_title') }}">
-    <meta name="twitter:description" content="{{ __('front.meta_description') }}">
+    <meta name="twitter:title" content="{{ $resolvedTitle }}">
+    <meta name="twitter:description" content="{{ $resolvedDescription }}">
     <meta name="twitter:image" content="{{ asset('assets/front/gemelli-garage/images/og-share.png') }}">
 
     <!-- Chrome, Firefox OS and Opera -->
     <meta name="theme-color" content="#111111">
+    <meta name="color-scheme" content="dark">
     <!-- Windows Phone -->
     <meta name="msapplication-navbutton-color" content="#111111">
     <!-- iOS & Mobile Safari -->
@@ -236,8 +273,8 @@
             100% { transform: scale(1.05); opacity: 1; filter: drop-shadow(0 0 18px rgba(40, 167, 69, 0.8)); }
         }
 
-        #topbar a.lang-flag {
-            opacity: .5;
+        a.lang-flag {
+            opacity: .55;
             transition: all .25s ease;
             display: inline-flex !important;
             align-items: center !important;
@@ -250,11 +287,11 @@
             text-decoration: none !important;
             line-height: 1 !important;
         }
-        #topbar a.lang-flag:hover {
+        a.lang-flag:hover {
             opacity: 0.9;
             transform: translateY(-1px);
         }
-        #topbar a.lang-flag.active {
+        a.lang-flag.active {
             opacity: 1;
             border: 1.5px solid #28a745 !important;
             box-shadow: 0 0 8px rgba(40, 167, 69, 0.6);
@@ -268,9 +305,133 @@
             margin: 0 !important;
             padding: 0 !important;
         }
+        .mobile-lang-switcher {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            margin-right: 14px;
+        }
+
+        /* Global responsive & layout fixes across all public pages */
+        html {
+            color-scheme: dark;
+            background-color: #111111;
+        }
+        html, body, #wrapper {
+            overflow-x: hidden;
+            max-width: 100%;
+        }
+        nav[aria-label="breadcrumb"] {
+            height: auto !important;
+            min-height: 22px !important;
+            overflow: visible !important;
+            position: relative !important;
+            display: block !important;
+            margin-bottom: 14px !important;
+        }
+        nav[aria-label="breadcrumb"] .breadcrumb {
+            flex-wrap: wrap;
+            row-gap: 4px;
+            line-height: 1.4;
+        }
+        .subtitle {
+            letter-spacing: 3px !important;
+            padding: 6px 4px 5px 4px !important;
+            max-width: 100%;
+        }
+
+        @media only screen and (max-width: 992px) {
+            .mobile-lang-switcher {
+                display: inline-flex !important;
+            }
+            .menu_side_area {
+                display: flex !important;
+                align-items: center !important;
+                justify-content: flex-end !important;
+            }
+            .page-hero {
+                padding: 115px 0 48px 0 !important;
+                min-height: auto !important;
+            }
+        }
+
+        @media only screen and (max-width: 768px) {
+            .mobile-lang-switcher {
+                gap: 6px !important;
+                margin-right: 10px !important;
+            }
+            .lang-flag-img {
+                width: 20px !important;
+                height: 14px !important;
+            }
+            #logo .logo-mobile {
+                height: 42px !important;
+                width: auto !important;
+            }
+            .page-hero {
+                padding: 102px 0 38px 0 !important;
+                min-height: auto !important;
+            }
+            .home-hero {
+                min-height: auto !important;
+                padding: 102px 0 40px 0 !important;
+            }
+            .home-hero .spacer-double {
+                height: 8px !important;
+            }
+            section {
+                padding: 50px 0;
+            }
+            section.no-top,
+            section.pt-0 {
+                padding-top: 0 !important;
+            }
+            section.pt-4 {
+                padding-top: 1.5rem !important;
+            }
+            .subtitle {
+                letter-spacing: 1.5px !important;
+                font-size: 10.5px !important;
+                line-height: 1.45 !important;
+                padding: 5px 6px !important;
+                margin-bottom: 14px !important;
+            }
+            h1 {
+                font-size: clamp(26px, 7.2vw, 38px) !important;
+                line-height: 1.18 !important;
+            }
+            h2 {
+                font-size: clamp(22px, 5.8vw, 30px) !important;
+                line-height: 1.25 !important;
+            }
+            h3 {
+                font-size: clamp(18px, 4.8vw, 24px) !important;
+            }
+            .lead {
+                font-size: 15px !important;
+                line-height: 1.55 !important;
+            }
+            .p-5,
+            .p-40 {
+                padding: 24px 18px !important;
+            }
+            .btn-main {
+                padding: 10px 20px !important;
+                font-size: 13px !important;
+            }
+            .subfooter .de-flex {
+                flex-direction: column !important;
+                gap: 10px;
+                text-align: center;
+            }
+            .subfooter .menu-simple {
+                justify-content: center;
+            }
+        }
     </style>
 
     @livewireStyles
+    {{ $head ?? '' }}
 </head>
 
 <body class="dark-scheme">
@@ -356,17 +517,37 @@
                             <div class="de-flex-col header-col-mid">
                                 <!-- mainemenu begin -->
                                 <ul id="mainmenu">
-                                    <li><a class="menu-item" href="/">{{ __('front.home') }}</a></li>
-                                    <li><a class="menu-item" href="#about">{{ __('front.about') }}</a></li>
-                                    <li><a class="menu-item" href="#services">{{ __('front.services') }}</a></li>
-                                    <li><a class="menu-item" href="#contact">{{ __('front.contact') }}</a></li>
+                                    <li><a class="menu-item" href="{{ route('home') }}">{{ __('front.home') }}</a></li>
+                                    <li><a class="menu-item" href="{{ route('home') }}#about">{{ __('front.about') }}</a></li>
+                                    <li>
+                                        <a class="menu-item {{ request()->routeIs('services*') ? 'active' : '' }}" href="{{ route('services') }}">{{ __('front.services') }}</a>
+                                        <ul>
+                                            <li><a href="{{ route('services.show', 'car-wrapping') }}">{{ __('front.wrapping') }}</a></li>
+                                            <li><a href="{{ route('services.show', 'oscuramento-vetri') }}">{{ __('front.tinting') }}</a></li>
+                                            <li><a href="{{ route('services.show', 'car-detailing') }}">{{ __('front.detailing') }}</a></li>
+                                            <li><a href="{{ route('services.show', 'lucidatura-auto') }}">{{ __('front.polishing') }}</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a class="menu-item {{ request()->routeIs('configurator') ? 'active' : '' }}" href="{{ route('configurator') }}">{{ __('front.quote_nav') }}</a></li>
+                                    <li><a class="menu-item {{ request()->routeIs('contact') ? 'active' : '' }}" href="{{ route('contact') }}">{{ __('front.contact') }}</a></li>
                                     <li class="d-md-none"><a class="menu-item text-color" href="{{ route('login') }}"><i class="fa fa-user-lock me-2"></i>{{ __('front.admin_login') }}</a></li>
                                 </ul>
                                 <!-- mainmenu end -->
                             </div>
                             <div class="de-flex-col">
                                 <div class="menu_side_area">
-                                    <a href="#configurator" class="btn-main fx-slide hover-white" x-on:click.prevent="scrollToConfigurator()"><span>{{ __('front.make_appointment') }}</span></a>
+                                    <div class="mobile-lang-switcher" aria-label="Language switcher">
+                                        <a href="{{ route('language.switch', 'sq') }}" class="lang-flag {{ app()->getLocale() == 'sq' ? 'active' : '' }}" title="Shqip">
+                                            <img src="{{ asset('country/al.svg') }}" alt="Shqip" class="lang-flag-img">
+                                        </a>
+                                        <a href="{{ route('language.switch', 'en') }}" class="lang-flag {{ app()->getLocale() == 'en' ? 'active' : '' }}" title="English">
+                                            <img src="{{ asset('country/gb.svg') }}" alt="English" class="lang-flag-img">
+                                        </a>
+                                        <a href="{{ route('language.switch', 'it') }}" class="lang-flag {{ app()->getLocale() == 'it' ? 'active' : '' }}" title="Italiano">
+                                            <img src="{{ asset('country/it.svg') }}" alt="Italiano" class="lang-flag-img">
+                                        </a>
+                                    </div>
+                                    <a href="{{ route('configurator') }}" class="btn-main fx-slide hover-white"><span>{{ __('front.make_appointment') }}</span></a>
                                     <span id="menu-btn"></span>
                                 </div>
 
@@ -399,8 +580,8 @@
 
                 <div class="social-icons mb-sm-30">
                   <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                  <a href="https://instagram.com/gemellicargarage"><i class="fa-brands fa-instagram"></i></a>
-                  <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+                  <a href="https://instagram.com/gemellicargarage" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
+                  <a href="https://wa.me/393248019211" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
                 </div>
               </div>
 
@@ -410,10 +591,11 @@
                     <div class="widget">
                       <h5>{{ __('front.company') }}</h5>
                       <ul>
-                        <li><a href="/">{{ __('front.home') }}</a></li>
-                        <li><a href="#services">{{ __('front.services') }}</a></li>
-                        <li><a href="#about">{{ __('front.about') }}</a></li>
-                        <li><a href="#contact">{{ __('front.contact') }}</a></li>
+                        <li><a href="{{ route('home') }}">{{ __('front.home') }}</a></li>
+                        <li><a href="{{ route('services') }}">{{ __('front.services') }}</a></li>
+                        <li><a href="{{ route('configurator') }}">{{ __('front.quote_nav') }}</a></li>
+                        <li><a href="{{ route('home') }}#about">{{ __('front.about') }}</a></li>
+                        <li><a href="{{ route('contact') }}">{{ __('front.contact') }}</a></li>
                       </ul>
                     </div>
                   </div>
@@ -422,11 +604,11 @@
                     <div class="widget">
                       <h5>{{ __('front.our_services') }}</h5>
                       <ul>
-                        <li><a href="#">{{ __('front.tinting') }}</a></li>
-                        <li><a href="#">{{ __('front.light_tinting') }}</a></li>
-                        <li><a href="#">{{ __('front.wrapping') }}</a></li>
-                        <li><a href="#">{{ __('front.polishing') }}</a></li>
-                        <li><a href="#">{{ __('front.detailing') }}</a></li>
+                        <li><a href="{{ route('services.show', 'car-wrapping') }}">{{ __('front.wrapping') }}</a></li>
+                        <li><a href="{{ route('services.show', 'oscuramento-vetri') }}">{{ __('front.tinting') }}</a></li>
+                        <li><a href="{{ route('services.show', 'oscuramento-vetri') }}">{{ __('front.light_tinting') }}</a></li>
+                        <li><a href="{{ route('services.show', 'car-detailing') }}">{{ __('front.detailing') }}</a></li>
+                        <li><a href="{{ route('services.show', 'lucidatura-auto') }}">{{ __('front.polishing') }}</a></li>
                       </ul>
                     </div>
                   </div>
@@ -437,9 +619,9 @@
                 <div class="widget">
                   <h5>{{ __('front.working_hours') }}</h5>
                   <div class="mb-4">
-                    <div class="d-flex justify-content-between text-white-50 border-bottom border-white/5 py-1"><span>{{ __('front.mon_fri') }}</span> <span class="text-white">08:00 - 13:00, 14:00 - 18:00</span></div>
-                    <div class="d-flex justify-content-between text-white-50 border-bottom border-white/5 py-1"><span>{{ __('front.sat') }}</span> <span class="text-white">08:30 - 02:30</span></div>
-                    <div class="d-flex justify-content-between text-white-50 py-1"><span>{{ __('front.sun') }}</span> <span class="text-white">{{ __('front.closed') }}</span></div>
+                    <div class="d-flex flex-wrap justify-content-between gap-1 text-white-50 border-bottom border-white/5 py-1"><span>{{ __('front.mon_fri') }}</span> <span class="text-white">08:00 - 13:00, 14:00 - 18:00</span></div>
+                    <div class="d-flex flex-wrap justify-content-between gap-1 text-white-50 border-bottom border-white/5 py-1"><span>{{ __('front.sat') }}</span> <span class="text-white">08:30 - 14:30</span></div>
+                    <div class="d-flex flex-wrap justify-content-between gap-1 text-white-50 py-1"><span>{{ __('front.sun') }}</span> <span class="text-white">{{ __('front.closed') }}</span></div>
                   </div>
 
                   <h5>{{ __('front.contact') }}</h5>
@@ -500,17 +682,20 @@
             <div class="spacer-30-line"></div>
             <h5>{{ __('front.premium_services') }}</h5>
             <ul class="ul-check">
-              <li>{{ __('front.tinting') }}</li>
-              <li>{{ __('front.light_tinting') }}</li>
-              <li>{{ __('front.wrapping') }}</li>
-              <li>{{ __('front.polishing') }}</li>
-              <li>{{ __('front.detailing') }}</li>
+              <li><a href="{{ route('services.show', 'car-wrapping') }}" class="text-light">{{ __('front.wrapping') }}</a></li>
+              <li><a href="{{ route('services.show', 'oscuramento-vetri') }}" class="text-light">{{ __('front.tinting') }}</a></li>
+              <li><a href="{{ route('services.show', 'oscuramento-vetri') }}" class="text-light">{{ __('front.light_tinting') }}</a></li>
+              <li><a href="{{ route('services.show', 'car-detailing') }}" class="text-light">{{ __('front.detailing') }}</a></li>
+              <li><a href="{{ route('services.show', 'lucidatura-auto') }}" class="text-light">{{ __('front.polishing') }}</a></li>
             </ul>
+            <div class="mt-3">
+              <a href="{{ route('configurator') }}" class="btn-main fx-slide hover-white w-100 text-center"><span>{{ __('front.request_free_quote') }}</span></a>
+            </div>
             <div class="spacer-30-line"></div>
             <h5>{{ __('front.working_hours') }}</h5>
             <div class="mb-4 text-sm">
                 <div class="d-flex justify-content-between mb-1"><span>{{ __('front.mon_fri') }}:</span> <span class="text-white">08:00-13:00, 14:00-18:00</span></div>
-                <div class="d-flex justify-content-between mb-1"><span>{{ __('front.sat') }}:</span> <span class="text-white">08:30-02:30</span></div>
+                <div class="d-flex justify-content-between mb-1"><span>{{ __('front.sat') }}:</span> <span class="text-white">08:30-14:30</span></div>
                 <div class="d-flex justify-content-between"><span>{{ __('front.sun') }}:</span> <span class="text-white">{{ __('front.closed') }}</span></div>
             </div>
             <h5>{{ __('front.contact') }}</h5>

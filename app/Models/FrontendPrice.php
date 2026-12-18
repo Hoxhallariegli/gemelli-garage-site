@@ -41,6 +41,40 @@ class FrontendPrice extends Model
         return BodyType::whereIn('id', $this->body_type_ids)->get()->pluck('name', 'id')->toArray();
     }
 
+    public function getResolvedNameAttribute(): string
+    {
+        $name = strtolower($this->name ?? '');
+
+        if (str_contains($name, 'piccola') || str_contains($name, 'vog') || str_contains($name, 'small') || str_contains($name, 'hatchback')) {
+            return __('front.small_car_title');
+        }
+        if (str_contains($name, 'media') || str_contains($name, 'mesm') || str_contains($name, 'medium') || str_contains($name, 'sedan')) {
+            return __('front.medium_car_title');
+        }
+        if (str_contains($name, 'grande') || str_contains($name, 'madh') || str_contains($name, 'large') || str_contains($name, 'suv')) {
+            return __('front.large_car_title');
+        }
+
+        return (string) $this->name;
+    }
+
+    public function getResolvedNotesAttribute(): string
+    {
+        $name = strtolower($this->name ?? '');
+
+        if (str_contains($name, 'piccola') || str_contains($name, 'vog') || str_contains($name, 'small') || str_contains($name, 'hatchback')) {
+            return __('front.small_car_desc');
+        }
+        if (str_contains($name, 'media') || str_contains($name, 'mesm') || str_contains($name, 'medium') || str_contains($name, 'sedan')) {
+            return __('front.medium_car_desc');
+        }
+        if (str_contains($name, 'grande') || str_contains($name, 'madh') || str_contains($name, 'large') || str_contains($name, 'suv')) {
+            return __('front.large_car_desc');
+        }
+
+        return (string) ($this->notes ?? '');
+    }
+
     public function getResolvedImageAttribute(): string
     {
         $name = strtolower($this->name ?? '');

@@ -21,6 +21,15 @@ Livewire::setUpdateRoute(function ($handle) {
 });
 
 Route::get('/', \App\Livewire\Public\LandingPage::class)->name('home');
+Route::get('/preventivo', \App\Livewire\Public\ConfiguratorPage::class)->name('configurator');
+Route::redirect('/configurator', '/preventivo', 301);
+Route::get('/servizi', [\App\Http\Controllers\Public\ServicePageController::class, 'index'])->name('services');
+Route::get('/servizi/{slug}', [\App\Http\Controllers\Public\ServicePageController::class, 'show'])
+    ->whereIn('slug', ['car-wrapping', 'oscuramento-vetri', 'car-detailing', 'lucidatura-auto'])
+    ->name('services.show');
+Route::redirect('/services', '/servizi', 301);
+Route::view('/contatti', 'public.contact')->name('contact');
+Route::redirect('/contact', '/contatti', 301);
 Route::get('s/{slug}', [\App\Http\Controllers\ShopLandingController::class, 'show'])->name('shop.landing');
 Route::view('/terms', 'public.terms')->name('terms');
 Route::view('/privacy', 'public.privacy')->name('privacy');

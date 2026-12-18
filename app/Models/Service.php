@@ -60,6 +60,29 @@ class Service extends Model
         return asset("assets/front/gemelli-garage/images/services/{$num}.webp");
     }
 
+    public function getResolvedNameAttribute(): string
+    {
+        $name = strtolower($this->name ?? '');
+
+        if (str_contains($name, 'oscuramento vetri') || str_contains($name, 'tinting') || str_contains($name, 'xham')) {
+            return __('front.tinting');
+        }
+        if (str_contains($name, 'fari') || str_contains($name, 'light')) {
+            return __('front.light_tinting');
+        }
+        if (str_contains($name, 'wrap')) {
+            return __('front.wrapping');
+        }
+        if (str_contains($name, 'lucidatura') || str_contains($name, 'polishing') || str_contains($name, 'polir')) {
+            return __('front.polishing');
+        }
+        if (str_contains($name, 'detailing')) {
+            return __('front.detailing');
+        }
+
+        return (string) $this->name;
+    }
+
     public function getResolvedDescriptionAttribute(): string
     {
         if (!empty($this->description)) {

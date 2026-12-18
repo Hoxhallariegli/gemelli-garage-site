@@ -292,11 +292,12 @@ class LandingPage extends Component
 
     public function render()
     {
-        $materialBrands = \App\Models\MaterialBrand::all();
+        $materialBrands = \App\Models\MaterialBrand::where('tenant_id', 1)->get();
 
         // Fallback to materials table if material_brands is empty
         if ($materialBrands->isEmpty()) {
             $materialBrands = Material::query()
+                ->where('tenant_id', 1)
                 ->whereNotNull('brand')
                 ->where('brand', '!=', '')
                 ->pluck('brand')
@@ -305,10 +306,10 @@ class LandingPage extends Component
         }
 
         return view('livewire.public.landing-page', [
-            'services' => Service::where('active', true)->get(),
-            'materials' => Material::all(),
+            'services' => Service::where('tenant_id', 1)->where('active', true)->get(),
+            'materials' => Material::where('tenant_id', 1)->get(),
             'bodyTypes' => \App\Models\BodyType::all(),
-            'frontendPrices' => FrontendPrice::where('active', true)->get(),
+            'frontendPrices' => FrontendPrice::where('tenant_id', 1)->where('active', true)->get(),
             'materialBrands' => $materialBrands,
         ])->layout('components.layouts.guest');
     }

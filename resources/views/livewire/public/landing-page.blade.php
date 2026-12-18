@@ -108,51 +108,32 @@
             color: #28a745;
         }
 
-        /* Mobile Adjustments for Wizard Cards */
+        .home-map-wrapper {
+            position: relative;
+            width: 100%;
+            height: 380px;
+            border: 1px solid rgba(40, 167, 69, 0.25);
+        }
+
+        /* Mobile Adjustments */
         @media (max-width: 768px) {
-            .jarallax { min-height: 70vh !important; }
             .wizard-card {
-                padding: 10px;
+                padding: 12px;
             }
             .wizard-card img {
                 max-width: 80px;
-                margin-bottom: 5px;
+                margin-bottom: 6px;
             }
             .wizard-card h4 {
-                font-size: 9px;
+                font-size: 10px;
                 letter-spacing: 1px;
-            }
-            .price-estimate-container {
-                display: none !important; /* Hidden on mobile, using sticky footer instead */
             }
             .section-padding-mobile {
                 padding-top: 40px !important;
                 padding-bottom: 40px !important;
             }
-        }
-
-        /* Sticky Footer for Mobile */
-        .sticky-action-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: #111;
-            border-top: 1px solid rgba(40, 167, 69, 0.3);
-            padding: 15px 20px;
-            z-index: 9999;
-            display: none;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
-        }
-
-        @media (max-width: 768px) {
-            .sticky-action-bar {
-                display: flex;
-            }
-            body {
-                padding-bottom: 80px; /* Space for sticky bar */
+            .home-map-wrapper {
+                height: 300px;
             }
         }
 
@@ -341,7 +322,7 @@
     <div wire:ignore wire:key="landing-static-part">
         <div id="top"></div>
 
-        <section style="background-image: url('{{ asset('assets/front/gemelli-garage/images/background/4.webp') }}'); background-position: center; background-size: cover; background-repeat: no-repeat; min-height: 100vh; position: relative;">
+        <section class="home-hero" style="background-image: url('{{ asset('assets/front/gemelli-garage/images/background/4.webp') }}'); background-position: center; background-size: cover; background-repeat: no-repeat; min-height: 100vh; position: relative;">
             <div class="sw-overlay"></div>
             <div class="gradient-edge-bottom"></div>
             <div class="container relative z-3">
@@ -351,18 +332,16 @@
                         <h1 class="fs-72 fs-xs-10vw text-uppercase">{{ __('front.subtitle') }}</h1>
                         <p class="mb-0 col-lg-6 offset-lg-3">{{ __('front.description') }}</p>
                         <div class="spacer-single"></div>
-                        <a class="btn-main fx-slide" href="#configurator" x-on:click.prevent="scrollToConfigurator()"><span>{{ __('front.configure_now') }}</span></a>
+                        <a class="btn-main fx-slide" href="{{ route('configurator') }}"><span>{{ __('front.configure_now') }}</span></a>
                     </div>
 
                     <div class="spacer-single"></div>
 
                     <div class="col-lg-12">
-                        <img src="{{ asset('assets/front/gemelli-garage/images/misc/c2.webp') }}" class="w-100" alt="">
+                        <img src="{{ asset('assets/front/gemelli-garage/images/misc/c2.webp') }}" class="w-100" alt="Gemelli Car Garage - Car Wrapping & Detailing">
                     </div>
                 </div>
             </div>
-        </section>
-
         </section>
 
         {{-- ABOUT SECTION --}}
@@ -376,7 +355,7 @@
                         <p class="lead text-gray-200 mb-3">{{ __('front.about_desc_1') }}</p>
                         <p class="text-gray-300">{{ __('front.about_desc_2') }}</p>
                         <div class="spacer-10"></div>
-                        <a class="btn-main fx-slide" href="#configurator" x-on:click.prevent="scrollToConfigurator()"><span>{{ __('front.make_appointment') }}</span></a>
+                        <a class="btn-main fx-slide" href="{{ route('configurator') }}"><span>{{ __('front.make_appointment') }}</span></a>
                     </div>
                     <div class="col-lg-6">
                         <div class="relative">
@@ -408,25 +387,30 @@
                     <div class="col-sm-6 col-md-4" wire:key="service-card-{{ $service->id }}">
                         <div class="hover rounded-1 overflow-hidden relative text-light text-center animate-fadeIn">
                             @if($service->image)
-                                <img src="{{ asset($service->image) }}" class="hover-scale-1-1 w-100 object-cover h-64" alt="{{ $service->name }}">
+                                <img src="{{ asset($service->image) }}" class="hover-scale-1-1 w-100 object-cover h-64" alt="{{ $service->resolved_name }}">
                             @else
-                                <img src="{{ asset('assets/front/gemelli-garage/images/services-2/'.(($index % 4) + 1).'.webp') }}" class="hover-scale-1-1 w-100 h-64 object-cover" alt="">
+                                <img src="{{ asset('assets/front/gemelli-garage/images/services-2/'.(($index % 4) + 1).'.webp') }}" class="hover-scale-1-1 w-100 h-64 object-cover" alt="{{ $service->resolved_name }}">
                             @endif
                             <div class="abs w-100 px-4 z-4 abs-centered">
-                                <button type="button" class="btn-main fx-slide"
-                                    wire:click="addServiceAndScroll({{ $service->id }})">
+                                <a href="{{ route('configurator', ['service_id' => $service->id]) }}" class="btn-main fx-slide">
                                     <span>{{ __('front.add_to_quote') }}</span>
-                                </button>
+                                </a>
                             </div>
                             <h3 class="abs fs-32 lh-1 p-4 top-0 start-0 z-2">{{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}</h3>
                             <div class="sw-overlay op-8"></div>
                             <div class="abs z-2 abs-middle mt-2 w-100 text-center">
-                                <h4 class="mb-1">{{ $service->name }}</h4>
+                                <h4 class="mb-1">{{ $service->resolved_name }}</h4>
                                 <p class="text-xs text-gray-300">{{ __('front.from') }} €{{ number_format($service->base_price, 0) }}</p>
                             </div>
                         </div>
                     </div>
                     @endforeach
+                </div>
+
+                <div class="row mt-5">
+                    <div class="col-lg-12 text-center">
+                        <a href="{{ route('services') }}" class="btn-main fx-slide"><span>{{ __('front.view_all_services_details') }}</span></a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -497,228 +481,23 @@
     </section>
     @endif
 
-    <section id="configurator" class="pb-100">
+    {{-- DEDICATED CONFIGURATOR CTA BANNER --}}
+    <section id="configurator" class="no-top">
         <div class="container">
-            {{-- Progress Indicator --}}
-            <div class="row justify-content-center mb-5">
-                <div class="col-lg-6">
-                    <div class="step-progress-wrapper">
-                        <div class="step-progress-bar" style="width: {{ ($step - 1) * 50 }}%"></div>
-                        <div class="step-item {{ $step >= 1 ? 'active' : '' }} {{ $step > 1 ? 'completed' : '' }}">1</div>
-                        <div class="step-item {{ $step >= 2 ? 'active' : '' }} {{ $step > 2 ? 'completed' : '' }}">2</div>
-                        <div class="step-item {{ $step >= 3 ? 'active' : '' }}">3</div>
-                    </div>
-                    <div class="text-center">
-                        @if($step == 1) <span class="text-xs uppercase tracking-widest text-gray-500">{{ __('front.step_1_label') ?? 'Kategoria e Mjetit' }}</span> @endif
-                        @if($step == 2) <span class="text-xs uppercase tracking-widest text-gray-500">{{ __('front.step_2_label') ?? 'Zgjidh Shërbimet' }}</span> @endif
-                        @if($step == 3) <span class="text-xs uppercase tracking-widest text-gray-500">{{ __('front.step_3_label') ?? 'Të Dhënat Tuaja' }}</span> @endif
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="p-5 bg-dark-2 rounded-1 text-center" style="border: 1px solid rgba(40, 167, 69, 0.35); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);">
+                        <div class="subtitle mb-2">{{ __('front.home_cta_badge') }}</div>
+                        <h2 class="mb-3">{{ __('front.home_cta_title') }}</h2>
+                        <p class="text-gray-300 col-lg-8 mx-auto mb-4">{{ __('front.home_cta_desc') }}</p>
+                        <div class="d-flex flex-wrap justify-content-center gap-3">
+                            <a href="{{ route('configurator') }}" class="btn-main fx-slide"><span>{{ __('front.request_free_quote') }} <i class="fa fa-arrow-right ms-2"></i></span></a>
+                            <a href="{{ route('services') }}" class="btn-main btn-line fx-slide"><span>{{ __('front.view_all_services_details') }}</span></a>
+                        </div>
                     </div>
                 </div>
             </div>
-
-            @if($success)
-                <div class="row justify-content-center">
-                    <div class="col-lg-6 text-center py-10 bg-dark-2 rounded-1">
-                        <i class="fa fa-check id-color fa-3x mb-4"></i>
-                        <h3 class="text-2xl font-bold text-white mb-2">{{ __('front.request_sent') }}</h3>
-                        <p class="text-gray-400">{{ __('front.contact_soon') }}</p>
-                        <button wire:click="$set('success', false)" class="mt-6 btn-main btn-line"><span>{{ __('front.configure_another') }}</span></button>
-                    </div>
-                </div>
-            @else
-                <div x-data="{ showNotify: false, message: '', type: '' }"
-                     x-on:notify.window="showNotify = true; message = $event.detail[0].message; type = $event.detail[0].type; setTimeout(() => showNotify = false, 3000)"
-                     x-show="showNotify"
-                     x-transition
-                     class="fixed top-20 right-5 z-[9999] px-4 py-2 rounded shadow-lg text-white"
-                     :class="type === 'error' ? 'bg-red-600' : 'bg-green-600'"
-                     style="display: none;">
-                    <span x-text="message"></span>
-                </div>
-
-                {{-- SELECTION SUMMARY WIDGET (Visible in Step 2 & 3) --}}
-                @if($step > 1)
-                <div class="row justify-content-center animate-fadeIn">
-                    <div class="col-lg-12">
-                        <div class="selection-summary-container">
-                            <div class="summary-header">
-                                <span class="summary-label"><i class="fa fa-shopping-basket me-2"></i> {{ __('front.your_selection') ?? 'Zgjedhja Juaj' }}</span>
-                                @if($step == 2)
-                                    <a wire:click="goToStep(1)" class="btn-change-vehicle"><i class="fa fa-sync-alt me-1"></i> {{ __('front.change_vehicle_short') ?? 'Ndrysho' }}</a>
-                                @endif
-                            </div>
-
-                            <div class="summary-items">
-                                @if($this->selectedBodyTypeData)
-                                    <div class="summary-tag">
-                                        <i class="fa fa-car me-2"></i> {{ $this->selectedBodyTypeData->name }}
-                                        <i class="fa fa-times" wire:click="goToStep(1)"></i>
-                                    </div>
-                                @else
-                                    <div class="summary-tag warning" wire:click="goToStep(1)" style="cursor:pointer;">
-                                        <i class="fa fa-exclamation-triangle me-2"></i> {{ __('front.vehicle_required') ?? 'Mjeti i Detyrueshëm' }}
-                                    </div>
-                                @endif
-
-                                @foreach($this->selectedServicesData as $s)
-                                    <div class="summary-tag">
-                                        {{ $s->name }}
-                                        <i class="fa fa-times" wire:click="toggleService({{ $s->id }})"></i>
-                                    </div>
-                                @endforeach
-
-                                @if($this->selectedMaterialData)
-                                    <div class="summary-tag">
-                                        <i class="fa fa-fill-drip me-2"></i> {{ $this->selectedMaterialData->name }}
-                                        <i class="fa fa-times" wire:click="selectMaterial({{ $this->selectedMaterialData->id }})"></i>
-                                    </div>
-                                @endif
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                @endif
-                {{-- STEP 1: FRONTEND PRICE PACKAGES SELECTION --}}
-                @if($step == 1)
-                <div class="row g-4 animate-fadeIn justify-content-center">
-                    <div class="col-12 text-center mb-4">
-                        <div class="subtitle">{{ __('front.personalize') }}</div>
-                        <h2 class="fs-32">{{ __('front.step_1_title') }}</h2>
-                    </div>
-
-                    @forelse($frontendPrices as $fp)
-                    <div class="col-lg-4 col-md-4 col-12" wire:key="fp-card-{{ $fp->id }}">
-                        <div wire:click="selectFrontendPrice({{ $fp->id }})"
-                             class="wizard-card text-center p-4 {{ $selected_frontend_price_id == $fp->id ? 'active' : '' }}"
-                             style="min-height: 230px; border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center;">
-                            <img src="{{ $fp->resolved_image }}" alt="{{ $fp->name }}" class="img-fluid mb-3" style="max-height: 95px; object-fit: contain;">
-                            <h3 class="fs-18 text-white font-black mb-1 uppercase" style="color: #fff !important;">{{ $fp->name }}</h3>
-                            <p class="fs-11 text-gray-400 mb-0" style="color: #aaa !important;">{{ $fp->notes }}</p>
-                        </div>
-                    </div>
-                    @empty
-                    <div class="col-12 text-center text-gray-400 font-bold p-8">
-                        Çmimet e paketave po përditësohen.
-                    </div>
-                    @endforelse
-                </div>
-                @endif
-
-                {{-- STEP 2: SERVICES & MATERIALS --}}
-                @if($step == 2)
-                <div class="row g-4 animate-fadeIn mt-0">
-                    @if($validationError)
-                    <div class="col-12" x-data="{ show: true }" x-show="show" x-init="setTimeout(() => { show = false; $wire.set('validationError', null); }, 5000)" x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0">
-                        <div class="alert alert-danger d-flex align-items-center justify-content-between p-3 mb-2 rounded-1 border-2 text-danger font-bold text-uppercase fs-11 shadow-lg animate-fadeIn" style="background: rgba(220, 53, 69, 0.2) !important; border-color: #dc3545 !important; color: #ff6b6b !important; box-shadow: 0 0 20px rgba(220, 53, 69, 0.4) !important;">
-                            <div class="d-flex align-items-center gap-2">
-                                <i class="fa fa-exclamation-triangle fs-16 text-danger me-2"></i>
-                                <span class="fw-bold">{{ $validationError }}</span>
-                            </div>
-                            <button type="button" @click="show = false; $wire.set('validationError', null)" class="btn-close btn-close-white" style="font-size: 10px;"></button>
-                        </div>
-                    </div>
-                    @endif
-
-                    <div class="{{ $this->isWrapSelected ? 'col-lg-7' : 'col-lg-12' }}">
-                        <h5 class="text-white text-uppercase tracking-widest fs-10 mb-3 border-l-2 border-[#28a745] pl-3">{{ __('front.detailing_services') }}</h5>
-                        <div class="row g-2">
-                            @foreach($services as $s)
-                            <div class="{{ $this->isWrapSelected ? 'col-md-6' : 'col-md-4' }}">
-                                <div wire:click="toggleService({{ $s->id }})" class="wizard-card flex-row align-items-center gap-3 p-3 {{ in_array($s->id, $selected_services) ? 'active' : '' }}" style="min-height: 95px;">
-                                    <img src="{{ $s->resolved_image }}" alt="{{ $s->name }}" class="rounded-1 object-cover shrink-0" style="width: 75px; height: 65px; border-radius: 6px;">
-                                    <div class="text-start flex-grow-1">
-                                        <div class="d-flex align-items-center justify-content-between gap-1 mb-1">
-                                            <h4 class="mb-0 text-white font-bold" style="font-size: 13px !important; color: #ffffff !important;">{{ $s->name }}</h4>
-                                            <span class="text-[#28a745] font-black" style="color: #28a745 !important; font-size: 11px !important;">
-                                                @if(str_contains(strtolower($s->name), 'wrap'))
-                                                    {{ $this->selectedFrontendPrice ? '€' . number_format($this->selectedFrontendPrice->min_price, 0) . ' - €' . number_format($this->selectedFrontendPrice->max_price, 0) : 'Da €1,000' }}
-                                                @else
-                                                    €{{ number_format($s->base_price, 0) }}
-                                                @endif
-                                            </span>
-                                        </div>
-                                        <p class="mb-0 line-clamp-2" style="font-size: 11px !important; line-height: 1.35 !important; color: #d1d5db !important; opacity: 1 !important; font-weight: 500 !important;">{{ $s->resolved_description }}</p>
-                                    </div>
-                                    @if(in_array($s->id, $selected_services))
-                                        <i class="fa fa-check-circle text-[#28a745] fs-16 shrink-0 ms-1" style="color: #28a745 !important;"></i>
-                                    @endif
-                                </div>
-                            </div>
-                            @endforeach
-                        </div>
-                    </div>
-
-                    @if($this->isWrapSelected)
-                    <div class="col-lg-5 animate-fadeIn">
-                        <div class="p-4 bg-dark-2 rounded-1 shadow-2xl transition-all" style="border: 2px solid {{ ($validationError && !$material_id) ? '#dc3545' : '#28a745' }} !important; {{ ($validationError && !$material_id) ? 'box-shadow: 0 0 25px rgba(220, 53, 69, 0.5) !important;' : '' }}">
-                            <h5 class="{{ ($validationError && !$material_id) ? 'text-danger' : 'text-white' }} text-uppercase tracking-widest fs-10 mb-4 flex align-items-center gap-2">
-                                @if($validationError && !$material_id)
-                                    <i class="fa fa-exclamation-circle text-danger me-1"></i>
-                                @endif
-                                {{ __('front.choose_wrap') }}
-                            </h5>
-                            <div class="row g-2">
-                                @foreach($materials as $mat)
-                                <div class="col-6">
-                                    <div wire:click="selectMaterial({{ $mat->id }})" class="wizard-card p-2 {{ $material_id == $mat->id ? 'active' : '' }}" style="min-height: 50px; {{ ($validationError && !$material_id) ? 'border-color: rgba(220, 53, 69, 0.5) !important;' : '' }}">
-                                        <h4 class="fs-10 mb-1 text-white">{{ $mat->name }}</h4>
-                                        <span class="text-[#28a745] font-black fs-9" style="color: #28a745 !important;">{{ $mat->brand ? $mat->brand : '3M / Avery' }}</span>
-                                    </div>
-                                </div>
-                                @endforeach
-                            </div>
-                        </div>
-                    </div>
-                    @endif
-
-                    <div class="col-12 mt-4">
-                        <div class="price-estimate-container border border-white/5 rounded-1 p-3 m-0">
-                            <div>
-                                <span class="text-[9px] text-gray-500 uppercase tracking-widest">{{ __('front.estimated_total') }}</span>
-                                <div class="text-3xl font-black text-white">{{ $this->estimatedPriceDisplay }}</div>
-                            </div>
-                            <button wire:click="goToStep(3)" class="btn-main fx-slide px-8 py-2 {{ (empty($selected_services) && !$material_id) || !$body_type_id ? 'opacity-50 pointer-events-none' : '' }}"><span>{{ __('front.continue_to_contact') }} <i class="fa fa-arrow-right ms-2"></i></span></button>
-                        </div>
-                    </div>
-                </div>
-                @endif
-
-                {{-- STEP 3: CONTACT --}}
-                @if($step == 3)
-                <div class="row justify-content-center animate-fadeIn mt-2">
-                    <div class="col-lg-10">
-                        <div class="p-30 bg-dark-2 rounded-1 section-padding-mobile" style="padding: 25px !important;">
-                            <h2 class="mb-3 fs-24">{{ __('front.your_data') }}</h2>
-                            <form wire:submit.prevent="submitAppointment" class="form-border">
-                                <div class="row g-2">
-                                    <div class="col-md-6"><input type="text" wire:model="brand" class="form-control" placeholder="{{ __('front.brand_placeholder') }}" required style="height: 40px !important;"></div>
-                                    <div class="col-md-6"><input type="text" wire:model="model" class="form-control" placeholder="{{ __('front.model_placeholder') }}" required style="height: 40px !important;"></div>
-                                    <div class="col-md-6"><input type="text" wire:model="name" class="form-control" placeholder="{{ __('front.name_placeholder') }}" required style="height: 40px !important;"></div>
-                                    <div class="col-md-6"><input type="text" wire:model="phone" class="form-control" placeholder="{{ __('front.phone_placeholder') }}" required inputmode="tel" style="height: 40px !important;"></div>
-                                    <div class="col-md-12"><input type="email" wire:model="email" class="form-control" placeholder="{{ __('front.email_placeholder') }}" style="height: 40px !important;"></div>
-                                    <div class="col-md-12"><textarea wire:model="message" class="form-control" placeholder="{{ __('front.notes_placeholder') }}" rows="2"></textarea></div>
-                                    <div class="col-md-12 mt-3"><button type="submit" class="btn-main fx-slide w-100 py-2"><span>{{ __('front.send_request') }} <i class="fa fa-paper-plane ms-2"></i></span></button></div>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-                @endif
-            @endif
         </div>
-
-        {{-- STICKY FOOTER (MOBILE ONLY) --}}
-        @if(!$success && $step == 2)
-        <div class="sticky-action-bar animate-fadeInUp">
-            <div class="text-start">
-                <span class="text-[9px] text-gray-500 uppercase tracking-widest block">{{ __('front.total') ?? 'Totali' }}</span>
-                <span class="text-xl font-black text-white">€{{ number_format($this->estimatedPrice, 0) }}</span>
-            </div>
-            <button wire:click="goToStep(3)" class="btn-main fx-slide {{ (empty($selected_services) && !$material_id) || !$body_type_id ? 'opacity-50 pointer-events-none' : '' }}" style="padding: 10px 20px;">
-                <span>{{ __('front.continue') ?? 'Vazhdo' }} <i class="fa fa-arrow-right ms-2"></i></span>
-            </button>
-        </div>
-        @endif
     </section>
 
     {{-- FAQ SECTION --}}
@@ -803,9 +582,9 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-12 mt-5">
-                    <div class="rounded-1 overflow-hidden" style="height: 400px; filter: grayscale(1) invert(1);">
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2801.344405370425!2d9.324321676646875!3d45.35821037107238!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4786d708f51a7005%3A0x8673a5a4b7f87c8d!2sViale%20della%20Repubblica%2C%2030%2C%2020077%20Melegnano%20MI%2C%20Italy!5e0!3m2!1sen!2s!4v1710000000000!5m2!1sen!2s" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                <div class="col-12 mt-5">
+                    <div class="home-map-wrapper rounded-1 overflow-hidden">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2801.344405370425!2d9.324321676646875!3d45.35821037107238!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4786d708f51a7005%3A0x8673a5a4b7f87c8d!2sViale%20della%20Repubblica%2C%2030%2C%2020077%20Melegnano%20MI%2C%20Italy!5e0!3m2!1sen!2s!4v1710000000000!5m2!1sen!2s" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; display: block;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Gemelli Car Garage - Melegnano, Milano"></iframe>
                     </div>
                 </div>
             </div>

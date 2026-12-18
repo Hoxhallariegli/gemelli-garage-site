@@ -14,7 +14,12 @@ class LanguageMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        if (session()->has('locale')) {
+        $queryLang = strtolower((string) $request->query('lang', ''));
+
+        if (in_array($queryLang, ['it', 'sq', 'en'], true)) {
+            session()->put('locale', $queryLang);
+            App::setLocale($queryLang);
+        } elseif (session()->has('locale')) {
             App::setLocale(session()->get('locale'));
         } else {
             $acceptLang = strtolower($request->header('Accept-Language') ?? $request->server('HTTP_ACCEPT_LANGUAGE') ?? '');
