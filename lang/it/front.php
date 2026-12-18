@@ -41,7 +41,7 @@ return [
     'back_to_vehicle' => 'Torna al Veicolo',
     'fill_basket' => 'Riempi il Carrello',
     'basket_description' => 'Scegli i servizi e il wrap che desideri. Il prezzo è calcolato in tempo reale.',
-    'detailing_services' => '1. Servizi di Detailing',
+    'detailing_services' => 'Scegli i Servizi',
     'choose_wrap' => '2. Scegli Wrap (Wrapping)',
     'estimated_total' => 'Totale Stimato',
     'continue_to_contact' => 'Continua ai Contatti',

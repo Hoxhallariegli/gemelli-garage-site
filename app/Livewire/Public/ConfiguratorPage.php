@@ -128,14 +128,8 @@ class ConfiguratorPage extends Component
         $this->validationError = null;
 
         if ($step == 3) {
-            if (empty($this->selected_services) && !$this->material_id) {
+            if (empty($this->selected_services)) {
                 $this->validationError = __('front.select_at_least_one');
-                $this->dispatch('scroll-to-configurator');
-                return;
-            }
-
-            if ($this->isWrapSelected && !$this->material_id) {
-                $this->validationError = __('front.material_required') ?? 'Per favore seleziona un materiale per il Wrapping.';
                 $this->dispatch('scroll-to-configurator');
                 return;
             }
@@ -320,7 +314,6 @@ class ConfiguratorPage extends Component
     {
         return view('livewire.public.configurator-page', [
             'services' => Service::where('tenant_id', 1)->where('active', true)->get(),
-            'materials' => Material::where('tenant_id', 1)->get(),
             'bodyTypes' => BodyType::all(),
             'frontendPrices' => FrontendPrice::where('tenant_id', 1)->where('active', true)->get(),
         ])->layout('components.layouts.guest', [

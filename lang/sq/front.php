@@ -42,7 +42,7 @@ return [
     'back_to_vehicle' => 'Kthehu te Mjeti',
     'fill_basket' => 'Mbush Shportën',
     'basket_description' => 'Zgjidh shërbimet dhe letrën që dëshiron. Çmimi llogaritet në kohë reale.',
-    'detailing_services' => '1. Shërbimet Detailing',
+    'detailing_services' => 'Zgjidh Shërbimet',
     'choose_wrap' => '2. Zgjidh Letrën (Wrapping)',
     'estimated_total' => 'Totali i Vlerësuar',
     'continue_to_contact' => 'Vazhdo te Kontaktet',

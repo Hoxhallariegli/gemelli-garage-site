@@ -42,7 +42,7 @@ return [
     'back_to_vehicle' => 'Back to Vehicle',
     'fill_basket' => 'Fill the Basket',
     'basket_description' => 'Choose the services and wrap you want. The price is calculated in real time.',
-    'detailing_services' => '1. Detailing Services',
+    'detailing_services' => 'Choose Services',
     'choose_wrap' => '2. Choose Wrap (Wrapping)',
     'estimated_total' => 'Estimated Total',
     'continue_to_contact' => 'Continue to Contacts',

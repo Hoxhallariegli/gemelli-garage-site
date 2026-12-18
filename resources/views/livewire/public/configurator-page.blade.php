@@ -359,13 +359,6 @@
                                         <i class="fa fa-times" wire:click="toggleService({{ $s->id }})"></i>
                                     </div>
                                 @endforeach
-
-                                @if($this->selectedMaterialData)
-                                    <div class="summary-tag">
-                                        <i class="fa fa-fill-drip me-2"></i> {{ $this->selectedMaterialData->name }}
-                                        <i class="fa fa-times" wire:click="selectMaterial({{ $this->selectedMaterialData->id }})"></i>
-                                    </div>
-                                @endif
                             </div>
                         </div>
                     </div>
@@ -413,11 +406,11 @@
                     </div>
                     @endif
 
-                    <div class="{{ $this->isWrapSelected ? 'col-lg-7' : 'col-lg-12' }}">
+                    <div class="col-lg-12">
                         <h5 class="text-white text-uppercase tracking-widest fs-10 mb-3" style="border-left: 3px solid #28a745; padding-left: 12px;">{{ __('front.detailing_services') }}</h5>
                         <div class="row g-3">
                             @foreach($services as $s)
-                            <div class="{{ $this->isWrapSelected ? 'col-md-6' : 'col-md-4' }}" wire:key="srv-opt-{{ $s->id }}">
+                            <div class="col-md-4" wire:key="srv-opt-{{ $s->id }}">
                                 <div wire:click="toggleService({{ $s->id }})" class="wizard-card flex-row align-items-center gap-3 p-3 {{ in_array($s->id, $selected_services) ? 'active' : '' }}" style="min-height: 95px;">
                                     <img src="{{ $s->resolved_image }}" alt="{{ $s->resolved_name }}" class="rounded-1 object-cover shrink-0 mb-0" style="width: 75px; height: 65px; border-radius: 6px;">
                                     <div class="text-start flex-grow-1">
@@ -442,38 +435,13 @@
                         </div>
                     </div>
 
-                    @if($this->isWrapSelected)
-                    <div class="col-lg-5 animate-fadeIn">
-                        <div class="p-4 bg-dark-2 rounded-1 shadow-lg" style="border: 2px solid {{ ($validationError && !$material_id) ? '#dc3545' : '#28a745' }} !important;">
-                            <h5 class="{{ ($validationError && !$material_id) ? 'text-danger' : 'text-white' }} text-uppercase tracking-widest fs-10 mb-4 d-flex align-items-center gap-2">
-                                @if($validationError && !$material_id)
-                                    <i class="fa fa-exclamation-circle text-danger me-1"></i>
-                                @endif
-                                {{ __('front.choose_wrap') }}
-                            </h5>
-                            <div class="row g-2">
-                                @foreach($materials as $mat)
-                                <div class="col-6" wire:key="mat-opt-{{ $mat->id }}">
-                                    <div wire:click="selectMaterial({{ $mat->id }})" class="wizard-card p-2 {{ $material_id == $mat->id ? 'active' : '' }}" style="min-height: 55px; {{ ($validationError && !$material_id) ? 'border-color: rgba(220, 53, 69, 0.5) !important;' : '' }}">
-                                        <h4 class="fs-10 mb-1 text-white">{{ $mat->name }}</h4>
-                                        @if(!empty($mat->brand))
-                                            <span style="color: #28a745 !important; font-size: 10px; font-weight: 800;">{{ $mat->brand }}</span>
-                                        @endif
-                                    </div>
-                                </div>
-                                @endforeach
-                            </div>
-                        </div>
-                    </div>
-                    @endif
-
                     <div class="col-12 mt-4">
                         <div class="price-estimate-container rounded-1 p-4 m-0" style="border: 1px solid rgba(40, 167, 69, 0.25);">
                             <div>
                                 <span class="text-uppercase" style="font-size: 10px; letter-spacing: 2px; color: #9ca3af;">{{ __('front.estimated_total') }}</span>
                                 <div class="text-white" style="font-size: 32px; font-weight: 900;">{{ $this->estimatedPriceDisplay }}</div>
                             </div>
-                            <button wire:click="goToStep(3)" class="btn-main fx-slide {{ (empty($selected_services) && !$material_id) || !$body_type_id ? 'opacity-50' : '' }}">
+                            <button wire:click="goToStep(3)" class="btn-main fx-slide {{ empty($selected_services) || !$body_type_id ? 'opacity-50' : '' }}">
                                 <span>{{ __('front.continue_to_contact') }} <i class="fa fa-arrow-right ms-2"></i></span>
                             </button>
                         </div>
@@ -539,7 +507,7 @@
                 <span class="text-uppercase d-block" style="font-size: 9px; letter-spacing: 1px; color: #9ca3af;">{{ __('front.total') }}</span>
                 <span class="text-white fw-bold" style="font-size: 17px; white-space: nowrap;">{{ $this->estimatedPriceDisplay }}</span>
             </div>
-            <button wire:click="goToStep(3)" class="btn-main fx-slide {{ (empty($selected_services) && !$material_id) || !$body_type_id ? 'opacity-50' : '' }}" style="padding: 10px 18px; white-space: nowrap;">
+            <button wire:click="goToStep(3)" class="btn-main fx-slide {{ empty($selected_services) || !$body_type_id ? 'opacity-50' : '' }}" style="padding: 10px 18px; white-space: nowrap;">
                 <span>{{ __('front.continue') }} <i class="fa fa-arrow-right ms-1"></i></span>
             </button>
         </div>
