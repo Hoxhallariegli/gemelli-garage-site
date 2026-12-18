@@ -14,7 +14,10 @@
 
 <head>
     <title>{{ $resolvedTitle }}</title>
-    <link rel="icon" href="{{ asset('assets/front/gemelli-garage/images/icon.webp') }}" type="image/gif" sizes="16x16">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="icon" href="{{ asset('assets/front/gemelli-garage/images/icon-192.png') }}" type="image/png" sizes="192x192">
+    <link rel="icon" href="{{ asset('assets/front/gemelli-garage/images/icon.webp') }}" type="image/webp" sizes="192x192">
+    <link rel="apple-touch-icon" href="{{ asset('assets/front/gemelli-garage/images/apple-touch-icon.png') }}" sizes="180x180">
     <link rel="manifest" href="{{ asset('site.webmanifest') }}">
     <link rel="canonical" href="{{ url()->current() }}">
 
