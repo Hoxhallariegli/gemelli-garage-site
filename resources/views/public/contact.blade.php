@@ -150,11 +150,8 @@
                     <div class="contact-card text-center">
                         <div class="contact-icon-circle"><i class="fa fa-envelope"></i></div>
                         <h3 class="fs-20 text-white mb-2">{{ __('front.message_us') }}</h3>
-                        <p class="mb-1">
-                            <a href="mailto:gemellicargarage@gmail.com" class="text-gray-200 fw-bold text-decoration-none">gemellicargarage@gmail.com</a>
-                        </p>
                         <p class="mb-3">
-                            <a href="mailto:info@gemellicargarage.it" class="text-gray-200 fw-bold text-decoration-none">info@gemellicargarage.it</a>
+                            <a href="mailto:gemellicargarage@gmail.com" class="text-gray-200 fw-bold text-decoration-none">gemellicargarage@gmail.com</a>
                         </p>
                         <a href="https://instagram.com/gemellicargarage" target="_blank" rel="noopener noreferrer" style="color: #28a745; font-weight: 700; text-decoration: none;">
                             <i class="fa-brands fa-instagram me-1"></i> @gemellicargarage

@@ -85,11 +85,7 @@ class Service extends Model
 
     public function getResolvedDescriptionAttribute(): string
     {
-        if (!empty($this->description)) {
-            return $this->description;
-        }
-
-        $name = strtolower($this->name);
+        $name = strtolower($this->name ?? '');
 
         if (str_contains($name, 'oscuramento vetri') || str_contains($name, 'tinting') || str_contains($name, 'xham')) {
             return __('front.tinting_desc');
@@ -105,6 +101,10 @@ class Service extends Model
         }
         if (str_contains($name, 'detailing')) {
             return __('front.detailing_desc');
+        }
+
+        if (!empty($this->description)) {
+            return (string) $this->description;
         }
 
         return __('front.choose_treatment');
