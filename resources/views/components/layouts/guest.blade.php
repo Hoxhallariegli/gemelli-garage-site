@@ -579,9 +579,8 @@
                 <p>{{ __('front.footer_about') }}</p>
 
                 <div class="social-icons mb-sm-30">
-                  <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                  <a href="https://instagram.com/gemellicargarage" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
-                  <a href="https://wa.me/393248019211" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
+                  <a href="https://instagram.com/gemellicargarage" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                  <a href="https://wa.me/393248019211" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
                 </div>
               </div>
 
